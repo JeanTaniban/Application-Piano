@@ -28,7 +28,8 @@ class ChapterBrowserTest(unittest.TestCase):
    page.wait_for_function("document.querySelector('#pageNum').textContent.includes('/')")
    self.assertEqual(page.locator('#chapter').input_value(),'1')
    self.assertIn('Jour 1',page.locator('#chapterInfo').inner_text())
-   self.assertTrue(page.locator('#chapter option[value="2"]').is_disabled())
+   initial=page.evaluate("""() => ({unlocked:localStorage.getItem('nota-integral-chapters-v1-1-unlocked'), options:[...document.querySelectorAll('#chapter option')].slice(0,4).map(el=>({value:el.value,disabled:el.disabled})),selection:document.querySelector('#chapter').value})""")
+   self.assertTrue(page.locator('#chapter option[value="2"]').evaluate('(el)=>el.disabled'), str(initial))
    page.locator('details').first.locator('summary').click()
    total=0
    for _ in range(120):
