@@ -9,6 +9,11 @@ on:
       - ".github/workflows/validate-musicxml.yml"
       - "src/integral-score.mjs"
       - "src/integral-render.mjs"
+      - "src/integral-ui.mjs"
+      - "tools/nota_server.py"
+      - "integrale.html"
+      - "index.html"
+      - "tests/test_integral_api.py"
       - "tests/test_integral_render.mjs"
       - "tests/test_integral_score.mjs"
   workflow_dispatch:
@@ -42,3 +47,7 @@ jobs:
         run: node tests/test_integral_score.mjs /tmp/fuer-elise.json
       - name: Comparaison du rendu de chaque note écrite
         run: node tests/test_integral_render.mjs /tmp/fuer-elise.json
+      - name: Tester le serveur privé et l'interface sans dépendances
+        run: |
+          python3 -m unittest discover -s tests -p test_integral_api.py -v
+          node --check src/integral-ui.mjs

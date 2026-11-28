@@ -160,3 +160,18 @@ python -m unittest discover -s tests -p 'test_musicxml_import.py' -v
 ```
 
 Le JSON est un **format de travail**, non une édition jouable. La conversion ne devient fiable qu'après tests complets du jeu, du rendu et des reprises.
+
+
+## Lecteur expérimental de Für Elise, édition complète
+
+Dans **Histoire**, utiliser le lien **« Découvrir Für Elise intégral »** ou ouvrir directement
+http://localhost:8000/integrale.html
+
+Ce lecteur séparé exploite le MusicXML **OpenScore CC0** archivé dans le dépôt
+(106 mesures écrites, 815 notes, 127 passages de mesure après reprises). Les attaques évaluées sont celles de la vraie partition, et non les accords inventés des anciens extraits. **Aucune évaluation du rythme.** Une seule main (partie haute) ou deux mains. Le modèle PitchPlease local est nécessaire pour valider des accords acoustiques, y compris si plusieurs notes sont écrites pour la main droite.
+
+L'interface utilise six mesures par page, permet de parcourir la partition et suit automatiquement la progression. La lecture audio couvre la page courante. L'état est conservé séparément pour une et deux mains.
+
+**Statut : expérimental, pas encore certifié « édition intégrale jouable sans erreur ».** L'affichage pédagogique ne retranscrit pas encore toutes les subtilités de l'édition (par exemple les faisceaux, triolets et octaves graphiques). Les tests automatiques de conversion et de répétition sont disponibles dans GitHub Actions ; la comparaison visuelle et le microphone réel sur Android restent à effectuer.
+
+[CDC du lecteur expérimental](docs/CDC-MISSION-LECTEUR-INTEGRAL.md).

@@ -4,6 +4,12 @@ No dependency on a Termux-specific Python package is required.
 """
 
 from argparse import ArgumentParser
+import json
+from xml.etree import ElementTree as ET
+if __package__:
+    from .import_musicxml import read_score
+else:
+    from import_musicxml import read_score
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
@@ -12,6 +18,7 @@ from urllib.parse import unquote
 class NotaHandler(BaseHTTPRequestHandler):
     html = b""
     root = Path(".")
+    cached_integral = None
 
     def do_GET(self):
         path = unquote(self.path.split("?", 1)[0].split("#", 1)[0])
@@ -19,6 +26,33 @@ class NotaHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             body = self.html
+        elif path == "/integrale.html":
+            target = self.root / "integrale.html"
+            if not target.is_file():
+                self.send_error(404, "Partition indisponible")
+                return
+            body = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+        elif path == "/api/score/fuer-elise":
+            try:
+                if type(self).cached_integral is None:
+                    source = (self.root / "scores/source/fuer-elise.musicxml").read_bytes()
+                    data = read_score(
+                        source,
+                        source_url="https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml",
+                        license_="OpenScore (CC0)")
+                    if data["measureCount"] != 106 or data["noteCount"] != 815:
+                        raise ValueError("Édition de référence non conforme")
+                    type(self).cached_integral = json.dumps(data, ensure_ascii=False,
+                                                  separators=(",", ":")).encode("utf-8")
+                body = type(self).cached_integral
+            except (OSError, ValueError, ET.ParseError) as error:
+                self.log_error("Import de la partition : %s", error)
+                self.send_error(503, "Partition indisponible")
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
         elif path == "/healthz":
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")

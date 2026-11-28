@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c41">
+<title>Für Elise · Partition intégrale expérimentale — Nota</title>
+<style>
+:root{color-scheme:light;--green:#183d43;--ink:#172e31;--mint:#e7f1eb;--paper:#fffdf7;--line:#c1d6cc;--gold:#cc8239}
+*{box-sizing:border-box}body{margin:0;background:#eaf1ee;color:var(--ink);font:500 15px/1.45 system-ui,-apple-system,Arial,sans-serif}
+button,select{font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+header{background:var(--green);color:white;padding:13px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;font-weight:800}header strong{font-size:19px;letter-spacing:-.4px}header small{display:block;color:#b8d5d0;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-left:auto}
+.btn{border:1px solid #8eada2;border-radius:9px;padding:9px 13px;background:#fff;color:var(--green);font-weight:700}
+header .btn{background:#356369;color:white;border-color:#62958e}
+.btn.primary{background:#0b7770;color:#fff;border-color:#0b7770}
+.btn.selected{background:#d6e8df;border-color:#1b756e}
+header .btn.selected{background:#d6e8df;color:#163d40}
+main{padding:10px max(12px,env(safe-area-inset-left));max-width:1800px;margin:auto}
+.status{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 13px;margin:9px 0}
+#warning{background:#fff6e8;border-color:#ddbd92}#message{font-weight:700}
+.sheet-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:8px;box-shadow:0 12px 30px #254f4410}
+.sheet-scroll{width:100%;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain;scroll-behavior:smooth;position:relative}
+#canvas svg{display:block;max-width:none;min-height:180px}.staff-line{stroke:#99aaa5;stroke-width:1.55}.barline{stroke:#6f817d;stroke-width:1.9}
+.ledger{stroke:#425b56;stroke-width:2}.notehead.active{stroke:#bc632d;stroke-width:3}.stem{stroke:#193d42;stroke-width:2}.flag{stroke:#193d42;stroke-width:2;fill:none}
+.clef{font-family:"Noto Music","DejaVu Sans",serif;font-size:48px;fill:#264b48}
+.bar-number{fill:#78918a;font-size:14px;font-weight:800}.meter,.ending,.octave-label{fill:#3e6d65;font-size:15px}
+.accidental{font-family:serif;font-size:24px;fill:#193d42}.rest{font-family:serif;font-size:27px;fill:#54706d}
+.dot{fill:#193d42}.grace-label{font-size:10px;fill:#5e8680}.repeat{font-size:17px}
+.panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#progress{font-variant-numeric:tabular-nums;font-weight:800}
+#pageNum{font-variant-numeric:tabular-nums;min-width:92px;text-align:center}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.pitch{padding:7px 12px;background:#d9ece4;border-radius:8px;font-weight:700;color:#20544c}
+.pitch.bad{background:#ffe5cf;color:#814324}
+footer{padding:14px 0;font-size:12px;color:#52716c}
+details{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:800}
+#manual{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#manual button{padding:8px;border-radius:7px;border:1px solid #9bb9ae;background:#edf5ee}
+#manual button.pressed{background:#116c64;color:white}
+@media(min-width:1000px){main{padding:15px 25px}}
+@media(max-height:460px) and (orientation:landscape){header{padding-top:5px;padding-bottom:5px}main{padding-top:4px}.status{margin:3px 0;padding:4px 10px}.panel{margin:4px 0}}
+</style></head>
+<body>
+<header><a href="/">← Nota</a><div><strong>Für Elise — édition intégrale</strong><small>Beethoven · WoO 59 · OpenScore CC0 · version de validation</small></div>
+<div class="actions"><button id="one" class="btn selected" type="button">Une main</button><button id="two" class="btn" type="button">Deux mains</button>
+<button id="fullscreen" class="btn" type="button">⛶ Paysage</button><a class="btn" href="/">Quitter</a></div></header>
+<main>
+<div id="warning" class="status">Version expérimentale. Les hauteurs proviennent de la partition intégrale de 106 mesures ; le rendu est pédagogique, pas une reproduction gravée exacte. Rythme NON évalué. Microphone polyphonique à installer dans Termux.</div>
+<div class="panel"><button class="btn" id="previous">◀ Mesures précédentes</button><strong id="pageNum">Page —</strong><button class="btn" id="next">Mesures suivantes ▶</button>
+<button class="btn" id="follow">Recentrer / suivre</button>
+<span id="progress">Chargement…</span></div>
+<section class="sheet-card"><div class="sheet-scroll" id="scroller" tabindex="0" aria-label="Partition, balayage horizontal"><div id="canvas" aria-live="off"></div></div></section>
+<div class="panel">
+<button id="mic" class="btn primary" type="button">Activer le micro</button>
+<button id="preview" class="btn" type="button">♫ Écouter la page</button>
+<button id="retry" class="btn" type="button">Réessayer l'étape</button>
+<label>Essais <select id="attempts"><option value="0">Illimités</option><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select></label>
+</div>
+<div class="status" id="message" role="status" aria-live="polite">Chargement de la partition de référence…</div>
+<div class="status"><strong>Notes attendues :</strong><span id="expected" class="pills"> — </span>
+<div id="detected">Micro inactif</div></div>
+<details><summary>Clavier de secours — vérifier manuellement les notes</summary>
+<div id="manual"></div><button id="manualSubmit" class="btn" type="button">Vérifier les touches sélectionnées</button></details>
+<details><summary>Manuel rapide des valeurs musicales</summary>
+<p>Ronde : 4 temps · blanche : 2 temps · noire : 1 temps · croche : ½ temps · double croche : ¼ temps (en référence à la noire). Un point augmente la durée de moitié. Les silences représentent une pause.</p>
+<p>Les durées et les reprises viennent de l'édition de référence, mais Nota ne contrôle pas leur exécution. Les accords sont plusieurs notes jouées à la même attaque.</p></details>
+<footer>Source : <a href="https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml" target="_blank" rel="noopener noreferrer">MusicXML OpenScore, CC0</a>. Rythmes, ornementations et gravure complexe : représentation simplifiée en cours de validation.</footer>
+</main><script type="module" src="/src/integral-ui.mjs"></script>
+</body></html>
