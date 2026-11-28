@@ -7,6 +7,8 @@ on:
       - "tools/import_musicxml.py"
       - "tests/test_musicxml_import.py"
       - ".github/workflows/validate-musicxml.yml"
+      - "src/integral-score.mjs"
+      - "tests/test_integral_score.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,3 +36,5 @@ jobs:
           assert any(m['markers'] for m in data['measures'])
           print('IMPORT SOURCE OK:',data['title'],data['measureCount'],'mesures',data['noteCount'],'notes')
           PY
+      - name: Validation du déroulement des reprises et des accords
+        run: node tests/test_integral_score.mjs /tmp/fuer-elise.json
