@@ -15,6 +15,12 @@ const b=[
  bar(4,[[60,0]])];
 const score=mock(b);
 assert.deepEqual(performanceOrder(score),[0,1,2,0,1,3,4]);
+const implicit=mock([
+ bar(0,[[60,0]]),
+ bar(1,[[62,0]],[{repeat:'backward'}]),
+ bar(2,[[64,0]],[{repeat:'forward'}]),
+ bar(3,[[65,0]],[{repeat:'backward'}])]);
+assert.deepEqual(performanceOrder(implicit),[0,1,0,1,2,3,2,3]);
 assert.equal(timelineFromSource(score).steps.length,7);
 assert.equal(timelineFromSource(score).steps[5].pitches[0],62);
 assert.deepEqual(releasePitches({pitches:[60,64]},{pitches:[64,67]}),[64]);
@@ -52,3 +58,23 @@ if(process.argv[2]){
  }
 }
 console.log('PASS : reprises, fins alternatives, accords, liaisons et intégrité des notes');
+
+if(process.argv[3]){
+ const mozart=JSON.parse(readFileSync(process.argv[3],'utf8'));
+ const imported=checkSource(mozart);
+ assert.equal(imported.measures,73);
+ assert.equal(imported.notes,1279);
+ const order=performanceOrder(mozart);
+ assert.equal(order.length,146);
+ assert.deepEqual(order.slice(0,3),[0,1,2]);
+ assert.deepEqual(order.slice(28,31),[0,1,2]);
+ assert.deepEqual(order.slice(56,59),[28,29,30]);
+ assert.deepEqual(order.slice(101,104),[28,29,30]);
+ assert.equal(order.at(-1),72);
+ for(const hands of [1,2]){
+  const game=timelineFromSource(mozart,{hands});
+  assert.equal(game.bars.length,146);
+  assert(game.steps.length>200);
+  console.log('MOZART SOURCE PASS',hands,'main(s),',game.steps.length,'attaques');
+ }
+}

@@ -10,6 +10,7 @@ export function performanceOrder(score) {
  const measures=score?.measures;
  if(!Array.isArray(measures)||!measures.length)throw new RangeError('Partition vide');
  const result=[];
+ let implicitStart=0;
  for(let i=0;i<measures.length;){
   if(has(measures[i],'repeat','forward')){
    const start=i;let end=-1;
@@ -34,8 +35,22 @@ export function performanceOrder(score) {
     for(let j=start;j<=end;j++)result.push(j);
     i=end+1;
    }
+   implicitStart=i;
   }else{
-   if(has(measures[i],'repeat','backward'))throw new RangeError('Reprise arrière orpheline');
+   if(has(measures[i],'repeat','backward')){
+     // Some classical scores omit the opening repeat barline: repeat
+     // from the beginning of the current section (e.g. Mozart K.545).
+     const end=i;
+     const repeat=(measures[end].markers||[]).find(x=>x.repeat==='backward');
+     if(Number(repeat?.times||2)!==2)throw new RangeError('Nombre de reprises non géré');
+     if((measures[end].markers||[]).some(x=>x.ending))
+       throw new RangeError('Fin alternative implicite non gérée');
+     result.push(end);
+     for(let j=implicitStart;j<=end;j++)result.push(j);
+     implicitStart=end+1;
+     i++;
+     continue;
+   }
    if(has(measures[i],'ending',1)||has(measures[i],'ending',2))
      throw new RangeError('Fin alternative non associée');
    result.push(i++);

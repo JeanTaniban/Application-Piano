@@ -49,10 +49,13 @@ jobs:
           PY
       - name: Validation du déroulement des reprises et des accords
         run: |
-          node tests/test_integral_score.mjs /tmp/fuer-elise.json
+          python3 tools/import_musicxml.py scores/source/mozart-k545-mvt1.musicxml /tmp/mozart-k545.json \
+            --source-url "https://github.com/sightreader/sheet-music/blob/master/Mozart%20-%20Sonata%20No.%2016%20Mvt.%201.musicxml" \
+            --license "SightReader MIT"
+          node tests/test_integral_score.mjs /tmp/fuer-elise.json /tmp/mozart-k545.json
           node tests/test_integral_chapters.mjs /tmp/fuer-elise.json
       - name: Comparaison du rendu de chaque note écrite
-        run: node tests/test_integral_render.mjs /tmp/fuer-elise.json
+        run: node tests/test_integral_render.mjs /tmp/fuer-elise.json /tmp/mozart-k545.json
       - name: Tester le serveur privé et l'interface sans dépendances
         run: |
           python3 -m unittest discover -s tests -p test_integral_api.py -v

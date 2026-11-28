@@ -37,3 +37,19 @@ if(process.argv[2]){
  }
 }
 console.log('PASS : gravure pédagogique sans perte des événements source');
+
+if(process.argv[3]){
+ const mozart=JSON.parse(readFileSync(process.argv[3],'utf8'));
+ for(const hands of [1,2]){
+  const projection=timelineFromSource(mozart,{hands});
+  let drawn=0;
+  for(let page=0;page<pagesCount(projection);page++){
+   const view=renderPage(projection,{page});
+   assert(view.svg.length>100);
+   drawn+=(view.svg.match(/data-source-note=/g)||[]).length;
+  }
+  const expected=projection.order.reduce((s,sourceIndex)=>s+mozart.measures[sourceIndex].notes.filter(n=>hands===2||n.staff===1).length,0);
+  assert.equal(drawn,expected);
+  console.log('MOZART RENDER PASS',hands,'main(s),',drawn,'notes');
+ }
+}
