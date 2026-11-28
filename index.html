@@ -88,6 +88,7 @@ body.score-view-open{overflow:hidden}
           <div class="story-row"><button type="button" id="storyOneHand" class="selected">Une main</button><button type="button" id="storyTwoHands">Deux mains</button></div>
           <div class="story-row"><label for="storyDay">Niveau</label><select id="storyDay" aria-label="Choisir un jour"></select><button id="storyHelpButton" type="button" title="Comprendre les figures de notes">? Manuel</button></div>
           <div class="story-status" id="storyStatus">Joue les notes pour débloquer le jour suivant.</div>
+          <p id="storyEditionStatus" class="story-status" role="note">Extrait pédagogique de 8 mesures — adaptation, pas la partition intégrale originale.</p>
           <div class="story-next" id="storyNext" aria-label="Notes à venir"></div>
           <details id="polyBench" hidden><summary>Diagnostic des accords</summary>
             <p class="story-status" id="polyBenchStats">Aucune mesure. Active le microphone.</p>
@@ -100,7 +101,7 @@ body.score-view-open{overflow:hidden}
 
         <div id="notationPanel" class="notation-panel" aria-label="Portée musicale">
           <svg id="staffSvg" viewBox="0 0 360 225" role="img" aria-label="Note à jouer"></svg>
-          <button type="button" class="score-open-button" id="storyScoreButton" hidden aria-label="Ouvrir la partition complète en plein écran">⛶ Partition</button>
+          <button type="button" class="score-open-button" id="storyScoreButton" hidden aria-label="Ouvrir la partition de l’extrait en plein écran">⛶ Partition</button>
         </div>
         <div id="earPanel" class="ear-panel hidden" aria-label="Exercice d'écoute">
           <div class="ear-visual" aria-hidden="true"><div class="ear-ring ear-ring-a"></div><div class="ear-ring ear-ring-b"></div><div class="ear-center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div></div>
@@ -843,7 +844,7 @@ function renderKeyboard() {
 function renderStoryDayOptions() {
   const unlocked = readUnlocked(state.storyHands, safeStoryStorage());
   E('storyDay').innerHTML = STORY_DAYS.map((day,i) =>
-    `<option value="${i}" ${i+1>unlocked?'disabled':''}>Jour ${day.day} — ${day.title}${i+1>unlocked?' (verrouillé)':''}</option>`).join('');
+    `<option value="${i}" ${i+1>unlocked?'disabled':''}>Jour ${day.day} — ${day.title} (extrait)${i+1>unlocked?' (verrouillé)':''}</option>`).join('');
   E('storyDay').value = String(state.storyDay);
   E('storyOneHand').classList.toggle('selected',state.storyHands===1);
   E('storyTwoHands').classList.toggle('selected',state.storyHands===2);

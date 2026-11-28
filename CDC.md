@@ -872,3 +872,11 @@ L'application essaie d'afficher la partition en plein écran et en orientation p
 **Périmètre et limite :** chaque journée contient un extrait simplifié, non une édition complète ou une retranscription fidèle du rythme original. Les arrangements sont à tester à l’oreille contre des sources musicologiques avant d’en revendiquer l’exactitude. Le piano réel et le microphone Android nécessitent toujours une validation acoustique.
 
 **Critères de validation :** 30 identifiants uniques, 30 séries de mesures à 4 temps, 30 accompagnements à deux mains ; représentations graphiques correctes, tests de progression, tests du détecteur simulé et test de navigation en plein écran sans erreurs JavaScript. Le rythme ne figure dans aucun critère de correction des réponses.
+
+---
+
+## Exigence d'exactitude des œuvres du mode Histoire (mission en cours)
+
+Les 30 exercices actuellement publiés sont des adaptations pédagogiques, **et non des partitions intégrales exactes**. Chaque morceau devra désormais être fondé sur une édition intégrale librement réutilisable, avec origine, licence, musique complète, hauteurs, silences, deux mains, reprises et variantes éditoriales vérifiées. Le rythme doit être transcrit comme dans la source, mais **le joueur n'est pas évalué sur sa vitesse ou la durée des notes**.
+
+Aucun morceau ne doit être présenté comme « intégral et fidèle » avant réussite des contrôles du [CDC de mission](docs/CDC-MISSION-EDITIONS-INTEGRALES.md). Statut initial : **0/30 morceaux vérifiés ; source intégrale de Für Elise archivée, import testée, non encore intégrée dans le jeu**.
