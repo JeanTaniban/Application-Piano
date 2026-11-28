@@ -7,7 +7,7 @@ import {PianoPolyphonic} from './polyphonic.mjs';
 const PIECES=Object.freeze({
  'fuer-elise':{title:'Für Elise',subtitle:'Beethoven · WoO 59 · OpenScore CC0',written:106,notes:815,performed:127,
   url:'https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml'},
- 'mozart-k545':{title:'Sonate n° 16 K.545 · Allegro',subtitle:'Mozart · K.545 · SightReader MIT',written:73,notes:1279,performed:146,
+ 'mozart-k545':{title:'Mozart · Sonate n° 16 K.545 · Allegro',subtitle:'Mozart · K.545 · SightReader MIT',written:73,notes:1279,performed:146,
   url:'https://github.com/sightreader/sheet-music/blob/master/Mozart%20-%20Sonata%20No.%2016%20Mvt.%201.musicxml'}
 });
 const requested=new URLSearchParams(window.location.search).get('piece')||'fuer-elise';
