@@ -22,6 +22,20 @@
 
 .story-controls{background:#e8f1ed;border:1px solid #d5e5dd;border-radius:14px;padding:13px 15px;margin-top:16px;display:grid;gap:12px}.story-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.story-controls label{font-size:12px;font-weight:700;color:#284d4d}.story-controls select,.story-controls button{border-radius:8px;min-height:38px;border:1px solid #bfd7cb;background:#fff;color:#284d4d;padding:7px 10px;font-size:12px}.story-controls select{flex:1;min-width:145px}.story-controls button.selected{background:#1d7770;color:#fff}.story-status{font-size:11px;color:#527572;line-height:1.55}.story-next{display:flex;gap:5px;margin:9px 0 0;flex-wrap:wrap}.story-next span{padding:5px 8px;background:#d9ece4;border-radius:8px;font-size:11px;color:#35655e}.story-next span.current{background:#1c776f;color:white}.story-panel[hidden]{display:none}.notation-panel.story-notation svg{max-height:350px}.mode-tab{padding-left:4px;padding-right:4px}.mode-tab .mode-icon{font-size:20px}@media(max-width:390px){.mode-tab{font-size:10px}}
 
+
+/* Manuel compact également accessible depuis la partition immersive */
+.story-help-dialog{width:min(94vw,560px);max-height:min(86dvh,750px);overflow:auto;border:1px solid #b6d0c8;border-radius:16px;background:#fffdf8;color:#213b3d;box-shadow:0 12px 70px #112c3555;padding:0;z-index:11000}
+.story-help-dialog::backdrop{background:#0d252bc2}
+.story-help-content{padding:18px 22px 24px;font-size:14px;line-height:1.55}
+.story-help-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.story-help-header h2{font-size:21px;line-height:1.2;margin:0}
+.story-help-header button{background:#edf5f0;color:#153a3c;border:1px solid #b8cfc6;border-radius:9px;padding:8px 11px}
+.story-guide-main{background:#e2f1e9;padding:11px 12px;border-radius:9px}
+.story-rhythm-table{border-collapse:collapse;width:100%;margin:12px 0}
+.story-rhythm-table th,.story-rhythm-table td{border-bottom:1px solid #dfebe5;text-align:left;padding:7px}
+.story-rhythm-table th{font-size:12px;color:#52756d}
+.story-rhythm-table .story-symbol{font-family:'Noto Music','Noto Sans Symbols 2',serif;font-size:27px;color:#183d42;width:62px}
+
 /* Partition horizontale immersive. Native fullscreen/orientation lock are optional. */
 .notation-panel{position:relative}
 .score-open-button{position:absolute;right:9px;top:8px;z-index:2;border:1px solid #a8c9c1;background:#e3f2ea;color:#1b645d;font-weight:800;font-size:12px;padding:8px 11px;border-radius:10px;box-shadow:0 2px 6px #0001}
@@ -72,7 +86,7 @@ body.score-view-open{overflow:hidden}
         <div class="game-topline"><span id="modeLabel" class="micro-label">DÉCHIFFRAGE</span><span id="levelPill" class="level-pill">Débutant · Clé de sol</span></div>
         <section class="story-controls story-panel" id="storyPanel" hidden aria-label="Mode histoire">
           <div class="story-row"><button type="button" id="storyOneHand" class="selected">Une main</button><button type="button" id="storyTwoHands">Deux mains</button></div>
-          <div class="story-row"><label for="storyDay">Niveau</label><select id="storyDay" aria-label="Choisir un jour"></select></div>
+          <div class="story-row"><label for="storyDay">Niveau</label><select id="storyDay" aria-label="Choisir un jour"></select><button id="storyHelpButton" type="button" title="Comprendre les figures de notes">? Manuel</button></div>
           <div class="story-status" id="storyStatus">Joue les notes pour débloquer le jour suivant.</div>
           <div class="story-next" id="storyNext" aria-label="Notes à venir"></div>
           <details id="polyBench" hidden><summary>Diagnostic des accords</summary>
@@ -123,6 +137,7 @@ body.score-view-open{overflow:hidden}
     <header class="score-toolbar">
       <div class="score-title"><strong id="scoreTitle">Partition</strong><small id="scoreDetails">Jour 1 · Une main</small></div>
       <div class="score-toolbar-actions">
+        <button type="button" class="score-tool" id="scoreHelpButton" aria-label="Manuel de lecture">? <span>Manuel</span></button>
         <button type="button" class="score-tool" id="scoreSettingsButton" aria-label="Paramètres">⚙ <span>Réglages</span></button>
         <button type="button" class="score-tool score-exit" id="scoreCloseButton" aria-label="Quitter la partition">✕ <span>Quitter</span></button>
       </div>
@@ -139,6 +154,23 @@ body.score-view-open{overflow:hidden}
       </div>
     </footer>
   </section>
+
+  <dialog id="storyHelpDialog" class="story-help-dialog" aria-labelledby="storyHelpTitle">
+    <div class="story-help-content">
+      <div class="story-help-header"><h2 id="storyHelpTitle">Petit manuel de partition</h2><button id="storyHelpClose" type="button" aria-label="Fermer le manuel">✕</button></div>
+      <p class="story-guide-main">Dans <strong>Nota</strong>, seul le <strong>nom et l'octave des notes</strong> sont vérifiés. Les figures rythmiques servent à reconnaître une vraie partition : <strong>tu peux jouer aussi lentement que nécessaire</strong>.</p>
+      <table class="story-rhythm-table"><thead><tr><th>Symbole</th><th>Nom</th><th>Durée théorique</th></tr></thead><tbody>
+      <tr><td class="story-symbol">𝅝</td><td>Ronde</td><td>4 temps</td></tr>
+      <tr><td class="story-symbol">𝅗𝅥</td><td>Blanche</td><td>2 temps</td></tr>
+      <tr><td class="story-symbol">♩</td><td>Noire</td><td>1 temps</td></tr>
+      <tr><td class="story-symbol">♪</td><td>Croche</td><td>½ temps (deux pour un temps)</td></tr>
+      </tbody></table>
+      <p><strong>Mesure 4/4 :</strong> les notes d'une mesure représentent 4 temps au total. Les traits verticaux séparent les mesures.</p>
+      <p><strong>Hauteur :</strong> une note plus haute sur la portée correspond à une touche plus aiguë. Les petits traits hors de la portée s'appellent <em>lignes supplémentaires</em>. <strong>♯</strong> monte d'un demi-ton ; <strong>♭</strong> descend d'un demi-ton.</p>
+      <p><strong>Deux mains :</strong> la portée du haut (clé de sol) indique la mélodie. La portée du bas (clé de fa) indique l'accord à jouer au début de la mesure. L'accord peut ensuite continuer à résonner.</p>
+      <p class="story-guide-main">Les durées et accompagnements sont <strong>des adaptations pédagogiques</strong> : ce ne sont pas les éditions rythmiques originales des œuvres.</p>
+    </div>
+  </dialog>
 
   <dialog id="settingsDialog" aria-labelledby="settingsTitle"><form method="dialog" id="settingsForm" class="settings-sheet"><div class="settings-header"><div><span class="micro-label">PERSONNALISATION</span><h2 id="settingsTitle">Réglages</h2></div><button class="icon-button close-button" value="cancel" aria-label="Fermer" type="button" id="settingsClose">×</button></div><div class="settings-scroll">
     <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — hors portée proche</option><option value="advanced">Avancé — octaves supplémentaires</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
@@ -842,7 +874,7 @@ function renderStoryQuestion() {
   E('modeLabel').textContent='PARCOURS MUSICAL';
   E('taskTitle').textContent=state.completed?'Mélodie terminée !':day.title;
   E('taskSubtitle').textContent=state.completed?'Niveau suivant débloqué. Recommence ou choisis un autre jour.':state.storyHands===2
-    ?'Clé de sol : mélodie à droite. Clé de fa : accord à gauche toutes les quatre notes.'
+    ?'Clé de sol : mélodie à droite. Clé de fa : accord à gauche au début de chaque mesure.'
     :'Joue chaque note dans l’ordre pour progresser.';
   E('storyStatus').textContent=state.storyHands===2
     ?(expected.left.length?'Attaque l’accord de la main gauche et la note de la main droite ensemble.':'Main droite : mélodie. Tu peux maintenir l’accord précédent.')
@@ -854,7 +886,7 @@ function renderStoryQuestion() {
   E('listenLabel').textContent='Écouter la mélodie';
   E('skipButton').textContent=state.completed?'Recommencer ↻':state.storyBlocked?'Réessayer cette étape':'Avance à la bonne note';
   E('storyNext').innerHTML=day.right.slice(state.storyStep,Math.min(day.right.length,state.storyStep+5))
-    .map((n,i)=>`<span class="${i===0?'current':''}">${nameOfMidi(n)}</span>`).join('');
+    .map((n,i)=>`<span class="${i===0?'current':''}">${nameOfMidi(n)} <small>${({0.5:'♪',1:'♩',2:'𝅗𝅥',3:'𝅗𝅥·',4:'𝅝'})[day.durations?.[i+state.storyStep]??1]||'♩'}</small></span>`).join('');
   renderScores();
   if (scoreOpen) refreshScoreView();
 }
@@ -908,15 +940,19 @@ async function listenStory() {
     await sound.activate();
     if(state.mode!=='story'||token!==state.questionToken)return;
     const stepDuration=60/day.tempo;
-    const duration=day.right.length*stepDuration+1;
+    const duration=day.durations.reduce((sum,n)=>sum+n,0)*stepDuration+0.5;
     // Entire playback is excluded from mic recognition, including tail.
     state.storyListening=true;state.audioBlockedUntil=performance.now()+(duration+0.5)*1000;
     matcher.reset(true,[day.right[state.storyStep]]);state.readyForInput=false;
+    let beat=0;
+    const starts=new Map(day.measureStarts.map((start,measure)=>[start,measure]));
     day.right.forEach((m,i)=>{
-      sound.tone(m,i*stepDuration,stepDuration*0.88,0.27);
-      if(state.storyHands===2&&i%4===0) {
-        for(const bass of day.chords[Math.floor(i/4)]) sound.tone(bass,i*stepDuration,stepDuration*3.4,0.08);
+      const noteDuration=day.durations[i]*stepDuration;
+      sound.tone(m,beat*stepDuration,Math.max(0.13,noteDuration*0.88),0.27);
+      if(state.storyHands===2&&starts.has(i)) {
+        for(const bass of day.chords[starts.get(i)]) sound.tone(bass,beat*stepDuration,stepDuration*3.5,0.08);
       }
+      beat+=day.durations[i];
     });
     feedback('neutral','Écoute la mélodie. Le micro ne valide rien pendant la lecture.');
     setTimeout(()=>{
@@ -972,7 +1008,7 @@ function refreshScoreView() {
     element.classList.toggle('is-current',!state.completed && i===targetStep);
   });
   E('scoreTitle').textContent=day.title;
-  E('scoreDetails').textContent=`Jour ${day.day} · ${state.storyHands===2?'Deux mains':'Une main'} · ${Math.ceil(day.right.length/4)} mesures`;
+  E('scoreDetails').textContent=`Jour ${day.day} · ${state.storyHands===2?'Deux mains':'Une main'} · ${day.chords.length} mesures`;
   E('scoreProgress').textContent=state.completed?'Mélodie terminée':`Note ${targetStep+1} / ${day.right.length} · ${state.settings.attempts===0?'Essais illimités':`${Math.max(0,state.settings.attempts-state.tried)} essai(s) restant(s)`}`;
   E('scoreFollowButton').hidden=scoreFollowing;
   E('scoreMicButton').textContent=state.micPending?'Micro…':state.micOn?'● Micro actif':'○ Activer micro';
@@ -1021,6 +1057,13 @@ async function openScoreView() {
 }
 E('storyScoreButton').addEventListener('click',()=>void openScoreView());
 E('scoreCloseButton').addEventListener('click',closeScoreView);
+function openStoryGuide(){
+  const dialog=E('storyHelpDialog');
+  if(!dialog.open) dialog.showModal();
+}
+E('storyHelpButton').addEventListener('click',openStoryGuide);
+E('scoreHelpButton').addEventListener('click',openStoryGuide);
+E('storyHelpClose').addEventListener('click',()=>E('storyHelpDialog').close());
 E('scoreSettingsButton').addEventListener('click',openSettings);
 E('scoreListenButton').addEventListener('click',()=>void listenStory());
 E('scoreMicButton').addEventListener('click',()=>void toggleMic());

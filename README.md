@@ -1,6 +1,6 @@
 # Nota — Lecture de notes et oreille musicale
 
-Application musicale en français pour **Chrome sur Android**, utilisable avec un instrument ou la voix. Le projet est actuellement fourni sous la forme d'un **HTML autonome** (`index.html`) : aucun build et aucune dépendance JavaScript ne sont nécessaires.
+Application musicale en français pour **Chrome sur Android**, utilisable avec un instrument ou la voix. Le projet utilise un **HTML principal** (`index.html`) et des modules JavaScript locaux sous `src/` : aucun build et aucun serveur Internet ne sont nécessaires.
 
 ## Fonctions
 
@@ -68,13 +68,18 @@ git push
 
 Ne jamais committer de mot de passe, token, `.env` ou enregistrements vocaux. `git pull --ff-only` avant chaque nouvelle modification. Ne pas utiliser `git push --force` sur `main`.
 
-## Mode histoire — piano (1 et 2 mains)
+## Mode Histoire — 30 extraits pianistiques (1 ou 2 mains)
 
-- **Histoire → Une main** : quatre jours d'apprentissage avec *Frère Jacques*, *Au clair de la lune*, *Ode à la joie* et *Ah ! vous dirai-je, maman* (mélodies traditionnelles / classiques, arrangements pédagogiques simplifiés créés pour Nota). Les notes s'affichent en clé de sol et la mélodie complète peut être écoutée avant de la jouer.
-- **Histoire → Deux mains** : clé de sol (mélodie main droite) et clé de fa (accord de trois notes main gauche au début de chaque groupe de quatre notes, puis accord éventuellement maintenu). La partition affiche les accords, et le moteur attend les notes simultanées aux étapes d'accord.
-- Le joueur avance **uniquement après la bonne note ou le bon accord**. Le nombre d'essais est celui des paramètres : une fois épuisé, un bouton **Réessayer cette étape** est proposé, sans saut automatique.
-- La progression des jours est conservée localement et séparément pour les deux mondes. Aucun enregistrement sonore n'est envoyé ou stocké.
-- L'exercice ne vérifie pas encore le rythme, la durée ou le doigté ; les accords sont estimés par le microphone et **l'application ne peut pas savoir quelle main presse physiquement les touches**.
+- **30 jours**, désormais avec des thèmes connus et variés : *Ode à la joie*, *Für Elise*, *Korobeïniki* (mélodie folklorique connue via Tetris), *Marche turque*, *Canon de Pachelbel*, *Dans l’antre du roi de la montagne*, *Casse-Noisette*, *The Entertainer*, *Sakura Sakura*, *La Marseillaise* et d'autres.
+- Ces **extraits pédagogiques volontairement courts (environ huit mesures)** sont des adaptations simplifiées originales ; ils ne sont **pas des partitions intégrales, ni des transcriptions critiques fidèles** des sources historiques. Les accords de main gauche sont créés pour Nota. Voir [le catalogue détaillé](docs/CATALOGUE-30-MORCEAUX.md).
+- **Histoire → Une main** : joue les notes de la mélodie sur la portée en clé de sol.
+- **Histoire → Deux mains** : mélodie à droite (clé de sol) et accords de trois notes à gauche (clé de fa), un accord au début de chaque mesure, avec maintien possible pendant la suite.
+- **Écouter** joue le thème en respectant les durées pédagogiques affichées. **Pour valider, seuls les numéros des notes et leurs octaves comptent** : ni la durée, ni la régularité, ni le tempo, ni la dynamique ne sont vérifiés.
+- La partition complète est disponible avec **⛶ Partition** (défilement et suivi automatique). Elle présente noires, croches et blanches, des barres de mesure, les ♯ et les lignes supplémentaires. Des rondes sont utilisées pour les accords main gauche.
+- Le bouton **? Manuel** (vue normale et plein écran) rappelle la lecture en clé de sol/fa, les figures rythmiques (ronde 4, blanche 2, noire 1, croche ½), les mesures à 4 temps et les altérations.
+- Le nombre d'essais dépend des réglages. Une erreur ne fait jamais passer à la note suivante. Après épuisement, il faut recommencer l'étape.
+- Chaque monde possède sa propre progression sauvegardée localement. Les premiers niveaux commencent avec des thèmes plus attractifs que *Frère Jacques* ; les anciens jours sont remplacés. Les niveaux déjà débloqués restent débloqués en nombre, mais leurs titres changent.
+- Aucun morceau pop récent protégé n'a été recopié : un projet personnel hébergé dans un dépôt public n'annule pas les droits sur ces compositions.
 
 ### Activer le détecteur polyphonique pour deux mains
 
@@ -100,6 +105,7 @@ Le détecteur renvoie une liste de notes MIDI et leurs probabilités (hauteur av
 python -m unittest discover -s tests -v
 # Si Node est disponible sur l'appareil ou le PC :
 node tests/test_story.mjs
+node tests/test_score_view.mjs
 node tests/test_ledger_lines.js
 ```
 
@@ -113,12 +119,14 @@ En cas de blocage, dérouler **Diagnostic du microphone** sous le bouton et note
 
 - [`CDC.md`](./CDC.md) : cahier des charges fonctionnel de référence.
 - [`docs/CDC-MISSION-TERMUX.md`](./docs/CDC-MISSION-TERMUX.md) : objectifs et critères de cette mise en dépôt.
+- [`docs/CATALOGUE-30-MORCEAUX.md`](./docs/CATALOGUE-30-MORCEAUX.md) : liste complète des thèmes et leurs limites.
+- [`docs/CDC-MISSION-30-MORCEAUX.md`](./docs/CDC-MISSION-30-MORCEAUX.md) : critères de validation du nouveau catalogue.
 
 ## Tests et limites
 
 Le moteur original V2 a été vérifié avec **17 tests unitaires** et deux scénarios de navigateur simulé (lecture, oreille, notes justes/fausses, refus micro). Le navigateur de test n'utilise **pas** le véritable microphone Android ; le premier test acoustique sur le téléphone reste nécessaire.
 
-La version du dépôt est monofichier ; les sources originales modulaires et les suites de tests correspondantes ont été conservées dans l'archive V2 de développement mais ne sont pas incluses ici. Fonction actuelle : **une note à la fois**, pas d'accords. Aucun son n'est téléchargé ni conservé par Nota.
+Le HTML est l’entrée de l’application et les modules métier sont dans `src/`. Les modes Lecture et Oreille valident une note isolée ; en Histoire deux mains, un accord peut être reconnu par le modèle optionnel installé. Les tests de navigateur utilisent un microphone simulé : la précision du modèle devra être mesurée sur ton piano et ton téléphone Android. Aucun son n'est téléchargé ni conservé pendant les exercices.
 
 ## Licence
 
@@ -126,7 +134,7 @@ MIT (voir `LICENSE`). Les formes des clés de sol/fa proviennent de Noto Music, 
 
 ## Vue Partition — mode histoire (paysage)
 
-Dans **Histoire**, le bouton **⛶ Partition** situé sur la portée ouvre une vue dédiée. L'affichage compact habituel reste disponible. La partition complète est présentée horizontalement : quatre notes de mélodie par mesure, clé de sol et, en monde **Deux mains**, clé de fa avec l'accord de main gauche tenu sur quatre notes. Ce format est pédagogique : il ne contrôle pas encore la durée exacte des notes ni les nuances.
+Dans **Histoire**, le bouton **⛶ Partition** situé sur la portée ouvre une vue dédiée. L'affichage compact habituel reste disponible. La partition complète est présentée horizontalement : des mesures pédagogiques de **4 temps**, parfois avec trois, quatre ou cinq notes de mélodie, en clé de sol, et en monde **Deux mains**, clé de fa avec un accord tenu sur chaque mesure. Elle affiche des croches, noires, blanches, rondes, des ♯ et les lignes supplémentaires. Elle **ne contrôle pas** le rythme joué ni les nuances.
 
 - La vue demande le **plein écran** et le **paysage** à Chrome Android. Selon le téléphone, ces autorisations peuvent être refusées : dans ce cas, l'affichage immersif reste utilisable et il faut tourner manuellement le téléphone.
 - La note attendue est surlignée, les notes terminées deviennent atténuées, et la partition **défile automatiquement** à mesure que le joueur valide ses notes.

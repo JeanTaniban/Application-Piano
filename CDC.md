@@ -849,3 +849,26 @@ L'application essaie d'afficher la partition en plein écran et en orientation p
 - AC-P06 — Le panneau de réglages et l'activation du microphone restent accessibles en vue Partition.
 - AC-P07 — La sortie de la partition ne réinitialise pas le jour, les essais ou la note en cours.
 - AC-P08 — Les restrictions de plein écran/paysage ne bloquent pas le mode.
+
+
+---
+
+## Extension du 28 novembre 2026 — catalogue de 30 jours et lecture des valeurs
+
+**Objectif :** rendre le mode histoire suffisamment attractif pour une pratique régulière en remplaçant les premiers airs enfantins par un catalogue de 30 extraits musicaux reconnaissables, à une ou deux mains.
+
+**Exigences fonctionnelles de cette extension :**
+
+1. Afficher exactement 30 journées avec un titre identifiable et un compositeur ou une origine.
+2. Permettre l’écoute de chaque extrait, avec la bonne suite de hauteurs et une version rythmique pédagogique audible.
+3. Afficher sur la partition une ou deux portées, des barres de mesure, des lignes supplémentaires, des altérations et des figures rythmiques variées.
+4. Ne jamais juger le rythme, le tempo ou la durée des notes **jouées par l’utilisateur** ; seule la conformité des hauteurs présentées, avec les octaves, décide de la progression.
+5. En monde deux mains, exiger un accord au début de chaque mesure, puis la mélodie ; le maintien de l’accord précédent doit être toléré selon les règles actuelles.
+6. Respecter les réglages existants du nombre d’essais et conserver la progression distincte des deux mondes.
+7. Ouvrir un manuel rapide depuis les vues compacte et plein écran, couvrant ronde (4 temps), blanche (2), noire (1), croche (½), clés, lignes supplémentaires et altérations.
+8. Fonctionner hors ligne après installation du modèle optionnel pour les accords. Conserver le serveur privé à `127.0.0.1`.
+9. Utiliser uniquement des œuvres anciennes ou traditionnelles du domaine public ; tous les arrangements pédagogiques embarqués doivent être créés pour Nota. Ne pas recopier des mélodies pop récentes protégées.
+
+**Périmètre et limite :** chaque journée contient un extrait simplifié, non une édition complète ou une retranscription fidèle du rythme original. Les arrangements sont à tester à l’oreille contre des sources musicologiques avant d’en revendiquer l’exactitude. Le piano réel et le microphone Android nécessitent toujours une validation acoustique.
+
+**Critères de validation :** 30 identifiants uniques, 30 séries de mesures à 4 temps, 30 accompagnements à deux mains ; représentations graphiques correctes, tests de progression, tests du détecteur simulé et test de navigation en plein écran sans erreurs JavaScript. Le rythme ne figure dans aucun critère de correction des réponses.
