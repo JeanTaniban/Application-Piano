@@ -48,3 +48,12 @@ class MusicXMLImportTest(unittest.TestCase):
         self.assertEqual(data["measures"][0]["meter"],[3,8])
         self.assertEqual(len([m for m in data["measures"] if any(x.get("repeat") == "backward" for x in m["markers"])]),2)
         self.assertEqual(len([m for m in data["measures"] if any("octaveShift" in x for x in m["markers"])]),2)
+
+    def test_complete_mozart_source_is_importable(self):
+        source=ROOT / "scores/source/mozart-k545-mvt1.musicxml"
+        data=read_score(source.read_bytes(), source_url="sightreader/sheet-music", license_="MIT")
+        self.assertEqual(data["measureCount"],73)
+        self.assertGreater(data["noteCount"],900)
+        self.assertTrue(any(note["staff"]==2 for m in data["measures"] for note in m["notes"]))
+        self.assertEqual(sum(sum(mk.get("repeat")=="backward" for mk in m["markers"]) for m in data["measures"]),2)
+        self.assertEqual(sum(sum(mk.get("repeat")=="forward" for mk in m["markers"]) for m in data["measures"]),1)

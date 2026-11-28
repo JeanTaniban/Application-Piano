@@ -196,3 +196,7 @@ La partition de référence OpenScore CC0 est utilisée **sans inventer de notes
 - Le micro PitchPlease ou le clavier manuel servent à valider les hauteurs ; **l'exactitude acoustique Android reste à mesurer**.
 
 Important : cette progression organise une édition intégrale expérimentale, sans prétendre que la gravure et toutes les indications instrumentales soient déjà certifiées. Les 29 autres thèmes du catalogue restent à convertir individuellement, avec leurs sources de référence.
+
+### Deuxième partition intégrale en préparation
+
+Une source du **premier mouvement de la Sonate K.545 de Mozart** (73 mesures, deux portées) est archivée sous `scores/source/mozart-k545-mvt1.musicxml`. La provenance et la licence MIT du dépôt source sont documentées dans [SOURCE-MOZART-K545.md](docs/SOURCE-MOZART-K545.md). Cette œuvre n'apparaît **pas encore** comme exercice jouable : ses reprises doivent être ajoutées puis vérifiées avant de l'activer. Il s'agit de progresser vers des partitions intégrales, sans transformer de faux extraits en « versions exactes ».
