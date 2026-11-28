@@ -1,0 +1,11 @@
+# Fichiers temporaires et privés
+.DS_Store
+*.log
+*.tmp
+*.swp
+__pycache__/
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
