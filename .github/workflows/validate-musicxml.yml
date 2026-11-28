@@ -10,6 +10,7 @@ on:
       - "src/integral-score.mjs"
       - "src/integral-chapters.mjs"
       - "tests/test_integral_chapters.mjs"
+      - "tests/test_integral_chapters_browser.py"
       - "src/integral-render.mjs"
       - "src/integral-ui.mjs"
       - "tests/test_integral_browser.py"
