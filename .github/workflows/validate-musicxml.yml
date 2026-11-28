@@ -8,6 +8,8 @@ on:
       - "tests/test_musicxml_import.py"
       - ".github/workflows/validate-musicxml.yml"
       - "src/integral-score.mjs"
+      - "src/integral-chapters.mjs"
+      - "tests/test_integral_chapters.mjs"
       - "src/integral-render.mjs"
       - "src/integral-ui.mjs"
       - "tests/test_integral_browser.py"
@@ -45,7 +47,9 @@ jobs:
           print('IMPORT SOURCE OK:',data['title'],data['measureCount'],'mesures',data['noteCount'],'notes')
           PY
       - name: Validation du déroulement des reprises et des accords
-        run: node tests/test_integral_score.mjs /tmp/fuer-elise.json
+        run: |
+          node tests/test_integral_score.mjs /tmp/fuer-elise.json
+          node tests/test_integral_chapters.mjs /tmp/fuer-elise.json
       - name: Comparaison du rendu de chaque note écrite
         run: node tests/test_integral_render.mjs /tmp/fuer-elise.json
       - name: Tester le serveur privé et l'interface sans dépendances

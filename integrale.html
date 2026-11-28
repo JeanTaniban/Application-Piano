@@ -27,6 +27,11 @@ main{padding:10px max(12px,env(safe-area-inset-left));max-width:1800px;margin:au
 .accidental{font-family:serif;font-size:24px;fill:#193d42}.rest{font-family:serif;font-size:27px;fill:#54706d}
 .dot{fill:#193d42}.grace-label{font-size:10px;fill:#5e8680}.repeat{font-size:17px}
 .panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chapters{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:9px 0;display:grid;grid-template-columns: minmax(0,1fr) auto;gap:9px;align-items:center}
+.chapters label{font-weight:750;display:flex;flex-direction:column;gap:5px}
+.chapters select{width:100%;max-width:440px;padding:9px;border:1px solid #9dbbb2;border-radius:8px;background:white;color:var(--ink)}
+#chapterInfo{grid-column:1/-1;color:#55756e;font-size:12px;line-height:1.55}
+@media(max-width:500px){.chapters{grid-template-columns:1fr}.chapters .btn{width:100%}}
 #progress{font-variant-numeric:tabular-nums;font-weight:800}
 #pageNum{font-variant-numeric:tabular-nums;min-width:92px;text-align:center}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
@@ -47,6 +52,13 @@ details summary{cursor:pointer;font-weight:800}
 <button id="fullscreen" class="btn" type="button">⛶ Paysage</button><a class="btn" href="/">Quitter</a></div></header>
 <main>
 <div id="warning" class="status">Version expérimentale. Les hauteurs proviennent de la partition intégrale de 106 mesures ; le rendu est pédagogique, pas une reproduction gravée exacte. Rythme NON évalué. Microphone polyphonique à installer dans Termux.</div>
+<section class="chapters" aria-label="Progression des jours">
+ <label for="chapter">Parcours progressif · Für Elise
+  <select id="chapter" aria-label="Choisir le jour ou le mode libre"><option value="1">Jour 1</option></select>
+ </label>
+ <button class="btn primary" id="nextChapter" type="button" hidden>Jour suivant ▶</button>
+ <div id="chapterInfo">16 jours cumulatifs · les premières mesures, puis toute l'œuvre.</div>
+</section>
 <div class="panel"><button class="btn" id="previous">◀ Mesures précédentes</button><strong id="pageNum">Page —</strong><button class="btn" id="next">Mesures suivantes ▶</button>
 <button class="btn" id="follow">Recentrer / suivre</button>
 <span id="progress">Chargement…</span></div>

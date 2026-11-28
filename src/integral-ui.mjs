@@ -1,4 +1,5 @@
 import {timelineFromSource,releasePitches,allowedSustain} from './integral-score.mjs';
+import {buildLessons,readSelected,writeSelected,readUnlocked,readCheckpoint,writeCheckpoint,completeLesson,lessonForSelection} from './integral-chapters.mjs';
 import {renderPage,pagesCount,pageForStep} from './integral-render.mjs';
 import {ScoreMatch} from './score-match.mjs';
 import {PianoPolyphonic} from './polyphonic.mjs';
@@ -8,6 +9,7 @@ const nfr=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La
 const label=n=>nfr[(n%12+12)%12]+(Math.floor(n/12)-1);
 const persistedKey=h=>'nota-integral-progress-'+h;
 let source=null,game=null,hands=1,current=0,page=0,follow=true;
+let lessons=[],selection=1,lesson=null;
 let model=null,poly=null,running=false,blocked=false,tried=0,previewing=false;
 let audioContext=null,playing=[],endTimer=null,manual=new Set();
 let matcher=new ScoreMatch(),latest='',busy=false;
@@ -15,7 +17,47 @@ function status(message){$('message').textContent=message;}
 function loadIndex(h){
  try{return Math.max(0,Number.parseInt(localStorage.getItem(persistedKey(h))||'0',10)||0);}catch{return 0;}
 }
-function saveIndex(){try{localStorage.setItem(persistedKey(hands),String(current));}catch{/* restricted storage */}}
+function saveIndex(){
+ if(selection==='free'){
+  try{localStorage.setItem(persistedKey(hands),String(current));}catch{/* restricted storage */}
+ }else if(lesson)writeCheckpoint(localStorage,hands,lesson,current);
+}
+function displayLessons(){
+ const select=$('chapter');select.replaceChildren();
+ const unlocked=readUnlocked(localStorage,hands,lessons.length);
+ for(const entry of lessons){
+  const option=document.createElement('option');
+  option.value=String(entry.day);
+  option.textContent='Jour '+entry.day+' · '+entry.totalBars+' passages de mesures'+(entry.day>unlocked?' 🔒':'');
+  option.disabled=entry.day>unlocked;
+  select.appendChild(option);
+ }
+ const free=document.createElement('option');
+ free.value='free';free.textContent='Œuvre entière · mode libre';
+ select.appendChild(free);
+ select.value=String(selection);
+ $('chapterInfo').textContent=selection==='free'
+  ? 'Mode libre · 127 passages de mesures, sans verrouillage. Ancienne progression conservée.'
+  : 'Jour '+selection+' / '+lessons.length+' · '+lesson.totalBars+' passages de mesures à jouer depuis le début'
+    +' · '+lesson.addedBarCount+' nouveau(x) passage(s) depuis le jour précédent.'
+    +(unlocked>selection?' · Jour réussi ✓':'');
+ $('nextChapter').hidden=selection==='free'||current<lesson.endStep||selection>=lessons.length;
+}
+function chooseLesson(day,{persist=true}={}){
+ if(!game)return;
+ if(persist)writeSelected(localStorage,hands,day,lessons);
+ selection=day;
+ lesson=lessonForSelection(game,lessons,day);
+ current=day==='free'?Math.min(loadIndex(hands),game.steps.length):readCheckpoint(localStorage,hands,lesson);
+ blocked=current>=lesson.endStep;tried=0;manual.clear();
+ matcher.reset(true,current<game.steps.length?game.steps[current].pitches:[]);
+ follow=true;
+ page=pageForStep(game,Math.max(0,Math.min(current,lesson.endStep-1)));
+ draw();
+ status(blocked?(day==='free'?'Œuvre déjà terminée.':'Jour déjà réussi. Passe au suivant ou rejoue ce jour.')
+  :'Prêt. '+(day==='free'?'Œuvre complète disponible.':'Jour '+day+' · notes nouvelles à la suite des précédentes.'));
+}
+
 function stopPreview(){
  for(const n of playing){try{n.stop(0);}catch{/* already stopped */}}
  playing=[];if(endTimer)clearTimeout(endTimer);endTimer=null;previewing=false;
@@ -29,13 +71,10 @@ function pending(){
 function setMode(h){
  if(!source)return;
  stopPreview();stopMicro();hands=h;game=timelineFromSource(source,{hands:h});
- current=Math.min(loadIndex(h),game.steps.length);
- tried=0;blocked=current>=game.steps.length;matcher.reset(true,pending());
- follow=true;page=blocked?pagesCount(game)-1:pageForStep(game,current);manual.clear();
+ lessons=buildLessons(game);
  $('one').classList.toggle('selected',hands===1);
  $('two').classList.toggle('selected',hands===2);
- draw();
- status('Prêt. Pour valider les accords, active le microphone polyphonique ou le clavier de secours.');
+ chooseLesson(readSelected(localStorage,hands,lessons),{persist:false});
 }
 function draw(){
  if(!game)return;
@@ -45,8 +84,13 @@ function draw(){
  $('previous').disabled=page===0;
  $('next').disabled=page>=count-1;
  $('follow').textContent=follow?'Suivi automatique ✓':'Recentrer / suivre';
- const step=blocked&&current>=game.steps.length?null:game.steps[current];
- $('progress').textContent=step?'Mesure '+step.measure+' · Étape '+(current+1)+'/'+game.steps.length:'Œuvre terminée · '+game.steps.length+' attaques';
+ const step=current>=lesson.endStep?null:game.steps[current];
+ $('progress').textContent=step?
+  (selection==='free'?'Mesure '+step.measure+' · Étape '+(current+1)+'/'+game.steps.length
+    :'Jour '+selection+' · Mesure '+step.measure+' · Étape '+(current+1)+'/'+lesson.endStep)
+  :(selection==='free'?'Œuvre terminée · '+game.steps.length+' attaques'
+    :'Jour '+selection+' réussi · '+lesson.endStep+' attaques');
+ displayLessons();
  $('expected').innerHTML=(step?.pitches||[]).map(n=>'<span class="pitch">'+label(n)+'</span>').join('');
  $('retry').disabled=!blocked;
  $('manual').innerHTML='';
@@ -77,9 +121,13 @@ function changePage(delta){
 function nextStep(){
  const previous=game.steps[current];
  current++;tried=0;manual.clear();saveIndex();
- if(current>=game.steps.length){
-   stopMicro();blocked=true;current=game.steps.length;saveIndex();
-   draw();status('Partition parcourue ! Toutes les attaques ont été validées.');return;
+ if(current>=lesson.endStep){
+  stopMicro();blocked=true;current=lesson.endStep;saveIndex();
+  if(selection!=='free')completeLesson(localStorage,hands,selection,lessons.length);
+  draw();
+  status(selection==='free'?'Œuvre parcourue ! Toutes les attaques ont été validées.'
+   :'Jour '+selection+' validé ! La suite est débloquée. Tu peux rejouer ou continuer.');
+  return;
  }
  const upcoming=game.steps[current];
  matcher.reset(releasePitches(previous,upcoming).length>0,releasePitches(previous,upcoming));
@@ -115,7 +163,7 @@ function micError(error){
 }
 async function toggleMicro(){
  if(running){stopMicro();status('Micro arrêté.');return;}
- if(blocked&&current>=game.steps.length){status('Œuvre terminée. Clique sur Réessayer pour recommencer.');return;}
+ if(blocked&&current>=lesson.endStep){status('Jour terminé. Passe au suivant ou clique sur Réessayer.');return;}
  if(!model){status('Modèle piano absent : installe-le avec python scripts/install-pitchplease.py, puis piano restart.');return;}
  // Detector creation/start is deliberately initiated during the user click.
  poly=new PianoPolyphonic(model,handleFrame,micError);
@@ -171,7 +219,19 @@ async function requestLandscape(){
 $('one').onclick=()=>setMode(1);$('two').onclick=()=>setMode(2);
 $('previous').onclick=()=>changePage(-1);$('next').onclick=()=>changePage(1);
 $('follow').onclick=()=>{if(!game)return;follow=true;page=current>=game.steps.length?pagesCount(game)-1:pageForStep(game,current);draw();};
-$('retry').onclick=()=>{if(!game)return;if(current>=game.steps.length){current=0;page=0;follow=true;saveIndex();}blocked=false;tried=0;matcher.reset(true,pending());draw();status('Nouvel essai : relâche les touches.');};
+$('retry').onclick=()=>{if(!game)return;if(current>=lesson.endStep){current=lesson.startStep;page=pageForStep(game,current);follow=true;saveIndex();}blocked=false;tried=0;matcher.reset(true,pending());draw();status('Nouvel essai : relâche les touches.');};
+$('chapter').onchange=()=>{
+ const raw=$('chapter').value;
+ const value=raw==='free'?'free':Number(raw);
+ if(value!=='free'&&(value<1||value>readUnlocked(localStorage,hands,lessons.length))){
+  displayLessons();status('Jour non débloqué.');return;
+ }
+ stopPreview();stopMicro();chooseLesson(value);
+};
+$('nextChapter').onclick=()=>{
+ if(selection==='free'||current<lesson.endStep||selection>=lessons.length)return;
+ stopPreview();stopMicro();chooseLesson(selection+1);
+};
 $('mic').onclick=toggleMicro;$('preview').onclick=previewPage;
 $('fullscreen').onclick=requestLandscape;
 $('manualSubmit').onclick=()=>submit([...manual],'manuel');

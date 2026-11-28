@@ -184,3 +184,15 @@ L'interface utilise six mesures par page, permet de parcourir la partition et su
 **Statut : expérimental, pas encore certifié « édition intégrale jouable sans erreur ».** L'affichage pédagogique ne retranscrit pas encore toutes les subtilités de l'édition (par exemple les faisceaux, triolets et octaves graphiques). Les tests automatiques de conversion et de répétition sont disponibles dans GitHub Actions ; la comparaison visuelle et le microphone réel sur Android restent à effectuer.
 
 [CDC du lecteur expérimental](docs/CDC-MISSION-LECTEUR-INTEGRAL.md).
+
+## Für Elise intégral : progression sur 16 jours (nouveau)
+
+La partition de référence OpenScore CC0 est utilisée **sans inventer de notes**. Dans **Histoire → Découvrir Für Elise intégral** (`/integrale.html`), la liste des jours propose désormais **16 sessions cumulatives** : jour 1 = 4 passages de mesures, jour 10 = 64 passages et jour 16 = l'ensemble des 127 passages après reprises (106 mesures écrites). Tous les jours redémarrent au début et ajoutent progressivement de nouvelles mesures, sans évaluer le rythme.
+
+- Un jour est débloqué **seulement après la réussite du précédent**, et la réussite est sauvegardée localement.
+- Les progressions **une main** et **deux mains** sont distinctes ; reprendre une session retrouve la bonne étape.
+- Le bouton **Jour suivant** apparaît après la dernière attaque du jour. Les jours déjà acquis peuvent être rejoués.
+- **Œuvre entière · mode libre** garde l'accès à la partition intégrale, ainsi que l'ancienne sauvegarde de la page intégrale. Ce mode n'entraîne pas de déblocage automatique des jours.
+- Le micro PitchPlease ou le clavier manuel servent à valider les hauteurs ; **l'exactitude acoustique Android reste à mesurer**.
+
+Important : cette progression organise une édition intégrale expérimentale, sans prétendre que la gravure et toutes les indications instrumentales soient déjà certifiées. Les 29 autres thèmes du catalogue restent à convertir individuellement, avec leurs sources de référence.

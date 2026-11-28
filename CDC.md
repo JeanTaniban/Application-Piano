@@ -887,3 +887,7 @@ Aucun morceau ne doit être présenté comme « intégral et fidèle » avant r�
 - Activé : jouer La4 440 Hz avant chaque note cible ; désactivé : ne jouer que la note cible.
 - Lors d'un changement, réécouter la note en cours avec le nouveau réglage si l'exercice n'est ni terminé ni en validation.
 - Synchroniser cet interrupteur avec les paramètres existants, conserver le choix entre les sessions, et ne jamais réinitialiser score ou progression par cette action.
+
+## Progression cumulative du mode Histoire sur les œuvres intégrales
+
+Les œuvres intégrales peuvent être réparties en jours successifs. Chaque jour réutilise les premières mesures puis introduit de nouveaux passages provenant **exclusivement de la partition de référence**, sans altérer leur hauteur ou leur ordre. Le dernier jour comporte la totalité de l'œuvre et les reprises. Chaque main possède sa propre progression ; un jour n'est débloqué qu'après réussite du précédent. Un mode libre continue d'autoriser l'accès intégral, sans déverrouiller artificiellement le parcours. La progression et le passage en mode libre ne modifient pas le principe d'évaluation : seules les notes correctes sont exigées, pas le rythme.
