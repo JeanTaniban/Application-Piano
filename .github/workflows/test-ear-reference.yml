@@ -1,0 +1,25 @@
+name: Nota — tests de non-régression
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tests/test_ear_reference.mjs"
+      - ".github/workflows/test-ear-reference.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: NodeJS — oreille, histoire et partition
+        run: |
+          node tests/test_ear_reference.mjs
+          node tests/test_story.mjs
+          node tests/test_score_view.mjs
+      - name: Python — non-régression
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v

@@ -59,6 +59,11 @@ body.score-view-open{overflow:hidden}
 .score-bottom .score-tool{background:#e8f4ec;border-color:#beded2}.score-bottom .score-mic{background:#1b655d;color:white;border-color:#1b655d}
 @media (max-width:600px){.score-toolbar{padding:7px 10px;min-height:52px}.score-title strong{font-size:16px}.score-title small{font-size:10px}.score-tool{padding:8px;min-height:36px;font-size:11px}.score-bottom{padding:7px 9px;min-height:66px;gap:7px}.score-bottom-status span{max-width:37vw}.score-toolbar-actions{gap:4px}}
 @media (max-height:360px) and (orientation:landscape){.score-toolbar{min-height:42px;padding-block:4px}.score-bottom{min-height:50px;padding-block:4px}.score-bottom-status small{display:none}}
+
+/* Oreille musicale : référence La directement accessible sans ouvrir les réglages. */
+.ear-reference-control{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-3px 1px 15px;padding:13px 15px;border:1px solid #d6e2df;border-radius:12px;background:#eff6f0;color:#315b55;cursor:pointer;font-size:13px}
+.ear-reference-control strong{display:block;font-size:13px}.ear-reference-control small{display:block;color:#638078;font-size:11px;margin-top:3px}
+.ear-reference-control input{width:24px;height:24px;flex:none;accent-color:#147d77;cursor:pointer}
 </style>
   <title>Nota — Lire & écouter</title>
 </head>
@@ -109,6 +114,10 @@ body.score-view-open{overflow:hidden}
           <strong id="secretLabel">Note secrète</strong><small id="secretHint">Écoute attentivement, puis reproduis le son.</small>
         </div>
 
+        <label id="earReferenceControl" class="ear-reference-control hidden" for="earReferenceToggle">
+          <span><strong>La 440 Hz avant la note</strong><small id="earReferenceStatus">Activé</small></span>
+          <input type="checkbox" id="earReferenceToggle" aria-label="Activer le La 440 Hz de référence" checked>
+        </label>
         <div class="actions-row"><button id="listenButton" class="secondary-button" type="button"><span aria-hidden="true">♫</span><span id="listenLabel">Entendre la note</span></button><button id="skipButton" class="text-button" type="button">Passer <span aria-hidden="true">→</span></button></div>
         <div class="card-divider"></div>
         <div id="feedback" class="feedback neutral" role="status" aria-live="polite"><span class="feedback-symbol" id="feedbackSymbol">•</span><span id="feedbackText">Prêt pour la première note.</span></div>
@@ -541,6 +550,18 @@ function readSettings() {
 function saveSettings() {
   try { localStorage.setItem('nota-settings', JSON.stringify(state.settings)); } catch { /* storage disabled */ }
 }
+function syncEarReferenceUI() {
+  const enabled = !!state.settings.referenceLa;
+  E('earReferenceToggle').checked = enabled;
+  E('referenceToggle').checked = enabled;
+  E('earReferenceStatus').textContent = enabled ? 'Activé · oreille relative' : 'Désactivé · sans référence';
+  if (state.mode === 'ear' && !state.completed) {
+    E('modeLabel').textContent = enabled ? 'OREILLE RELATIVE' : 'OREILLE SANS RÉFÉRENCE';
+    E('secretHint').textContent = enabled
+      ? 'La 440 Hz de référence, puis la note à retrouver.'
+      : 'Écoute attentivement, puis reproduis le son.';
+  }
+}
 function cancelTimers() {
   clearTimeout(state.advanceTimer);
   clearTimeout(state.audioTimer);
@@ -623,9 +644,10 @@ function renderQuestion() {
   E('taskSubtitle').textContent = ear ? 'Écoute le son, puis rejoue exactement la même note.' : 'Observe la portée, puis joue sur ton piano.';
   E('notationPanel').classList.toggle('hidden', ear);
   E('earPanel').classList.toggle('hidden', !ear);
+  E('earReferenceControl').classList.toggle('hidden', !ear);
   E('listenLabel').textContent = ear ? 'Réécouter la note' : 'Entendre la note';
   E('secretLabel').textContent = 'Note secrète';
-  E('secretHint').textContent = state.settings.referenceLa ? 'La 440 Hz de référence, puis la note à retrouver.' : 'Écoute attentivement, puis reproduis le son.';
+  syncEarReferenceUI();
   if (!ear) renderStaff(state.question);
   renderScores();
 }
@@ -1145,6 +1167,22 @@ function respondFromKeyboard(event) {
 E('settingsButton').addEventListener('click', openSettings);
 E('settingsClose').addEventListener('click', () => E('settingsDialog').close());
 E('settingsForm').addEventListener('submit', applySettings);
+E('earReferenceToggle').addEventListener('change', event => {
+  const enabled = event.target.checked;
+  if (state.settings.referenceLa === enabled) return;
+  state.settings.referenceLa = enabled;
+  saveSettings();
+  syncEarReferenceUI();
+  // The new choice applies to the CURRENT note, without resetting the score.
+  // A queued replay must not start with the previous reference setting.
+  clearTimeout(state.audioTimer);
+  state.audioTimer = null;
+  if (state.mode === 'ear' && !state.pending && !state.completed && state.question) {
+    sound.silence();
+    void playTarget();
+  }
+});
+
 E('readingMode').addEventListener('click', () => switchMode('reading'));
 E('earMode').addEventListener('click', () => switchMode('ear'));
 E('storyMode').addEventListener('click', () => switchMode('story'));

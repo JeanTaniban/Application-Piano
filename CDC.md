@@ -880,3 +880,10 @@ L'application essaie d'afficher la partition en plein écran et en orientation p
 Les 30 exercices actuellement publiés sont des adaptations pédagogiques, **et non des partitions intégrales exactes**. Chaque morceau devra désormais être fondé sur une édition intégrale librement réutilisable, avec origine, licence, musique complète, hauteurs, silences, deux mains, reprises et variantes éditoriales vérifiées. Le rythme doit être transcrit comme dans la source, mais **le joueur n'est pas évalué sur sa vitesse ou la durée des notes**.
 
 Aucun morceau ne doit être présenté comme « intégral et fidèle » avant réussite des contrôles du [CDC de mission](docs/CDC-MISSION-EDITIONS-INTEGRALES.md). Statut initial : **0/30 morceaux vérifiés ; source intégrale de Für Elise archivée, import testée, non encore intégrée dans le jeu**.
+
+## Interrupteur direct — référence La en mode Oreille
+
+- Afficher un interrupteur « La 440 Hz avant la note » directement dans **Oreille musicale**, et le masquer dans **Lecture** et **Histoire**.
+- Activé : jouer La4 440 Hz avant chaque note cible ; désactivé : ne jouer que la note cible.
+- Lors d'un changement, réécouter la note en cours avec le nouveau réglage si l'exercice n'est ni terminé ni en validation.
+- Synchroniser cet interrupteur avec les paramètres existants, conserver le choix entre les sessions, et ne jamais réinitialiser score ou progression par cette action.

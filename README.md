@@ -111,6 +111,15 @@ node tests/test_ledger_lines.js
 
 Les tests utilisent des signaux ou des détecteurs simulés. Ils ne constituent pas une mesure de reconnaissance sur un piano réel.
 
+## La de référence dans le mode Oreille musicale
+
+L'interrupteur **« La 440 Hz avant la note »** est accessible directement sous la note cachée, uniquement dans le mode **Oreille musicale** :
+
+- **Activé** : Nota joue d'abord La4 (440 Hz), puis la note à retrouver.
+- **Désactivé** : Nota joue uniquement la note à retrouver.
+- Le changement est immédiat, la note courante est réécoutée avec le nouveau réglage et le score n'est pas réinitialisé.
+- Le choix reste mémorisé et synchronisé avec **Réglages → La 440 Hz de référence**.
+
 ## Diagnostic micro
 
 En cas de blocage, dérouler **Diagnostic du microphone** sous le bouton et noter l'origine (`http:`), le caractère sûr (`oui`), l'état de l'API et le nom de l'erreur. Le microphone doit être autorisé à la fois pour Chrome dans les paramètres Android et pour `localhost` dans Chrome.
