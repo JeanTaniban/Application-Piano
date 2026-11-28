@@ -814,3 +814,38 @@ La reconnaissance simultanée des notes de piano sera considérée comme **expé
 6. Les réponses incorrectes consomment les essais configurés ; l'épuisement bloque l'étape.
 7. Les niveaux débloqués sont conservés sans mélanger les deux mondes.
 8. Les limites de la détection acoustique sont explicites, notamment sans prétendre identifier la main physique.
+
+---
+
+## 24. Mode Histoire — vue Partition étendue
+
+### 24.1. Accès
+
+L'utilisateur peut ouvrir un affichage **Partition** depuis la portée du mode Histoire, sans changer de jour, de monde, de note en cours ou de nombre d'essais. Il peut revenir à la vue ordinaire avec **Quitter**.
+
+### 24.2. Présentation
+
+Le mode Partition est prioritairement conçu pour un téléphone tenu à l'horizontale. Les notes sont représentées sur une longue partition défilante avec lignes, clés, barres de mesure, lignes supplémentaires et plusieurs notes à venir visibles simultanément. En mode deux mains, la portée de main droite et celle de main gauche sont superposées et les accords sont présentés au début de chaque mesure.
+
+### 24.3. Avancement
+
+La note ou le groupe de notes attendu est mis en évidence. Les étapes validées se distinguent des étapes futures. Quand l'utilisateur joue correctement, le parcours avance et recentre automatiquement la zone visible sur la nouvelle étape. L'utilisateur doit également pouvoir faire défiler lui-même la partition sans être immédiatement ramené à la note courante ; un bouton lui permet de reprendre le suivi.
+
+### 24.4. Commandes
+
+L'affichage possède des commandes pour écouter le morceau, activer ou couper le microphone, ouvrir les réglages, reprendre le suivi et quitter la vue Partition. Les paramètres et la progression sont communs avec la vue compacte.
+
+### 24.5. Adaptation de l'affichage
+
+L'application essaie d'afficher la partition en plein écran et en orientation paysage. Si le téléphone ou le navigateur ne permet pas de forcer ce mode, la partition reste consultable avec défilement horizontal. L'échec du plein écran ne doit pas faire perdre la progression ni empêcher de quitter l'écran.
+
+### 24.6. Critères d'acceptation complémentaires
+
+- AC-P01 — Chaque jour affiche la mélodie complète et toutes ses mesures.
+- AC-P02 — La vue à deux mains affiche simultanément les deux portées et les accords.
+- AC-P03 — Les notes hors portée disposent des lignes supplémentaires nécessaires.
+- AC-P04 — Le curseur suit la bonne note après validation sans saut de progression.
+- AC-P05 — Le défilement manuel reste libre jusqu'au bouton Recentrer.
+- AC-P06 — Le panneau de réglages et l'activation du microphone restent accessibles en vue Partition.
+- AC-P07 — La sortie de la partition ne réinitialise pas le jour, les essais ou la note en cours.
+- AC-P08 — Les restrictions de plein écran/paysage ne bloquent pas le mode.

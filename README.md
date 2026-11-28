@@ -123,3 +123,15 @@ La version du dépôt est monofichier ; les sources originales modulaires et les
 ## Licence
 
 MIT (voir `LICENSE`). Les formes des clés de sol/fa proviennent de Noto Music, voir `assets/NOTICE.txt` dans les sources V2 d'origine. Le HTML autonome intègre ces tracés sous forme de données SVG, sans redistribution de police.
+
+## Vue Partition — mode histoire (paysage)
+
+Dans **Histoire**, le bouton **⛶ Partition** situé sur la portée ouvre une vue dédiée. L'affichage compact habituel reste disponible. La partition complète est présentée horizontalement : quatre notes de mélodie par mesure, clé de sol et, en monde **Deux mains**, clé de fa avec l'accord de main gauche tenu sur quatre notes. Ce format est pédagogique : il ne contrôle pas encore la durée exacte des notes ni les nuances.
+
+- La vue demande le **plein écran** et le **paysage** à Chrome Android. Selon le téléphone, ces autorisations peuvent être refusées : dans ce cas, l'affichage immersif reste utilisable et il faut tourner manuellement le téléphone.
+- La note attendue est surlignée, les notes terminées deviennent atténuées, et la partition **défile automatiquement** à mesure que le joueur valide ses notes.
+- Un balayage horizontal permet d'explorer librement le morceau ; cela **suspend le suivi automatique**, jusqu'à un appui sur **Recentrer**.
+- **Réglages** ouvre le même panneau qu'en mode compact (nombre d'essais, sensibilité du micro). **Écouter** joue le morceau ; **Micro** active ou coupe la reconnaissance dans la vue partition ; **Quitter** revient à l'affichage normal sans perdre l'étape en cours.
+- La progression et la validation restent exactement les mêmes dans les deux présentations. En mode deux mains, le détecteur polyphonique local PitchPlease demeure nécessaire.
+
+Tests : `node tests/test_score_view.mjs`, `python tests/check_score_browser.py` (Playwright et Chromium requis seulement pour le test de navigateur). Le plein écran et la rotation forcée sont **à vérifier sur Chrome Android réel** : un navigateur de bureau ne peut pas valider ces comportements système.

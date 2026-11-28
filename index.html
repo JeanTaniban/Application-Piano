@@ -21,6 +21,30 @@
 
 
 .story-controls{background:#e8f1ed;border:1px solid #d5e5dd;border-radius:14px;padding:13px 15px;margin-top:16px;display:grid;gap:12px}.story-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.story-controls label{font-size:12px;font-weight:700;color:#284d4d}.story-controls select,.story-controls button{border-radius:8px;min-height:38px;border:1px solid #bfd7cb;background:#fff;color:#284d4d;padding:7px 10px;font-size:12px}.story-controls select{flex:1;min-width:145px}.story-controls button.selected{background:#1d7770;color:#fff}.story-status{font-size:11px;color:#527572;line-height:1.55}.story-next{display:flex;gap:5px;margin:9px 0 0;flex-wrap:wrap}.story-next span{padding:5px 8px;background:#d9ece4;border-radius:8px;font-size:11px;color:#35655e}.story-next span.current{background:#1c776f;color:white}.story-panel[hidden]{display:none}.notation-panel.story-notation svg{max-height:350px}.mode-tab{padding-left:4px;padding-right:4px}.mode-tab .mode-icon{font-size:20px}@media(max-width:390px){.mode-tab{font-size:10px}}
+
+/* Partition horizontale immersive. Native fullscreen/orientation lock are optional. */
+.notation-panel{position:relative}
+.score-open-button{position:absolute;right:9px;top:8px;z-index:2;border:1px solid #a8c9c1;background:#e3f2ea;color:#1b645d;font-weight:800;font-size:12px;padding:8px 11px;border-radius:10px;box-shadow:0 2px 6px #0001}
+.score-open-button[hidden],.score-overlay[hidden],.score-tool[hidden]{display:none!important}
+body.score-view-open{overflow:hidden}
+.score-overlay{position:fixed;inset:0;z-index:5000;background:#e9efeb;color:#1b3234;display:flex;flex-direction:column;height:100vh;height:100dvh;width:100vw;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.score-toolbar{display:flex;flex:none;min-height:57px;padding:8px 15px;align-items:center;justify-content:space-between;gap:12px;background:#1a3b43;color:white}
+.score-title{display:flex;flex-direction:column;gap:2px;min-width:0}.score-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Georgia,serif;font-size:20px;font-weight:500}.score-title small{font-size:11px;color:#b5d5cd}
+.score-toolbar-actions,.score-bottom-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.score-tool{flex:none;padding:9px 11px;min-height:40px;border-radius:9px;border:1px solid #98bbb0;background:#f3f8f4;color:#235952;font-size:12px;font-weight:750;white-space:nowrap}
+.score-toolbar .score-tool{background:#315860;color:white;border:1px solid #55787b}.score-toolbar .score-exit{background:#d7e8df;color:#1a4844;border-color:#d7e8df}
+.score-sheet-scroller{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;display:flex;align-items:center;background:linear-gradient(180deg,#fffefa,#f9faf5);border-bottom:1px solid #cbd9d1;scrollbar-color:#86aca0 #e4ede7;scrollbar-width:thin}
+.score-sheet-svg{flex:none;display:block;max-width:none;user-select:none;-webkit-user-select:none}
+.score-sheet-svg .score-paper{fill:transparent}.score-sheet-svg .score-staff-line{stroke:#778a86;stroke-width:1.55}.score-sheet-svg .score-bar{stroke:#536e69;stroke-width:1.6}.score-sheet-svg .score-end{stroke-width:4}
+.score-sheet-svg .score-stem{stroke:#1d3c3b;stroke-width:2.2}.score-sheet-svg .score-ledger{stroke:#465d59;stroke-width:2}.score-sheet-svg .score-notehead,.score-sheet-svg .score-whole{fill:#214746}.score-sheet-svg .score-whole-hole{fill:#fffefa}
+.score-sheet-svg .score-time{font-family:Georgia,serif;font-size:30px;font-weight:700;fill:#214746;text-anchor:middle}.score-sheet-svg .score-hand-label{font-size:11px;letter-spacing:1.3px;font-weight:750;fill:#3b716a}.score-sheet-svg .score-measure-num{font-size:11px;font-weight:700;fill:#618981}
+.score-sheet-svg .score-beat-highlight{fill:#a8e5ce;opacity:0;transition:opacity .15s}.score-sheet-svg .score-beat.is-current .score-beat-highlight{opacity:.55}
+.score-sheet-svg .score-beat.is-done .score-notehead,.score-sheet-svg .score-beat.is-done .score-whole{fill:#7d9e96}.score-sheet-svg .score-beat.is-current .score-notehead,.score-sheet-svg .score-beat.is-current .score-whole{fill:#166c62}
+.score-bottom{background:#fffefa;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;padding:9px 14px;flex:none}
+.score-bottom-status{display:flex;flex-direction:column;gap:2px;min-width:0}.score-bottom-status strong{font-size:14px;color:#173f3d}.score-bottom-status span{font-size:12px;color:#3b6b65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}.score-bottom-status small{font-size:10px;color:#718b84}
+.score-bottom .score-tool{background:#e8f4ec;border-color:#beded2}.score-bottom .score-mic{background:#1b655d;color:white;border-color:#1b655d}
+@media (max-width:600px){.score-toolbar{padding:7px 10px;min-height:52px}.score-title strong{font-size:16px}.score-title small{font-size:10px}.score-tool{padding:8px;min-height:36px;font-size:11px}.score-bottom{padding:7px 9px;min-height:66px;gap:7px}.score-bottom-status span{max-width:37vw}.score-toolbar-actions{gap:4px}}
+@media (max-height:360px) and (orientation:landscape){.score-toolbar{min-height:42px;padding-block:4px}.score-bottom{min-height:50px;padding-block:4px}.score-bottom-status small{display:none}}
 </style>
   <title>Nota — Lire & écouter</title>
 </head>
@@ -62,6 +86,7 @@
 
         <div id="notationPanel" class="notation-panel" aria-label="Portée musicale">
           <svg id="staffSvg" viewBox="0 0 360 225" role="img" aria-label="Note à jouer"></svg>
+          <button type="button" class="score-open-button" id="storyScoreButton" hidden aria-label="Ouvrir la partition complète en plein écran">⛶ Partition</button>
         </div>
         <div id="earPanel" class="ear-panel hidden" aria-label="Exercice d'écoute">
           <div class="ear-visual" aria-hidden="true"><div class="ear-ring ear-ring-a"></div><div class="ear-ring ear-ring-b"></div><div class="ear-center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div></div>
@@ -94,6 +119,27 @@
     </main>
   </div>
 
+  <section id="scoreOverlay" class="score-overlay" hidden aria-label="Partition du mode histoire" role="region">
+    <header class="score-toolbar">
+      <div class="score-title"><strong id="scoreTitle">Partition</strong><small id="scoreDetails">Jour 1 · Une main</small></div>
+      <div class="score-toolbar-actions">
+        <button type="button" class="score-tool" id="scoreSettingsButton" aria-label="Paramètres">⚙ <span>Réglages</span></button>
+        <button type="button" class="score-tool score-exit" id="scoreCloseButton" aria-label="Quitter la partition">✕ <span>Quitter</span></button>
+      </div>
+    </header>
+    <div class="score-sheet-scroller" id="scoreScroller" tabindex="0" aria-label="Partition à faire défiler horizontalement">
+      <svg class="score-sheet-svg" id="scoreFullSvg" role="img" aria-label="Partition musicale complète, défilement horizontal"></svg>
+    </div>
+    <footer class="score-bottom">
+      <div class="score-bottom-status"><strong id="scoreProgress">Note 1 / 32</strong><span id="scoreFeedback" role="status" aria-live="polite">Joue la note sur ton piano.</span><small id="scoreOrientationNotice">Fais défiler pour voir la suite.</small></div>
+      <div class="score-bottom-actions">
+        <button type="button" class="score-tool" id="scoreFollowButton" hidden>↪ Recentrer</button>
+        <button type="button" class="score-tool" id="scoreListenButton">♫ Écouter</button>
+        <button type="button" class="score-tool score-mic" id="scoreMicButton">Micro inactif</button>
+      </div>
+    </footer>
+  </section>
+
   <dialog id="settingsDialog" aria-labelledby="settingsTitle"><form method="dialog" id="settingsForm" class="settings-sheet"><div class="settings-header"><div><span class="micro-label">PERSONNALISATION</span><h2 id="settingsTitle">Réglages</h2></div><button class="icon-button close-button" value="cancel" aria-label="Fermer" type="button" id="settingsClose">×</button></div><div class="settings-scroll">
     <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — hors portée proche</option><option value="advanced">Avancé — octaves supplémentaires</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
     <fieldset><legend>Déroulement</legend><label class="setting-field">Essais par note<select id="attemptsSelect"><option value="0">Illimités</option><option value="1">1 essai</option><option value="2">2 essais</option><option value="3">3 essais</option><option value="5">5 essais</option><option value="10">10 essais</option></select></label><label class="setting-field">Longueur d'une session<select id="sessionSelect"><option value="10">10 notes</option><option value="20">20 notes</option><option value="50">50 notes</option><option value="0">Sans limite</option></select></label><label class="switch-field"><span><strong>La 440 Hz de référence</strong><small>Joué avant chaque note cachée (oreille relative)</small></span><input type="checkbox" id="referenceToggle"></label></fieldset>
@@ -102,6 +148,7 @@
   </div><button id="saveSettings" class="primary-button save-button" value="save" type="submit">Appliquer les réglages</button></form></dialog>
   <script type="module">
 import { STORY_DAYS, expectedAt, readUnlocked, saveUnlocked, storySvg } from './src/story.mjs';
+import { renderContinuousScore, followOffset } from './src/score-view.mjs';
 import { ScoreMatch } from './src/score-match.mjs';
 import { PianoPolyphonic } from './src/polyphonic.mjs';
 // Import in advance so PitchPlease.start() can be called directly from the user gesture.
@@ -412,6 +459,14 @@ const mic = new MicrophoneEngine(handleFrame);
 let poly = null;
 let polyLastUiAt = 0;
 const matcher = new ScoreMatch();
+let scoreOpen = false;
+let nativeScoreFullscreen = false;
+let scoreGeometry = null;
+let scoreSignature = null;
+let scoreScale = 1;
+let scoreFollowing = true;
+let scorePreviousStep = -1;
+
 function isPolyphonicStory() { return state.mode === 'story' && state.storyHands === 2; }
 function safeStoryStorage() { try { return window.localStorage; } catch { return null; } }
 function stopAllMicrophones() {
@@ -458,6 +513,7 @@ function cancelTimers() {
   state.advanceTimer = state.audioTimer = null;
 }
 function feedback(type, message) {
+  if (scoreOpen) E('scoreFeedback').textContent = message;
   E('feedback').className = `feedback ${type}`;
   E('feedbackSymbol').textContent = type === 'success' ? '✓' : type === 'error' ? '×' : '•';
   E('feedbackText').textContent = message;
@@ -518,6 +574,8 @@ function renderQuestion() {
   labelLevel();
   const ear = state.mode === 'ear';
   E('storyPanel').hidden = true;
+  E('storyScoreButton').hidden = true;
+  if (scoreOpen) closeScoreView();
   E('inputLevelLabel').textContent='NIVEAU D’ENTRÉE';
   E('notationPanel').classList.remove('story-notation');
   E('storyMode').classList.remove('active');
@@ -773,6 +831,7 @@ function renderStoryQuestion() {
   const day=STORY_DAYS[state.storyDay];
   const expected=expectedAt(day, Math.min(state.storyStep,day.right.length-1),state.storyHands);
   E('storyPanel').hidden=false;
+  E('storyScoreButton').hidden=false;
   E('polyBench').hidden=state.storyHands!==2;
   E('inputLevelLabel').textContent=state.storyHands===2?'CONFIANCE':'NIVEAU D’ENTRÉE';
   E('storyMode').classList.add('active');
@@ -797,6 +856,7 @@ function renderStoryQuestion() {
   E('storyNext').innerHTML=day.right.slice(state.storyStep,Math.min(day.right.length,state.storyStep+5))
     .map((n,i)=>`<span class="${i===0?'current':''}">${nameOfMidi(n)}</span>`).join('');
   renderScores();
+  if (scoreOpen) refreshScoreView();
 }
 function retryStoryStep() {
   if(!state.storyBlocked) return;
@@ -872,6 +932,120 @@ function changeStoryHands(hands) {
   stopAllMicrophones();state.storyHands=hands;state.storyDay=0;resetStoryDay();
   if(hands===2&&!createPoly) feedback('neutral','Pour reconnaître les accords, installe d’abord PitchPlease avec la commande indiquée dans le README.');
 }
+
+function fitScoreSize() {
+  if(!scoreOpen || !scoreGeometry) return;
+  const scroller=E('scoreScroller');
+  const available=Math.max(100,scroller.clientHeight-12);
+  scoreScale=Math.min(1.0,available/scoreGeometry.height);
+  const svg=E('scoreFullSvg');
+  svg.style.width=`${Math.round(scoreGeometry.width*scoreScale)}px`;
+  svg.style.height=`${Math.round(scoreGeometry.height*scoreScale)}px`;
+  if(scoreFollowing) followCurrentScore(false);
+}
+function followCurrentScore(smooth=true) {
+  if(!scoreOpen || !scoreGeometry || !scoreFollowing) return;
+  const scroller=E('scoreScroller');
+  const xs=scoreGeometry.stepXs.map(x=>x*scoreScale);
+  const left=followOffset(xs,Math.min(state.storyStep,xs.length-1),scroller.clientWidth,scoreGeometry.width*scoreScale);
+  if(typeof scroller.scrollTo==='function') scroller.scrollTo({left,behavior:smooth?'smooth':'instant'});
+  else scroller.scrollLeft=left;
+}
+function refreshScoreView() {
+  if(!scoreOpen || state.mode!=='story') return;
+  const day=STORY_DAYS[state.storyDay];
+  const signature=`${day.id}:${state.storyHands}`;
+  if(signature!==scoreSignature) {
+    scoreGeometry=renderContinuousScore(day,state.storyHands,window.__notaAssets);
+    const svg=E('scoreFullSvg');
+    svg.setAttribute('viewBox',scoreGeometry.viewBox);
+    svg.innerHTML=scoreGeometry.html;
+    scoreSignature=signature;
+    scoreFollowing=true;
+    scorePreviousStep=-1;
+    fitScoreSize();
+  }
+  const targetStep=Math.min(state.storyStep,day.right.length-1);
+  const stepChanged=targetStep!==scorePreviousStep;
+  E('scoreFullSvg').querySelectorAll('[data-score-step]').forEach((element,i)=>{
+    element.classList.toggle('is-done',i<state.storyStep);
+    element.classList.toggle('is-current',!state.completed && i===targetStep);
+  });
+  E('scoreTitle').textContent=day.title;
+  E('scoreDetails').textContent=`Jour ${day.day} · ${state.storyHands===2?'Deux mains':'Une main'} · ${Math.ceil(day.right.length/4)} mesures`;
+  E('scoreProgress').textContent=state.completed?'Mélodie terminée':`Note ${targetStep+1} / ${day.right.length} · ${state.settings.attempts===0?'Essais illimités':`${Math.max(0,state.settings.attempts-state.tried)} essai(s) restant(s)`}`;
+  E('scoreFollowButton').hidden=scoreFollowing;
+  E('scoreMicButton').textContent=state.micPending?'Micro…':state.micOn?'● Micro actif':'○ Activer micro';
+  E('scoreOrientationNotice').textContent=scoreFollowing?'Suivi automatique · glisse pour explorer la suite':'Parcours libre · appuie sur Recentrer pour reprendre le suivi';
+  if(stepChanged) {
+    scorePreviousStep=targetStep;
+    if(scoreFollowing) followCurrentScore(true);
+  }
+}
+function closeScoreView() {
+  if(!scoreOpen)return;
+  scoreOpen=false;
+  E('scoreOverlay').hidden=true;
+  document.body.classList.remove('score-view-open');
+  scoreSignature=null;scoreGeometry=null;scorePreviousStep=-1;
+  try { screen.orientation?.unlock?.(); } catch { /* not supported */ }
+  if(nativeScoreFullscreen && document.fullscreenElement===document.documentElement) {
+    void document.exitFullscreen().catch(()=>{});
+  }
+  nativeScoreFullscreen=false;
+  if(state.mode==='story') E('storyScoreButton').focus();
+}
+async function openScoreView() {
+  if(state.mode!=='story'||scoreOpen)return;
+  scoreOpen=true;
+  scoreFollowing=true;
+  scoreSignature=null;
+  E('scoreOverlay').hidden=false;
+  document.body.classList.add('score-view-open');
+  refreshScoreView();
+  fitScoreSize();
+  E('scoreCloseButton').focus();
+  // Called directly from the button gesture; Fullscreen and orientation lock
+  // are best-effort, never preconditions for rendering the score.
+  try {
+    if(typeof document.documentElement.requestFullscreen==='function') {
+      await document.documentElement.requestFullscreen({navigationUI:'hide'});
+      if(!scoreOpen) return;
+      nativeScoreFullscreen=true;
+      try {
+        if(screen.orientation?.lock) await screen.orientation.lock('landscape');
+      } catch { E('scoreOrientationNotice').textContent='Tourne le téléphone pour une meilleure lecture · paysage non imposé'; }
+    } else E('scoreOrientationNotice').textContent='Tourne le téléphone en paysage si nécessaire';
+  } catch { E('scoreOrientationNotice').textContent='Plein écran navigateur refusé : partition ouverte en mode immersif'; }
+  fitScoreSize();
+}
+E('storyScoreButton').addEventListener('click',()=>void openScoreView());
+E('scoreCloseButton').addEventListener('click',closeScoreView);
+E('scoreSettingsButton').addEventListener('click',openSettings);
+E('scoreListenButton').addEventListener('click',()=>void listenStory());
+E('scoreMicButton').addEventListener('click',()=>void toggleMic());
+E('scoreFollowButton').addEventListener('click',()=>{
+  scoreFollowing=true;
+  refreshScoreView();
+  followCurrentScore(true);
+});
+for(const type of ['pointerdown','wheel','touchstart']) {
+  E('scoreScroller').addEventListener(type,()=>{
+    if(!scoreOpen)return;
+    scoreFollowing=false;
+    E('scoreFollowButton').hidden=false;
+    E('scoreOrientationNotice').textContent='Parcours libre · Recentrer pour reprendre le suivi';
+  },{passive:true});
+}
+document.addEventListener('fullscreenchange',()=>{
+  if(nativeScoreFullscreen && !document.fullscreenElement && scoreOpen) closeScoreView();
+  else if(scoreOpen) fitScoreSize();
+});
+window.addEventListener('resize',()=>{if(scoreOpen)fitScoreSize();});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && scoreOpen && !E('settingsDialog').open) closeScoreView();
+});
+
 E('storyOneHand').addEventListener('click',()=>changeStoryHands(1));
 E('storyTwoHands').addEventListener('click',()=>changeStoryHands(2));
 E('storyDay').addEventListener('change',()=>{
@@ -905,6 +1079,7 @@ function applySettings(event) {
 }
 function switchMode(mode) {
   if (state.mode === mode) return;
+  if(scoreOpen) closeScoreView();
   sound.silence();
   if(state.micOn || state.micPending) stopAllMicrophones();
   // Unlock Web Audio synchronously inside the tap gesture (Chrome Android autoplay policy).
