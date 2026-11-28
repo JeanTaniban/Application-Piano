@@ -777,3 +777,40 @@ Nota remplit sa mission si une personne peut, depuis son téléphone :
 7. Continuer les exercices et comprendre ses résultats.
 
 **Principe directeur :** Nota doit être un entraîneur musical simple, fiable et autonome. La priorité n’est pas la quantité de fonctionnalités, mais la qualité des exercices, la justesse des corrections et la facilité d’utilisation.
+
+
+---
+
+## 23. Extension validée : mode Histoire (novembre 2026)
+
+Le présent addendum complète les exigences initiales. L'ancienne section « non inclus dans la première version » concerne historiquement Nota V1 et ne décrit plus le périmètre actuel.
+
+### 23.1. Objectif
+
+Un parcours quotidien musical pour le piano, décliné en deux mondes indépendants : **Une main** et **Deux mains**. Une mélodie traditionnelle ou classique connue peut être écoutée, puis jouée progressivement en lisant les portées.
+
+### 23.2. Contenu
+
+- Jours numérotés et progressifs, avec titre de la mélodie et accès débloqué par achèvement.
+- Mélodies traditionnelles ou du domaine public ; arrangements pédagogiques simplifiés et interprétation générée localement.
+- Une main : une note de mélodie par étape, clé de sol, validation après identification de la bonne hauteur et de l'octave.
+- Deux mains : clé de sol pour la mélodie, clé de fa pour les accords de trois notes aux étapes prévues. Les accords précédents peuvent rester maintenus entre leurs attaques, sans être exigés à chaque note suivante.
+- Relecture complète du morceau avant l'exercice, sans consommer d'essai.
+- Nombre d'essais par étape repris des paramètres globaux. Après épuisement, étape bloquée jusqu'à sa relance ; **aucune validation ou progression automatique sur erreur**.
+- Progression et déblocages sauvegardés séparément pour chacun des deux mondes, sans compte utilisateur.
+- Sans obligation rythmique dans cette étape de développement.
+
+### 23.3. Fiabilité des accords
+
+La reconnaissance simultanée des notes de piano sera considérée comme **expérimentale tant qu'aucune validation sur matériel réel n'aura été documentée**. La connaissance de la partition est utilisée pour comparer les réponses, et non pour fabriquer des notes présumées présentes. Les résultats incertains doivent rester en attente plutôt que d'avancer artificiellement.
+
+### 23.4. Critères d'acceptation
+
+1. Les anciens modes Lecture et Oreille restent fonctionnels.
+2. La sélection des deux mondes met à jour correctement les portées.
+3. L'écoute du morceau n'est pas prise pour la réponse du joueur.
+4. La note suivante n'est affichée qu'après la validation de la note en cours.
+5. Les accords attendus sont représentés et vérifiés à leur étape.
+6. Les réponses incorrectes consomment les essais configurés ; l'épuisement bloque l'étape.
+7. Les niveaux débloqués sont conservés sans mélanger les deux mondes.
+8. Les limites de la détection acoustique sont explicites, notamment sans prétendre identifier la main physique.

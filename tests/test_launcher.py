@@ -58,6 +58,18 @@ class LauncherTest(unittest.TestCase):
             urlopen(f"http://127.0.0.1:{self.port}/.git/config", timeout=3)
         self.assertEqual(err.exception.code, 404)
 
+    def test_local_modules_and_blocked_paths(self):
+        self.assertEqual(self.run_cli("start").returncode, 0)
+        for path in ("src/story.mjs", "src/polyphonic.mjs", "src/score-match.mjs"):
+            with urlopen(f"http://127.0.0.1:{self.port}/{path}", timeout=3) as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn("javascript", response.headers["Content-Type"])
+        for path in ("CDC.md", "tools/nota_server.py", "src/../../.git/config",
+                     "vendor/pitchplease/README.md", "src/%2e%2e/index.html"):
+            with self.assertRaises(HTTPError, msg=path) as error:
+                urlopen(f"http://127.0.0.1:{self.port}/{path}", timeout=3)
+            self.assertEqual(error.exception.code, 404)
+
     def test_refuses_foreign_port_and_never_terminates_foreign_process(self):
         with socket.socket() as blocker:
             blocker.bind(("127.0.0.1", self.port))

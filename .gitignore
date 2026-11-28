@@ -1,4 +1,4 @@
-# Fichiers temporaires et privés
+# Sauvegardes temporaires et fichiers générés
 .DS_Store
 *.log
 *.tmp
@@ -9,3 +9,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+# Modèle tiers téléchargé avec vérification SHA512 (licence MIT).
+/vendor/pitchplease/
+!/vendor/pitchplease/README.md

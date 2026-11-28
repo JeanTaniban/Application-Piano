@@ -6,13 +6,15 @@ No dependency on a Termux-specific Python package is required.
 from argparse import ArgumentParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
 
 
 class NotaHandler(BaseHTTPRequestHandler):
     html = b""
+    root = Path(".")
 
     def do_GET(self):
-        path = self.path.split("?", 1)[0].split("#", 1)[0]
+        path = unquote(self.path.split("?", 1)[0].split("#", 1)[0])
         if path in ("/", "/index.html"):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -21,6 +23,26 @@ class NotaHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             body = b"nota-ok\n"
+        elif (path.startswith('/src/') and path.endswith('.mjs')) or path.startswith('/vendor/pitchplease/'):
+            # Serve only the explicit application modules and pinned model files.
+            relative = path.lstrip('/')
+            target = (self.root / relative).resolve()
+            try:
+                target.relative_to(self.root)
+            except ValueError:
+                self.send_error(404, "Ressource introuvable")
+                return
+            if not target.is_file() or target.name.startswith('.') or any(part.startswith('.') for part in target.relative_to(self.root).parts):
+                self.send_error(404, "Ressource introuvable")
+                return
+            extension = target.suffix.lower()
+            content_types = {'.mjs':'text/javascript; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.wasm':'application/wasm', '.bin':'application/octet-stream', '.json':'application/json; charset=utf-8'}
+            if extension not in content_types:
+                self.send_error(404, "Ressource introuvable")
+                return
+            self.send_response(200)
+            self.send_header('Content-Type', content_types[extension])
+            body = target.read_bytes()
         else:
             self.send_error(404, "Ressource introuvable")
             return
@@ -38,7 +60,8 @@ def main():
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("le port doit être compris entre 1024 et 65535")
-    NotaHandler.html = (args.root.resolve() / "index.html").read_bytes()
+    NotaHandler.root = args.root.resolve()
+    NotaHandler.html = (NotaHandler.root / "index.html").read_bytes()
     with ThreadingHTTPServer(("127.0.0.1", args.port), NotaHandler) as server:
         print(f"Nota lancé sur http://localhost:{args.port}", flush=True)
         server.serve_forever(poll_interval=0.2)

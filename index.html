@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#132d36">
-  <meta name="description" content="Entraîne ta lecture de notes en clé de sol et de fa, ou développe ton oreille avec ton instrument et ton microphone.">
+  <meta name="description" content="Entraîne ta lecture de notes en clé de sol et de fa, ou développe ton oreille au piano avec ton microphone.">
 
 
 
   <style>
 :root{--night:#122b34;--night2:#0c2028;--ink:#26383c;--muted:#85969a;--teal:#147d77;--mint:#b7ead9;--mint-faint:#d9eee6;--cream:#f6f3ea;--paper:#fffdf8;--stroke:#e1e6e1;--orange:#da8a61;--error:#b44e4c;--success:#1e826b;color-scheme:dark;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(162deg,#15333c 0%,#102831 48%,#10262e 100%);color:#f5f5ec;-webkit-tap-highlight-color:transparent}button,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e3aa72;outline-offset:2px}.hidden{display:none!important}.ambient{position:fixed;pointer-events:none;z-index:-1;filter:blur(3px);border-radius:50%}.ambient-one{width:280px;height:280px;left:-190px;top:240px;background:radial-gradient(circle,#2b6263 0%,transparent 70%)}.ambient-two{width:450px;height:450px;right:-360px;top:30px;background:radial-gradient(circle,#2f5b59 0%,transparent 68%)}.app-shell{width:min(100% - 32px,650px);margin:auto;padding:23px 0 36px}.topbar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:43px;height:43px;background:var(--mint);color:var(--night);display:grid;place-items:center;border-radius:14px;font-family:Georgia,serif;font-size:31px;font-weight:bold;line-height:1}.brand strong{display:block;font-family:Georgia,serif;font-size:30px;line-height:0.96;letter-spacing:-1px}.brand-dot{color:#a9e1cd}.brand small{display:block;font-size:8px;letter-spacing:1.95px;font-weight:800;margin-top:6px;color:#9eafb0}.icon-button{border:1px solid #46616a;background:#1b3943;color:#dde8e6;border-radius:14px;width:44px;height:44px;display:grid;place-items:center}.hero-title{padding:36px 5px 25px;display:flex;justify-content:space-between;align-items:end;gap:14px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.0px;color:#a7c9c5;display:flex;align-items:center;gap:10px}.eyebrow-line{display:inline-block;width:24px;height:1px;background:#83ada8}.hero-title h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(41px,10vw,58px);line-height:1.04;letter-spacing:-2.1px;margin:14px 0 0}.hero-title h1 em{color:#a8dccc;font-weight:400}.sound-art{height:74px;display:flex;align-items:center;gap:6px;padding-bottom:9px;opacity:.65}.sound-art span{width:4px;border-radius:10px;background:#93cfc1;height:26px}.sound-art span:nth-child(2){height:51px}.sound-art span:nth-child(3){height:36px}.sound-art span:nth-child(4){height:67px}.sound-art span:nth-child(5){height:43px}.sound-art span:nth-child(6){height:57px}.sound-art span:nth-child(7){height:19px}.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0d252e;border:1px solid #3a5259;padding:6px;border-radius:16px;margin-bottom:17px}.mode-tab{border:0;background:transparent;color:#9badaf;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 8px;font-size:13px;font-weight:700;min-height:49px}.mode-tab.active{background:#b4e7d6;color:#163d3b;box-shadow:0 3px 9px #03181f24}.mode-icon{font-size:25px;line-height:0;height:19px;display:flex;align-items:center}.game-card{background:var(--paper);color:var(--ink);border-radius:23px;padding:24px 22px 17px;box-shadow:0 18px 48px #07191f38}.game-topline{display:flex;align-items:center;justify-content:space-between;gap:7px}.micro-label{font-size:10px;letter-spacing:1.65px;font-weight:800;color:#347c77}.level-pill{font-size:10px;border-radius:30px;padding:8px 10px;background:#eaf4ec;color:#40665f;font-weight:750;white-space:nowrap}.task-title{font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);letter-spacing:-.7px;margin-top:17px;line-height:1.12}.task-subtitle{font-size:13px;line-height:1.6;color:#7e8a8b;margin:8px 0 0}.notation-panel{background:#f7f7f0;border-radius:16px;margin:19px 0 16px;min-height:208px;display:grid;place-items:center;overflow:hidden;border:1px solid #e8e9e2}.notation-panel svg{width:100%;height:auto;max-height:265px;display:block}.ear-panel{background:radial-gradient(circle at 50% 47%,#e5f2e7,#f4f7f0 68%);border-radius:16px;margin:19px 0 16px;min-height:208px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #e6eee6}.ear-visual{width:115px;height:115px;display:grid;place-items:center;position:relative;margin:2px auto 8px}.ear-ring{position:absolute;border:1px solid #c2dbd3;border-radius:50%;width:115px;height:115px}.ear-ring-b{width:86px;height:86px}.ear-center{width:70px;height:70px;background:#cbe7da;display:grid;place-items:center;border-radius:50%;color:#287f73}.ear-panel.playing .ear-ring{animation:ripple 1.2s ease-out infinite}.ear-panel.playing .ear-ring-b{animation-delay:.25s}@keyframes ripple{to{transform:scale(1.4);opacity:.15}}.ear-panel strong{font-family:Georgia,serif;font-size:20px}.ear-panel small{color:#748a86;font-size:11px;margin-top:6px;text-align:center;padding:0 12px}.actions-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.secondary-button{border:1px solid #d6e2df;background:#eaf4ed;color:#2c6d64;border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;min-height:42px}.secondary-button>span:first-child{font-family:Georgia,serif;font-size:19px}.text-button{border:0;background:transparent;color:#657d7d;font-size:12px;font-weight:750;padding:12px 5px}.text-button span{font-size:16px;margin-left:4px}.card-divider{height:1px;background:#e6e9e4;margin:20px 0 15px}.feedback{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;line-height:1.4;min-height:26px}.feedback-symbol{width:22px;height:22px;display:grid;place-items:center;background:#e8eee8;color:#778d8a;border-radius:50%;font-size:16px;flex:none}.feedback.success{color:var(--success)}.feedback.success .feedback-symbol{color:#fff;background:var(--success)}.feedback.error{color:var(--error)}.feedback.error .feedback-symbol{color:#fff;background:var(--error)}.attempt-line{display:flex;justify-content:space-between;color:#a0aaa7;font-size:11px;margin:13px 1px 0}.input-card{margin-top:16px;background:#1c3b43;border:1px solid #3a5960;border-radius:21px;padding:20px}.input-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.input-card .micro-label{color:#8cd1c4}.input-heading h2{font-family:Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.5px;margin:7px 0 0}.status-indicator{display:flex;align-items:center;gap:6px;color:#9fb4b5;font-size:10px;white-space:nowrap}.status-indicator>span:first-child{width:7px;height:7px;border-radius:50%;background:#84999c}.status-indicator.on{color:#b8e9d5}.status-indicator.on>span:first-child{background:#6ee1ad;box-shadow:0 0 0 4px #478d7833}.live-status{background:#16323a;border:1px solid #365158;border-radius:14px;margin-top:19px;padding:15px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.small-label{font-size:9px;letter-spacing:1.55px;font-weight:800;color:#8aa9aa}.note-detected strong{font-size:35px;font-weight:650;letter-spacing:-1.5px;display:block;margin:6px 0 0}.note-detected small{color:#92adab;font-size:11px;display:block;margin:2px 0}.volume-column{display:flex;flex-direction:column;justify-content:space-between}.volume-rail{height:9px;border-radius:20px;overflow:hidden;background:#38555a;margin:16px 0 8px}.volume-fill{width:0;height:100%;background:linear-gradient(90deg,#78d7af,#e3d77f);transition:width .14s}.volume-column>span:last-child{font-size:10px;color:#a0bbba;text-align:right}.primary-button{width:100%;min-height:53px;border:0;background:#b7e7d6;color:#143e39;border-radius:13px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:14px;box-shadow:inset 0 -2px 0 #5eaf9855}.primary-button.stop{background:#ecddd2;color:#663b30}.permission-hint{text-align:center;font-size:10px;color:#90b2b3;line-height:1.5;margin:13px 4px 1px}.keyboard-card{background:#1b3941;border:1px solid #34575d;border-radius:16px;margin-top:15px;overflow:hidden}.keyboard-card summary{min-height:59px;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:0 17px}.keyboard-card summary::-webkit-details-marker{display:none}.keyboard-card summary>span:first-child{font-size:23px;color:#b1e2d5}.keyboard-card summary strong{font-size:13px}.keyboard-card summary>span:nth-of-type(2){font-size:10px;color:#94afb0;margin-left:auto}.details-chevron{font-size:23px;color:#a9ccca;transition:transform .2s}.keyboard-card[open] .details-chevron{transform:rotate(180deg)}.keyboard-content{border-top:1px solid #34575d;padding:15px 15px 18px}.keyboard-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:#bed0ce}.keyboard-heading label{white-space:nowrap}.keyboard-heading select{background:#264c53;color:#eef6ef;border:1px solid #4a7376;border-radius:7px;padding:6px}.piano-keyboard{height:144px;position:relative;margin-top:16px;display:flex;border-radius:0 0 8px 8px;overflow:hidden;touch-action:manipulation}.white-key{flex:1;border:1px solid #acbabc;background:#f7f5e9;color:#4f6666;border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;min-width:0}.white-key:active{background:#b1dfc9}.black-key{position:absolute;top:0;height:58%;width:10.1%;border:1px solid #18252b;border-radius:0 0 5px 5px;background:linear-gradient(#2b4550,#0c2029);box-shadow:1px 4px 5px #0014;z-index:2}.black-key:active{background:#3e8073}.stats-row{display:flex;align-items:center;margin:23px 0 0;padding:0 5px;gap:19px}.stats-row>div{min-width:71px;flex:1}.stats-row small{display:block;color:#8cabac;font-size:9px;letter-spacing:1.5px;font-weight:750}.stats-row strong{display:block;font-family:Georgia,serif;font-size:29px;font-weight:500;margin-top:3px}.reset-button{background:#20424a;color:#b8d7d0;border:1px solid #426169;border-radius:12px;min-width:43px;height:43px;font-size:28px}.footer-note{text-align:center;font-size:10px;color:#7b9d9f;margin-top:29px;line-height:1.6}.footer-note span{font-size:6px;margin:0 5px;color:#8dd9bd}dialog{border:0;background:transparent;color:var(--ink);padding:12px;max-width:550px;width:100%;max-height:96dvh;overflow:visible}dialog::backdrop{background:#061a1fbd;backdrop-filter:blur(5px)}.settings-sheet{display:flex;flex-direction:column;background:var(--paper);border-radius:22px;padding:22px;max-height:calc(96dvh - 24px);box-shadow:0 30px 80px #0016}.settings-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}.settings-header h2{font-family:Georgia,serif;font-size:30px;margin:5px 0}.close-button{background:#f0f3ef;border-color:#e1e7e1;color:#36565a;font-size:29px}.settings-scroll{overflow:auto;padding-right:4px}.settings-sheet fieldset{border:0;padding:0;margin:13px 0 21px}.settings-sheet legend{font-size:13px;font-weight:850;color:#23454a;margin-bottom:13px}.setting-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px;font-weight:650}.setting-field select{max-width:67%;font-size:12px;min-height:42px;color:#244349;background:#f5f6f0;border:1px solid #d6e2da;border-radius:9px;padding:8px}.switch-field{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#f4f7f0;border-radius:11px;padding:12px;margin-top:14px}.switch-field strong{font-size:12px;display:block}.switch-field small{display:block;font-size:10px;color:#778d88;font-weight:400;margin-top:5px;line-height:1.35}.switch-field input{appearance:none;flex:none;width:45px;height:26px;border-radius:20px;background:#bfc9c3;position:relative;cursor:pointer;transition:background .2s}.switch-field input::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .2s}.switch-field input:checked{background:#298c78}.switch-field input:checked::before{transform:translateX(19px)}.settings-tip{font-size:11px;line-height:1.6;color:#7b918b;background:#f4f7f1;padding:12px;border-radius:10px}.save-button{flex:none;background:#173f44;color:#e7f4ec;margin-top:9px}@media(max-width:390px){.app-shell{width:calc(100% - 22px)}.game-card{padding:20px 17px 17px}.input-card{padding:17px}.mode-tab{font-size:11.5px;gap:6px}.hero-title{padding-top:28px}.sound-art{gap:4px;transform:scale(.75);transform-origin:right bottom}.stats-row{gap:11px}.stats-row>div{min-width:55px}.keyboard-card summary>span:nth-of-type(2){display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(162deg,#15333c 0%,#102831 48%,#10262e 100%);color:#f5f5ec;-webkit-tap-highlight-color:transparent}button,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e3aa72;outline-offset:2px}.hidden{display:none!important}.ambient{position:fixed;pointer-events:none;z-index:-1;filter:blur(3px);border-radius:50%}.ambient-one{width:280px;height:280px;left:-190px;top:240px;background:radial-gradient(circle,#2b6263 0%,transparent 70%)}.ambient-two{width:450px;height:450px;right:-360px;top:30px;background:radial-gradient(circle,#2f5b59 0%,transparent 68%)}.app-shell{width:min(100% - 32px,650px);margin:auto;padding:23px 0 36px}.topbar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:43px;height:43px;background:var(--mint);color:var(--night);display:grid;place-items:center;border-radius:14px;font-family:Georgia,serif;font-size:31px;font-weight:bold;line-height:1}.brand strong{display:block;font-family:Georgia,serif;font-size:30px;line-height:0.96;letter-spacing:-1px}.brand-dot{color:#a9e1cd}.brand small{display:block;font-size:8px;letter-spacing:1.95px;font-weight:800;margin-top:6px;color:#9eafb0}.icon-button{border:1px solid #46616a;background:#1b3943;color:#dde8e6;border-radius:14px;width:44px;height:44px;display:grid;place-items:center}.hero-title{padding:36px 5px 25px;display:flex;justify-content:space-between;align-items:end;gap:14px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.0px;color:#a7c9c5;display:flex;align-items:center;gap:10px}.eyebrow-line{display:inline-block;width:24px;height:1px;background:#83ada8}.hero-title h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(41px,10vw,58px);line-height:1.04;letter-spacing:-2.1px;margin:14px 0 0}.hero-title h1 em{color:#a8dccc;font-weight:400}.sound-art{height:74px;display:flex;align-items:center;gap:6px;padding-bottom:9px;opacity:.65}.sound-art span{width:4px;border-radius:10px;background:#93cfc1;height:26px}.sound-art span:nth-child(2){height:51px}.sound-art span:nth-child(3){height:36px}.sound-art span:nth-child(4){height:67px}.sound-art span:nth-child(5){height:43px}.sound-art span:nth-child(6){height:57px}.sound-art span:nth-child(7){height:19px}.mode-picker{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;background:#0d252e;border:1px solid #3a5259;padding:6px;border-radius:16px;margin-bottom:17px}.mode-tab{border:0;background:transparent;color:#9badaf;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 8px;font-size:13px;font-weight:700;min-height:49px}.mode-tab.active{background:#b4e7d6;color:#163d3b;box-shadow:0 3px 9px #03181f24}.mode-icon{font-size:25px;line-height:0;height:19px;display:flex;align-items:center}.game-card{background:var(--paper);color:var(--ink);border-radius:23px;padding:24px 22px 17px;box-shadow:0 18px 48px #07191f38}.game-topline{display:flex;align-items:center;justify-content:space-between;gap:7px}.micro-label{font-size:10px;letter-spacing:1.65px;font-weight:800;color:#347c77}.level-pill{font-size:10px;border-radius:30px;padding:8px 10px;background:#eaf4ec;color:#40665f;font-weight:750;white-space:nowrap}.task-title{font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);letter-spacing:-.7px;margin-top:17px;line-height:1.12}.task-subtitle{font-size:13px;line-height:1.6;color:#7e8a8b;margin:8px 0 0}.notation-panel{background:#f7f7f0;border-radius:16px;margin:19px 0 16px;min-height:208px;display:grid;place-items:center;overflow:hidden;border:1px solid #e8e9e2}.notation-panel svg{width:100%;height:auto;max-height:265px;display:block}.ear-panel{background:radial-gradient(circle at 50% 47%,#e5f2e7,#f4f7f0 68%);border-radius:16px;margin:19px 0 16px;min-height:208px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #e6eee6}.ear-visual{width:115px;height:115px;display:grid;place-items:center;position:relative;margin:2px auto 8px}.ear-ring{position:absolute;border:1px solid #c2dbd3;border-radius:50%;width:115px;height:115px}.ear-ring-b{width:86px;height:86px}.ear-center{width:70px;height:70px;background:#cbe7da;display:grid;place-items:center;border-radius:50%;color:#287f73}.ear-panel.playing .ear-ring{animation:ripple 1.2s ease-out infinite}.ear-panel.playing .ear-ring-b{animation-delay:.25s}@keyframes ripple{to{transform:scale(1.4);opacity:.15}}.ear-panel strong{font-family:Georgia,serif;font-size:20px}.ear-panel small{color:#748a86;font-size:11px;margin-top:6px;text-align:center;padding:0 12px}.actions-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.secondary-button{border:1px solid #d6e2df;background:#eaf4ed;color:#2c6d64;border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;min-height:42px}.secondary-button>span:first-child{font-family:Georgia,serif;font-size:19px}.text-button{border:0;background:transparent;color:#657d7d;font-size:12px;font-weight:750;padding:12px 5px}.text-button span{font-size:16px;margin-left:4px}.card-divider{height:1px;background:#e6e9e4;margin:20px 0 15px}.feedback{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;line-height:1.4;min-height:26px}.feedback-symbol{width:22px;height:22px;display:grid;place-items:center;background:#e8eee8;color:#778d8a;border-radius:50%;font-size:16px;flex:none}.feedback.success{color:var(--success)}.feedback.success .feedback-symbol{color:#fff;background:var(--success)}.feedback.error{color:var(--error)}.feedback.error .feedback-symbol{color:#fff;background:var(--error)}.attempt-line{display:flex;justify-content:space-between;color:#a0aaa7;font-size:11px;margin:13px 1px 0}.input-card{margin-top:16px;background:#1c3b43;border:1px solid #3a5960;border-radius:21px;padding:20px}.input-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.input-card .micro-label{color:#8cd1c4}.input-heading h2{font-family:Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.5px;margin:7px 0 0}.status-indicator{display:flex;align-items:center;gap:6px;color:#9fb4b5;font-size:10px;white-space:nowrap}.status-indicator>span:first-child{width:7px;height:7px;border-radius:50%;background:#84999c}.status-indicator.on{color:#b8e9d5}.status-indicator.on>span:first-child{background:#6ee1ad;box-shadow:0 0 0 4px #478d7833}.live-status{background:#16323a;border:1px solid #365158;border-radius:14px;margin-top:19px;padding:15px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.small-label{font-size:9px;letter-spacing:1.55px;font-weight:800;color:#8aa9aa}.note-detected strong{font-size:35px;font-weight:650;letter-spacing:-1.5px;display:block;margin:6px 0 0}.note-detected small{color:#92adab;font-size:11px;display:block;margin:2px 0}.volume-column{display:flex;flex-direction:column;justify-content:space-between}.volume-rail{height:9px;border-radius:20px;overflow:hidden;background:#38555a;margin:16px 0 8px}.volume-fill{width:0;height:100%;background:linear-gradient(90deg,#78d7af,#e3d77f);transition:width .14s}.volume-column>span:last-child{font-size:10px;color:#a0bbba;text-align:right}.primary-button{width:100%;min-height:53px;border:0;background:#b7e7d6;color:#143e39;border-radius:13px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:14px;box-shadow:inset 0 -2px 0 #5eaf9855}.primary-button.stop{background:#ecddd2;color:#663b30}.permission-hint{text-align:center;font-size:10px;color:#90b2b3;line-height:1.5;margin:13px 4px 1px}.keyboard-card{background:#1b3941;border:1px solid #34575d;border-radius:16px;margin-top:15px;overflow:hidden}.keyboard-card summary{min-height:59px;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:0 17px}.keyboard-card summary::-webkit-details-marker{display:none}.keyboard-card summary>span:first-child{font-size:23px;color:#b1e2d5}.keyboard-card summary strong{font-size:13px}.keyboard-card summary>span:nth-of-type(2){font-size:10px;color:#94afb0;margin-left:auto}.details-chevron{font-size:23px;color:#a9ccca;transition:transform .2s}.keyboard-card[open] .details-chevron{transform:rotate(180deg)}.keyboard-content{border-top:1px solid #34575d;padding:15px 15px 18px}.keyboard-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:#bed0ce}.keyboard-heading label{white-space:nowrap}.keyboard-heading select{background:#264c53;color:#eef6ef;border:1px solid #4a7376;border-radius:7px;padding:6px}.piano-keyboard{height:144px;position:relative;margin-top:16px;display:flex;border-radius:0 0 8px 8px;overflow:hidden;touch-action:manipulation}.white-key{flex:1;border:1px solid #acbabc;background:#f7f5e9;color:#4f6666;border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;min-width:0}.white-key:active{background:#b1dfc9}.black-key{position:absolute;top:0;height:58%;width:10.1%;border:1px solid #18252b;border-radius:0 0 5px 5px;background:linear-gradient(#2b4550,#0c2029);box-shadow:1px 4px 5px #0014;z-index:2}.black-key:active{background:#3e8073}.stats-row{display:flex;align-items:center;margin:23px 0 0;padding:0 5px;gap:19px}.stats-row>div{min-width:71px;flex:1}.stats-row small{display:block;color:#8cabac;font-size:9px;letter-spacing:1.5px;font-weight:750}.stats-row strong{display:block;font-family:Georgia,serif;font-size:29px;font-weight:500;margin-top:3px}.reset-button{background:#20424a;color:#b8d7d0;border:1px solid #426169;border-radius:12px;min-width:43px;height:43px;font-size:28px}.footer-note{text-align:center;font-size:10px;color:#7b9d9f;margin-top:29px;line-height:1.6}.footer-note span{font-size:6px;margin:0 5px;color:#8dd9bd}dialog{border:0;background:transparent;color:var(--ink);padding:12px;max-width:550px;width:100%;max-height:96dvh;overflow:visible}dialog::backdrop{background:#061a1fbd;backdrop-filter:blur(5px)}.settings-sheet{display:flex;flex-direction:column;background:var(--paper);border-radius:22px;padding:22px;max-height:calc(96dvh - 24px);box-shadow:0 30px 80px #0016}.settings-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}.settings-header h2{font-family:Georgia,serif;font-size:30px;margin:5px 0}.close-button{background:#f0f3ef;border-color:#e1e7e1;color:#36565a;font-size:29px}.settings-scroll{overflow:auto;padding-right:4px}.settings-sheet fieldset{border:0;padding:0;margin:13px 0 21px}.settings-sheet legend{font-size:13px;font-weight:850;color:#23454a;margin-bottom:13px}.setting-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px;font-weight:650}.setting-field select{max-width:67%;font-size:12px;min-height:42px;color:#244349;background:#f5f6f0;border:1px solid #d6e2da;border-radius:9px;padding:8px}.switch-field{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#f4f7f0;border-radius:11px;padding:12px;margin-top:14px}.switch-field strong{font-size:12px;display:block}.switch-field small{display:block;font-size:10px;color:#778d88;font-weight:400;margin-top:5px;line-height:1.35}.switch-field input{appearance:none;flex:none;width:45px;height:26px;border-radius:20px;background:#bfc9c3;position:relative;cursor:pointer;transition:background .2s}.switch-field input::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .2s}.switch-field input:checked{background:#298c78}.switch-field input:checked::before{transform:translateX(19px)}.settings-tip{font-size:11px;line-height:1.6;color:#7b918b;background:#f4f7f1;padding:12px;border-radius:10px}.save-button{flex:none;background:#173f44;color:#e7f4ec;margin-top:9px}@media(max-width:390px){.app-shell{width:calc(100% - 22px)}.game-card{padding:20px 17px 17px}.input-card{padding:17px}.mode-tab{font-size:11.5px;gap:6px}.hero-title{padding-top:28px}.sound-art{gap:4px;transform:scale(.75);transform-origin:right bottom}.stats-row{gap:11px}.stats-row>div{min-width:55px}.keyboard-card summary>span:nth-of-type(2){display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Microphone environment diagnostics, especially for Android content:// URLs. */
 .micro-diagnostic{margin:14px 1px 0;padding:10px 12px;border:1px solid #426069;border-radius:12px;background:#17323a;color:#b7d8d3;font-size:11px;line-height:1.55}
@@ -19,6 +19,8 @@
 .micro-diagnostic .diagnostic-info{color:#d6e7e1}
 .micro-diagnostic .diagnostic-tip{color:#90b4b2}
 
+
+.story-controls{background:#e8f1ed;border:1px solid #d5e5dd;border-radius:14px;padding:13px 15px;margin-top:16px;display:grid;gap:12px}.story-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.story-controls label{font-size:12px;font-weight:700;color:#284d4d}.story-controls select,.story-controls button{border-radius:8px;min-height:38px;border:1px solid #bfd7cb;background:#fff;color:#284d4d;padding:7px 10px;font-size:12px}.story-controls select{flex:1;min-width:145px}.story-controls button.selected{background:#1d7770;color:#fff}.story-status{font-size:11px;color:#527572;line-height:1.55}.story-next{display:flex;gap:5px;margin:9px 0 0;flex-wrap:wrap}.story-next span{padding:5px 8px;background:#d9ece4;border-radius:8px;font-size:11px;color:#35655e}.story-next span.current{background:#1c776f;color:white}.story-panel[hidden]{display:none}.notation-panel.story-notation svg{max-height:350px}.mode-tab{padding-left:4px;padding-right:4px}.mode-tab .mode-icon{font-size:20px}@media(max-width:390px){.mode-tab{font-size:10px}}
 </style>
   <title>Nota — Lire & écouter</title>
 </head>
@@ -39,12 +41,24 @@
       <div class="mode-picker" role="group" aria-label="Mode d'entraînement">
         <button id="readingMode" class="mode-tab active" type="button" aria-pressed="true"><span class="mode-icon">𝄞</span><span>Lecture de notes</span></button>
         <button id="earMode" class="mode-tab" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 18c-1.4 2.7-3.2 3.5-5 3.5-2 0-3.5-1.2-3.5-3.1 0-1.5 1.1-2.2 2.1-3.2 1.6-1.5 1.7-2.9 1.7-4.3A6 6 0 0 0 5 9a7 7 0 0 1 14 0c0 4.1-3.4 4.5-3.4 6.7"/><path d="M8.7 10a3.5 3.5 0 0 1 7 0"/></svg><span>Oreille musicale</span></button>
+        <button id="storyMode" class="mode-tab" type="button" aria-pressed="false"><span class="mode-icon">♬</span><span>Histoire</span></button>
       </div>
 
       <section class="game-card" aria-label="Exercice musical">
         <div class="game-topline"><span id="modeLabel" class="micro-label">DÉCHIFFRAGE</span><span id="levelPill" class="level-pill">Débutant · Clé de sol</span></div>
+        <section class="story-controls story-panel" id="storyPanel" hidden aria-label="Mode histoire">
+          <div class="story-row"><button type="button" id="storyOneHand" class="selected">Une main</button><button type="button" id="storyTwoHands">Deux mains</button></div>
+          <div class="story-row"><label for="storyDay">Niveau</label><select id="storyDay" aria-label="Choisir un jour"></select></div>
+          <div class="story-status" id="storyStatus">Joue les notes pour débloquer le jour suivant.</div>
+          <div class="story-next" id="storyNext" aria-label="Notes à venir"></div>
+          <details id="polyBench" hidden><summary>Diagnostic des accords</summary>
+            <p class="story-status" id="polyBenchStats">Aucune mesure. Active le microphone.</p>
+            <p class="story-status" id="polyBenchNotes">Notes : —</p>
+            <p class="story-status" id="polyBenchLast">Validation : en attente.</p>
+          </details>
+        </section>
         <div class="task-title" id="taskTitle">Joue la note affichée</div>
-        <p class="task-subtitle" id="taskSubtitle">Observe la portée, puis joue sur ton instrument.</p>
+        <p class="task-subtitle" id="taskSubtitle">Observe la portée, puis joue sur ton piano.</p>
 
         <div id="notationPanel" class="notation-panel" aria-label="Portée musicale">
           <svg id="staffSvg" viewBox="0 0 360 225" role="img" aria-label="Note à jouer"></svg>
@@ -61,8 +75,8 @@
       </section>
 
       <section class="input-card" aria-label="Entrée des notes">
-        <div class="input-heading"><div><span class="micro-label">TON INSTRUMENT</span><h2>Écoute en direct</h2></div><div id="micIndicator" class="status-indicator"><span></span><span id="micStatusText">Micro inactif</span></div></div>
-        <div class="live-status"><div class="note-detected"><span class="small-label">NOTE DÉTECTÉE</span><strong id="detectedNote">—</strong><small id="tuningText">En attente du micro</small></div><div class="volume-column"><span class="small-label">NIVEAU D'ENTRÉE</span><div class="volume-rail"><div id="volumeFill" class="volume-fill"></div></div><span id="inputTip">Joue une note seule</span></div></div>
+        <div class="input-heading"><div><span class="micro-label">TON PIANO</span><h2>Écoute en direct</h2></div><div id="micIndicator" class="status-indicator"><span></span><span id="micStatusText">Micro inactif</span></div></div>
+        <div class="live-status"><div class="note-detected"><span class="small-label">NOTE DÉTECTÉE</span><strong id="detectedNote">—</strong><small id="tuningText">En attente du micro</small></div><div class="volume-column"><span class="small-label" id="inputLevelLabel">NIVEAU D'ENTRÉE</span><div class="volume-rail"><div id="volumeFill" class="volume-fill"></div></div><span id="inputTip">Joue une note seule</span></div></div>
         <button id="micButton" class="primary-button" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7"/></svg><span id="micButtonText">Activer le microphone</span></button>
         <p id="permissionHint" class="permission-hint">Le son est analysé localement, sans enregistrement ni envoi.</p>
         <details id="microDiagnostic" class="micro-diagnostic">
@@ -84,9 +98,18 @@
     <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — hors portée proche</option><option value="advanced">Avancé — octaves supplémentaires</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
     <fieldset><legend>Déroulement</legend><label class="setting-field">Essais par note<select id="attemptsSelect"><option value="0">Illimités</option><option value="1">1 essai</option><option value="2">2 essais</option><option value="3">3 essais</option><option value="5">5 essais</option><option value="10">10 essais</option></select></label><label class="setting-field">Longueur d'une session<select id="sessionSelect"><option value="10">10 notes</option><option value="20">20 notes</option><option value="50">50 notes</option><option value="0">Sans limite</option></select></label><label class="switch-field"><span><strong>La 440 Hz de référence</strong><small>Joué avant chaque note cachée (oreille relative)</small></span><input type="checkbox" id="referenceToggle"></label></fieldset>
     <fieldset><legend>Détection microphone</legend><label class="setting-field">Tolérance d'accordage<select id="toleranceSelect"><option value="35">Précise — ±35 cents</option><option value="50">Normale — ±50 cents</option><option value="70">Souple — ±70 cents</option></select></label><label class="setting-field">Sensibilité du micro<select id="sensitivitySelect"><option value="0.002">Élevée (environnement calme)</option><option value="0.004">Normale</option><option value="0.010">Faible (environnement bruyant)</option></select></label></fieldset>
-    <p class="settings-tip">Le microphone détecte les notes isolées (piano, guitare, voix…). Les accords et les sons très brefs restent plus difficiles à analyser.</p>
+    <p class="settings-tip">Les modes Lecture et Oreille reconnaissent les notes isolées du piano. Le mode Histoire à deux mains utilise un modèle piano spécifique pour les accords, à installer dans Termux.</p>
   </div><button id="saveSettings" class="primary-button save-button" value="save" type="submit">Appliquer les réglages</button></form></dialog>
-  <script>
+  <script type="module">
+import { STORY_DAYS, expectedAt, readUnlocked, saveUnlocked, storySvg } from './src/story.mjs';
+import { ScoreMatch } from './src/score-match.mjs';
+import { PianoPolyphonic } from './src/polyphonic.mjs';
+// Import in advance so PitchPlease.start() can be called directly from the user gesture.
+let createPoly = null;
+let polyLoadError = null;
+void import('./vendor/pitchplease/pitchplease.js')
+  .then(m => { createPoly = m.create; })
+  .catch(e => { polyLoadError = e; });
 window.__notaAssets={"treble.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MTEgMTgwMCIgYXJpYS1oaWRkZW49InRydWUiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTM3MCkgc2NhbGUoMSAtMSkiIGZpbGw9IiMyNjNmNDUiPjxwYXRoIGQ9Ik0zMTQgODAxUTMwMCA4NTQgMjkxLjAgOTA2LjBRMjgyIDk1OCAyODIgMTAxMlEyODIgMTA1OSAyODguNSAxMTAwLjVRMjk1IDExNDIgMzA3IDExNzdRMzIwIDEyMTcgMzQxLjAgMTI1Mi41UTM2MiAxMjg4IDM4NS41IDEzMTEuMFE0MDkgMTMzNCA0MjcgMTMzNFE0NTEgMTMzNCA0OTMgMTI0OVE1MTQgMTIwNiA1MjQuMCAxMTU2LjBRNTM0IDExMDYgNTM0IDEwNDlRNTM0IDk3OCA1MTUuMCA5MDcuNVE0OTYgODM3IDQ1OS41IDc3NS4wUTQyMyA3MTMgMzcyIDY2Nkw0MDcgNDk4UTQyMiA1MDAgNDMyLjAgNTAxLjBRNDQyIDUwMiA0NDcgNTAyUTUwOCA1MDIgNTU2LjAgNDY3LjVRNjA0IDQzMyA2MzIuNSAzNzcuMFE2NjEgMzIxIDY2MSAyNTRRNjYxIDE3NyA2MjEuNSAxMTUuNVE1ODIgNTQgNTAzIDI1UTUwOCA4IDUzMiAtMTE3UTUzOCAtMTQ3IDU0MS4wIC0xNjQuNVE1NDQgLTE4MiA1NDUuMCAtMTk1LjBRNTQ2IC0yMDggNTQ2IC0yMjVRNTQ2IC0yNzUgNTIxLjUgLTMxNC41UTQ5NyAtMzU0IDQ1NS41IC0zNzYuMFE0MTQgLTM5OCAzNjMgLTM5OFEzMTEgLTM5OCAyNzEuMCAtMzc4LjVRMjMxIC0zNTkgMjA4LjAgLTMyNC41UTE4NSAtMjkwIDE4NSAtMjQ1UTE4NSAtMTk3IDIxMS41IC0xNjUuMFEyMzggLTEzMyAyODcgLTEzM1EzMjkgLTEzMyAzNTUuNSAtMTYzLjVRMzgyIC0xOTQgMzgyIC0yMzZRMzgyIC0yNzIgMzU3LjAgLTI5OS4wUTMzMiAtMzI2IDI5MiAtMzI2SDI4MlEzMDggLTM2NSAzNjQgLTM2NVE0MzMgLTM2NSA0NzIuMCAtMzIwLjBRNTExIC0yNzUgNTExIC0yMDVRNTExIC0xODggNTA3LjAgLTE1OS41UTUwMyAtMTMxIDQ5MyAtOTFRNDgzIC01MSA0NzcuNSAtMjUuMFE0NzIgMSA0NzAgMTJRNDM2IDIgMzkwIDJRMzA0IDIgMjIyIDUyUTE0MiAxMDIgOTYuMCAxODQuMFE1MCAyNjYgNTAgMzYxUTUwIDQ1MSA5MSA1MzBRMTMyIDYwOSAxOTIuNSA2NzUuMFEyNTMgNzQxIDMxNCA4MDFaTTM0MSA4MjZRMzY0IDgzOCAzOTAuMCA4NzAuNVE0MTYgOTAzIDQ0MC4wIDk0NS4wUTQ2NCA5ODcgNDc5LjAgMTAyOS41UTQ5NCAxMDcyIDQ5NCAxMTA2UTQ5NCAxMTQyIDQ4My4wIDExNjMuMFE0NzIgMTE4NCA0NDUgMTE4NFE0MjEgMTE4NCAzOTguNSAxMTYyLjBRMzc2IDExNDAgMzU4LjUgMTEwMy41UTM0MSAxMDY3IDMzMS4wIDEwMjIuMFEzMjEgOTc3IDMyMSA5MzBRMzIxIDg5OCAzMjcuNSA4NzIuMFEzMzQgODQ2IDM0MSA4MjZaTTM5OCAzNzlRMzcxIDM3MyAzNDcuMCAzNTMuNVEzMjMgMzM0IDMwOC41IDMwNi41UTI5NCAyNzkgMjk0IDI0OFEyOTQgMjIzIDMwNy4wIDE5Ni41UTMyMCAxNzAgMzM5IDE1NFEzNTIgMTQyIDM2NSAxMzZRMzgwIDEyOSAzODAgMTIzUTM4MCAxMjAgMzcwIDExN1EzMzIgMTI2IDMwMS41IDE1MS4wUTI3MSAxNzYgMjUzLjUgMjExLjVRMjM2IDI0NyAyMzYgMjg3UTIzNiAzMzAgMjUzLjUgMzcwLjBRMjcxIDQxMCAzMDIuNSA0NDIuMFEzMzQgNDc0IDM3NCA0OTBMMzQ1IDY0MVEyMjkgNTQ3IDE3NC41IDQ1Ni41UTEyMCAzNjYgMTIwIDI3N1ExMjAgMjEyIDE1NC4wIDE1Ni4wUTE4OCAxMDAgMjQ3LjAgNjUuNVEzMDYgMzEgMzgwIDMxUTQwMCAzMSA0MjAuNSAzNS4wUTQ0MSAzOSA0NjQgNDVaTTQ5NSA1NVE1OTMgOTcgNTkzIDIyN1E1OTMgMjcwIDU3MS4wIDMwNS41UTU0OSAzNDEgNTEyLjAgMzYyLjBRNDc1IDM4MyA0MjkgMzgzWiIvPjwvZz48L3N2Zz4=", "bass.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgOTAwIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MzApIHNjYWxlKDEgLTEpIiBmaWxsPSIjMjYzZjQ1Ij48cGF0aCBkPSJNNTAgMTIzUTIxNiAyMzEgMjg4IDMwMVEzMzYgMzQ4IDM3My4wIDQwOC41UTQxMCA0NjkgNDMxLjUgNTM2LjBRNDUzIDYwMyA0NTMgNjY5UTQ1MyA3MjggNDM1LjAgNzczLjVRNDE3IDgxOSAzODMuMCA4NDUuMFEzNDkgODcxIDMwMiA4NzFRMjg0IDg3MSAyNjQuNSA4NjcuMFEyNDUgODYzIDIyNCA4NTVRMTgxIDgzOSAxNTguMCA4MTMuNVExMzUgNzg4IDEzNSA3NjVRMTM1IDc1NiAxNDMuMCA3NTIuMFExNTEgNzQ4IDE1OCA3NDhRMTY4IDc0OCAxODMgNzUyUTE5MCA3NTQgMTk2LjUgNzU1LjBRMjAzIDc1NiAyMTAgNzU2UTI0OCA3NTYgMjcyLjAgNzMzLjVRMjk2IDcxMSAyOTYgNjc0UTI5NiA2MzggMjY2LjAgNjEyLjBRMjM2IDU4NiAxOTUgNTg2UTE0NiA1ODYgMTExLjAgNjE3LjBRNzYgNjQ4IDc2IDY5N1E3NiA3NTYgMTA5LjAgODAyLjBRMTQyIDg0OCAxOTguNSA4NzQuMFEyNTUgOTAwIDMyNCA5MDBRNDAwIDkwMCA0NjAuMCA4NjcuMFE1MjAgODM0IDU1NS41IDc3Ni41UTU5MSA3MTkgNTkxIDY0NlE1OTEgNTUxIDUzOCA0NjRRNTExIDQxOSA0NzYuNSAzNzkuMFE0NDIgMzM5IDM4OS4wIDI5Ny41UTMzNiAyNTYgMjU2LjAgMjA4LjBRMTc2IDE2MCA1NyAxMDFaTTY4NyA4MDlRNzEwIDgwOSA3MjYuMCA3OTMuMFE3NDIgNzc3IDc0MiA3NTRRNzQyIDczMSA3MjYuMCA3MTUuNVE3MTAgNzAwIDY4NyA3MDBRNjY0IDcwMCA2NDguMCA3MTUuNVE2MzIgNzMxIDYzMiA3NTRRNjMyIDc3NyA2NDguMCA3OTMuMFE2NjQgODA5IDY4NyA4MDlaTTY4NyA1ODlRNzEwIDU4OSA3MjYuMCA1NzMuMFE3NDIgNTU3IDc0MiA1MzRRNzQyIDUxMSA3MjYuMCA0OTUuNVE3MTAgNDgwIDY4NyA0ODBRNjY0IDQ4MCA2NDguMCA0OTUuNVE2MzIgNTExIDYzMiA1MzRRNjMyIDU1NyA2NDguMCA1NzMuMFE2NjQgNTg5IDY4NyA1ODlaIi8+PC9nPjwvc3ZnPg=="};
 /** Pure music theory utilities. MIDI note numbers use scientific octave numbering (C4 = 60). */
 const NAMES_FR = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
@@ -226,7 +249,7 @@ function detectPitch(samples, sampleRate, options = {}) {
 
 
 class SoundEngine {
-  constructor() { this.context = null; }
+  constructor() { this.context = null; this.voices=new Set(); }
   async activate() {
     if (!this.context) this.context = new (window.AudioContext || window.webkitAudioContext)();
     if (this.context.state === 'suspended') await this.context.resume();
@@ -246,9 +269,16 @@ class SoundEngine {
       gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, strength * amplitude), start + 0.018);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
       oscillator.connect(gain).connect(ctx.destination);
+      this.voices.add(oscillator);
+      oscillator.addEventListener('ended', () => this.voices.delete(oscillator), {once:true});
       oscillator.start(start);
       oscillator.stop(start + duration + 0.025);
     }
+  }
+  silence() {
+    const now=this.context?.currentTime;
+    for(const osc of this.voices) { try { osc.stop(now); } catch { /* already stopped */ } }
+    this.voices.clear();
   }
   playQuestion(midi, referenceLa = false) {
     if (referenceLa) {
@@ -376,8 +406,42 @@ const state = {
   micOn: false, micPending: false, lastStableMidi: null, stableCount: 0,
   readyForInput: true, silentFrames: 0, lastSubmittedMidi: null,
   lastSubmittedAt: 0, advanceTimer: null, audioTimer: null, lastRms: 0,
+  storyHands: 1, storyDay: 0, storyStep: 0, storyBlocked: false, storyListening: false,
 };
 const mic = new MicrophoneEngine(handleFrame);
+let poly = null;
+let polyLastUiAt = 0;
+const matcher = new ScoreMatch();
+function isPolyphonicStory() { return state.mode === 'story' && state.storyHands === 2; }
+function safeStoryStorage() { try { return window.localStorage; } catch { return null; } }
+function stopAllMicrophones() {
+  mic.stop(); poly?.stop(); poly=null; state.micOn=false; state.micPending=false;
+  state.readyForInput=false; matcher.reset(true); renderMicState();
+}
+function onPolyError(error) {
+  stopAllMicrophones();
+  E('permissionHint').textContent = `Détection polyphonique interrompue : ${error?.message || 'erreur inconnue'}.`;
+  updateMicDiagnostics(error);
+  feedback('error', E('permissionHint').textContent);
+}
+function handlePolyFrame(frame) {
+  if(!isPolyphonicStory() || !state.micOn || state.completed || state.pending || state.storyListening || performance.now()<state.audioBlockedUntil) return;
+  const expected=expectedAt(STORY_DAYS[state.storyDay],state.storyStep,2);
+  const result=matcher.evaluate(expected.notes,frame.notes,frame.time,{allowedExtra:expected.allowedExtra});
+  if(frame.time-polyLastUiAt>125) {
+    polyLastUiAt=frame.time;
+    E('polyBenchStats').textContent=`Modèle ${frame.model} · CPU ${frame.cpuLoad===null?'indisponible':Math.round(frame.cpuLoad*100)+' %'} · latence du moteur ${frame.latencyMs===null?'—':Math.round(frame.latencyMs)+' ms'}`;
+    E('polyBenchNotes').textContent=`Détectées : ${frame.notes.map(n=>nameOfMidi(n.midi)+' ('+Math.round(n.prob*100)+' %)').join(' · ')||'aucune'}`;
+    E('polyBenchLast').textContent=`Attendu : ${expected.notes.map(nameOfMidi).join(' + ')} · ${result.kind==='correct'?'accord correct':result.kind==='wrong'?'accord incorrect':'en attente'}`;
+    E('volumeFill').style.width=`${Math.round(100*Math.max(0,...frame.notes.map(n=>n.prob)))}%`;
+  }
+  E('detectedNote').textContent = result.observed.length ? result.observed.map(nameOfMidi).join(' · ') : '—';
+  E('tuningText').textContent = `Piano polyphonique · charge CPU ${frame.cpuLoad===null?'—':Math.round(frame.cpuLoad*100)+' %'}`;
+  E('inputTip').textContent = 'Accord + mélodie, puis relâcher pour recommencer';
+  if(result.kind==='correct') submitStoryAnswer(expected.notes,'micro');
+  else if(result.kind==='wrong') submitStoryAnswer(result.observed,'micro');
+}
+
 
 function readSettings() {
   try {
@@ -404,6 +468,10 @@ function renderScores() {
   E('scoreStreak').textContent = state.streak;
   const remaining = state.settings.attempts ? Math.max(0, state.settings.attempts - state.tried) : null;
   E('attemptText').textContent = remaining === null ? 'Essais : illimités' : `Essais restants : ${remaining}`;
+  if(state.mode==='story') {
+    E('progressText').textContent = `Note ${Math.min(state.storyStep+1, STORY_DAYS[state.storyDay].right.length)} / ${STORY_DAYS[state.storyDay].right.length}`;
+    return;
+  }
   E('progressText').textContent = state.settings.sessionLength ? `Question ${Math.min(state.answered + 1, state.settings.sessionLength)} / ${state.settings.sessionLength}` : `Question ${state.answered + 1}`;
 }
 function labelLevel() {
@@ -445,16 +513,22 @@ function renderStaff(note) {
   svg.setAttribute('aria-label', `${clefName}. Note affichée avec lignes supplémentaires si nécessaire.`);
 }
 function renderQuestion() {
+  if(state.mode === 'story') { renderStoryQuestion(); return; }
   if (!state.question) return;
   labelLevel();
   const ear = state.mode === 'ear';
+  E('storyPanel').hidden = true;
+  E('inputLevelLabel').textContent='NIVEAU D’ENTRÉE';
+  E('notationPanel').classList.remove('story-notation');
+  E('storyMode').classList.remove('active');
+  E('storyMode').setAttribute('aria-pressed','false');
   E('readingMode').classList.toggle('active', !ear);
   E('earMode').classList.toggle('active', ear);
   E('readingMode').setAttribute('aria-pressed', String(!ear));
   E('earMode').setAttribute('aria-pressed', String(ear));
   E('modeLabel').textContent = ear ? 'OREILLE RELATIVE & ABSOLUE' : 'DÉCHIFFRAGE';
   E('taskTitle').textContent = ear ? 'Retrouve la note mystère' : 'Joue la note affichée';
-  E('taskSubtitle').textContent = ear ? 'Écoute le son, puis rejoue exactement la même note.' : 'Observe la portée, puis joue sur ton instrument.';
+  E('taskSubtitle').textContent = ear ? 'Écoute le son, puis rejoue exactement la même note.' : 'Observe la portée, puis joue sur ton piano.';
   E('notationPanel').classList.toggle('hidden', ear);
   E('earPanel').classList.toggle('hidden', !ear);
   E('listenLabel').textContent = ear ? 'Réécouter la note' : 'Entendre la note';
@@ -464,6 +538,7 @@ function renderQuestion() {
   renderScores();
 }
 function newQuestion(play = true) {
+  if(state.mode==='story') { renderStoryQuestion(); return; }
   cancelTimers();
   if (state.settings.sessionLength && state.answered >= state.settings.sessionLength) {
     completeSession(); return;
@@ -487,6 +562,7 @@ function newQuestion(play = true) {
   }
 }
 function newSession() {
+  if(state.mode==='story') { resetStoryDay(); return; }
   state.answered = state.successes = state.failures = state.mistakes = state.streak = 0;
   state.question = null;
   state.completed = false;
@@ -510,6 +586,7 @@ function completeSession() {
   E('progressText').textContent = `${state.answered} / ${state.answered} notes`;
 }
 async function playTarget() {
+  if(state.mode==='story') { await listenStory(); return; }
   if (!state.question || state.completed) return;
   const token = state.questionToken;
   try {
@@ -526,6 +603,7 @@ async function playTarget() {
   }
 }
 function submitNote(midi, cents = 0, input = 'micro') {
+  if(state.mode==='story') { if(state.storyHands===1) submitStoryAnswer([midi],input); return; }
   if (state.completed || state.pending || !state.question) return;
   const target = state.question;
   // An unstable tuning on the exact target pitch should not count as a wrong attempt.
@@ -565,6 +643,7 @@ function playFeedback(correct) {
   state.audioBlockedUntil = Math.max(state.audioBlockedUntil, performance.now() + (duration + 0.35) * 1000);
 }
 function handleFrame(buffer, rate) {
+  if(isPolyphonicStory()) return;
   const result = detectPitch(buffer, rate, { silenceRms: state.settings.sensitivity });
   state.lastRms = result.rms;
   const volume = Math.min(100, Math.max(0, 30 * Math.log10(1 + result.rms * 300)));
@@ -634,21 +713,28 @@ function renderMicState() {
 async function toggleMic() {
   if (state.micPending) return;
   if (state.micOn) {
-    mic.stop(); state.micOn = false; renderMicState(); return;
+    stopAllMicrophones(); return;
   }
   state.micPending = true; renderMicState();
   try {
     // Request the microphone from the user tap, before any awaited operation.
     // Web Audio is also unlocked synchronously in the same gesture.
-    const requestedMicrophone = mic.start();
+    if(isPolyphonicStory() && typeof createPoly!=='function') {
+      throw new Error('Modèle piano indisponible : dans Termux, exécute python scripts/install-pitchplease.py puis piano restart. Le modèle fonctionne ensuite hors ligne.');
+    }
+    if(isPolyphonicStory()) {
+      poly = new PianoPolyphonic(createPoly, handlePolyFrame, onPolyError);
+    }
+    const requestedMicrophone = isPolyphonicStory() ? poly.start() : mic.start();
     void sound.activate().catch(() => {});
-    await requestedMicrophone;
+    const started = await requestedMicrophone;
+    if(started===false) throw new Error('Le moteur piano n’a pas pu démarrer : regarde le diagnostic du microphone.');
     state.micOn = true;
     E('permissionHint').textContent = 'Micro actif. Le son reste traité localement, sans enregistrement.';
     E('microLastError').textContent = 'Aucune erreur à la dernière activation.';
     feedback('neutral', 'Micro activé. Joue une note, puis relâche-la.');
   } catch (error) {
-    state.micOn = false;
+    stopAllMicrophones();
     const msg = readableMicError(error);
     E('permissionHint').textContent = msg;
     updateMicDiagnostics(error);
@@ -663,6 +749,137 @@ function renderKeyboard() {
   const blacks = [{after:0,o:1},{after:1,o:3},{after:3,o:6},{after:4,o:8},{after:5,o:10}];
   E('pianoKeyboard').innerHTML = whites.map((n) => `<button type="button" class="white-key" data-midi="${base+n.o}" aria-label="${n.n} ${octave}">${n.n}</button>`).join('') + blacks.map(n => `<button type="button" class="black-key" data-midi="${base+n.o}" style="left:calc(${((n.after + 1) / 7 * 100).toFixed(3)}% - 5.05%)" aria-label="${nameOfMidi(base + n.o)}"></button>`).join('');
 }
+
+function renderStoryDayOptions() {
+  const unlocked = readUnlocked(state.storyHands, safeStoryStorage());
+  E('storyDay').innerHTML = STORY_DAYS.map((day,i) =>
+    `<option value="${i}" ${i+1>unlocked?'disabled':''}>Jour ${day.day} — ${day.title}${i+1>unlocked?' (verrouillé)':''}</option>`).join('');
+  E('storyDay').value = String(state.storyDay);
+  E('storyOneHand').classList.toggle('selected',state.storyHands===1);
+  E('storyTwoHands').classList.toggle('selected',state.storyHands===2);
+}
+function resetStoryDay() {
+  sound.silence();cancelTimers();
+  const max=readUnlocked(state.storyHands, safeStoryStorage())-1;
+  state.storyDay=Math.max(0,Math.min(state.storyDay,max));
+  state.storyStep=0; state.tried=0; state.storyBlocked=false; state.storyListening=false;
+  state.answered=state.successes=state.failures=state.mistakes=state.streak=0;
+  state.questionToken++;state.completed=false;state.pending=false;
+  state.readyForInput=false;state.lastStableMidi=null;state.stableCount=0;state.lastSubmittedMidi=null;
+  matcher.reset(true, [STORY_DAYS[state.storyDay].right[0]]); renderStoryDayOptions();renderStoryQuestion();
+  feedback('neutral','Écoute la mélodie, puis joue la note affichée. Les notes répétées doivent être relâchées.');
+}
+function renderStoryQuestion() {
+  const day=STORY_DAYS[state.storyDay];
+  const expected=expectedAt(day, Math.min(state.storyStep,day.right.length-1),state.storyHands);
+  E('storyPanel').hidden=false;
+  E('polyBench').hidden=state.storyHands!==2;
+  E('inputLevelLabel').textContent=state.storyHands===2?'CONFIANCE':'NIVEAU D’ENTRÉE';
+  E('storyMode').classList.add('active');
+  E('readingMode').classList.remove('active');E('earMode').classList.remove('active');
+  for(const [id,pressed] of [['storyMode',true],['readingMode',false],['earMode',false]]) E(id).setAttribute('aria-pressed',String(pressed));
+  E('notationPanel').classList.remove('hidden');E('notationPanel').classList.add('story-notation');E('earPanel').classList.add('hidden');
+  E('levelPill').textContent=`Jour ${day.day} · ${state.storyHands} main${state.storyHands===2?'s':''}`;
+  E('modeLabel').textContent='PARCOURS MUSICAL';
+  E('taskTitle').textContent=state.completed?'Mélodie terminée !':day.title;
+  E('taskSubtitle').textContent=state.completed?'Niveau suivant débloqué. Recommence ou choisis un autre jour.':state.storyHands===2
+    ?'Clé de sol : mélodie à droite. Clé de fa : accord à gauche toutes les quatre notes.'
+    :'Joue chaque note dans l’ordre pour progresser.';
+  E('storyStatus').textContent=state.storyHands===2
+    ?(expected.left.length?'Attaque l’accord de la main gauche et la note de la main droite ensemble.':'Main droite : mélodie. Tu peux maintenir l’accord précédent.')
+    :'Une main · joue la note affichée, puis la suivante.';
+  const sheet=storySvg(expected,state.storyHands,window.__notaAssets);
+  E('staffSvg').setAttribute('viewBox',sheet.viewBox);
+  E('staffSvg').innerHTML=sheet.html;
+  E('staffSvg').setAttribute('aria-label',`${state.storyHands} main(s). Joue ${expected.notes.map(nameOfMidi).join(' et ')}`);
+  E('listenLabel').textContent='Écouter la mélodie';
+  E('skipButton').textContent=state.completed?'Recommencer ↻':state.storyBlocked?'Réessayer cette étape':'Avance à la bonne note';
+  E('storyNext').innerHTML=day.right.slice(state.storyStep,Math.min(day.right.length,state.storyStep+5))
+    .map((n,i)=>`<span class="${i===0?'current':''}">${nameOfMidi(n)}</span>`).join('');
+  renderScores();
+}
+function retryStoryStep() {
+  if(!state.storyBlocked) return;
+  state.storyBlocked=false;state.pending=false;state.tried=0;state.readyForInput=false;
+  matcher.reset(true,[STORY_DAYS[state.storyDay].right[state.storyStep]]);renderStoryQuestion();feedback('neutral','Nouvel essai : relâche les touches, puis rejoue.');
+}
+function submitStoryAnswer(midis,input='micro') {
+  if(state.mode!=='story'||state.pending||state.completed||state.storyBlocked||state.storyListening||(input==='micro'&&performance.now()<state.audioBlockedUntil)) return;
+  const day=STORY_DAYS[state.storyDay];
+  const expected=expectedAt(day,state.storyStep,state.storyHands);
+  const given=new Set(midis);
+  const correct=expected.notes.every(n=>given.has(n)) && [...given].every(n=>expected.notes.includes(n));
+  if(correct) {
+    state.successes++;state.answered++;state.streak++;state.pending=true;
+    feedback('success',`Bonne note ! ${expected.notes.map(nameOfMidi).join(' + ')}.`);
+    renderScores();
+    if(input==='micro') playFeedback(true);
+    const token=++state.questionToken;
+    state.advanceTimer=setTimeout(()=>{
+      if(token!==state.questionToken||state.mode!=='story')return;
+      state.storyStep++;state.tried=0;state.pending=false;state.readyForInput=false;
+      state.lastStableMidi=null;state.stableCount=0;state.lastSubmittedMidi=null;
+      if(state.storyStep < day.right.length) matcher.reset(true,[day.right[state.storyStep]]);
+      else matcher.reset(true);
+      if(state.storyStep>=day.right.length) {
+        state.completed=true;state.pending=true;
+        saveUnlocked(state.storyHands,day.day,safeStoryStorage());
+        renderStoryDayOptions(); renderStoryQuestion();
+        feedback('success',`Jour ${day.day} terminé ! Le prochain niveau est débloqué.`);
+      } else renderStoryQuestion();
+    },550);
+  } else {
+    state.tried++;state.mistakes++;
+    state.streak=0;
+    const remain=state.settings.attempts ? Math.max(0,state.settings.attempts-state.tried):Infinity;
+    if(remain===0) {
+      state.storyBlocked=true;state.failures++;
+      feedback('error','Nombre d’essais atteint. Appuie sur « Réessayer cette étape » : le niveau n’avance pas.');
+    } else feedback('error',`Note${midis.length>1?'s':''} détectée${midis.length>1?'s':''} : ${midis.map(nameOfMidi).join(' + ')}. Réessaie.`);
+    if(input==='micro') playFeedback(false);
+    renderStoryQuestion();
+  }
+}
+async function listenStory() {
+  if(state.storyListening)return;
+  if(state.pending && !state.completed) { feedback('neutral','La note est validée : attends la suivante pour réécouter.'); return; }
+  const day=STORY_DAYS[state.storyDay];const token=++state.questionToken;
+  try {
+    await sound.activate();
+    if(state.mode!=='story'||token!==state.questionToken)return;
+    const stepDuration=60/day.tempo;
+    const duration=day.right.length*stepDuration+1;
+    // Entire playback is excluded from mic recognition, including tail.
+    state.storyListening=true;state.audioBlockedUntil=performance.now()+(duration+0.5)*1000;
+    matcher.reset(true,[day.right[state.storyStep]]);state.readyForInput=false;
+    day.right.forEach((m,i)=>{
+      sound.tone(m,i*stepDuration,stepDuration*0.88,0.27);
+      if(state.storyHands===2&&i%4===0) {
+        for(const bass of day.chords[Math.floor(i/4)]) sound.tone(bass,i*stepDuration,stepDuration*3.4,0.08);
+      }
+    });
+    feedback('neutral','Écoute la mélodie. Le micro ne valide rien pendant la lecture.');
+    setTimeout(()=>{
+      if(token===state.questionToken&&state.mode==='story'){
+        state.storyListening=false;matcher.reset(true,[day.right[state.storyStep]]);
+        feedback('neutral','À toi ! Relâche les touches, puis commence.');
+      }
+    },(duration+0.45)*1000);
+  } catch(e) {state.storyListening=false;feedback('error',`Lecture indisponible : ${e.message}`);}
+}
+function changeStoryHands(hands) {
+  if(state.storyHands===hands)return;
+  stopAllMicrophones();state.storyHands=hands;state.storyDay=0;resetStoryDay();
+  if(hands===2&&!createPoly) feedback('neutral','Pour reconnaître les accords, installe d’abord PitchPlease avec la commande indiquée dans le README.');
+}
+E('storyOneHand').addEventListener('click',()=>changeStoryHands(1));
+E('storyTwoHands').addEventListener('click',()=>changeStoryHands(2));
+E('storyDay').addEventListener('change',()=>{
+  const n=Number(E('storyDay').value);
+  if(!Number.isInteger(n)||n+1>readUnlocked(state.storyHands,localStorage)) { renderStoryDayOptions();return; }
+  state.storyDay=n; resetStoryDay();
+});
+
 function openSettings() {
   const s = state.settings;
   E('clefSelect').value = s.clef;
@@ -688,9 +905,12 @@ function applySettings(event) {
 }
 function switchMode(mode) {
   if (state.mode === mode) return;
+  sound.silence();
+  if(state.micOn || state.micPending) stopAllMicrophones();
   // Unlock Web Audio synchronously inside the tap gesture (Chrome Android autoplay policy).
   void sound.activate().catch(() => {});
   state.mode = mode;
+  if(mode==='story') { resetStoryDay(); return; }
   newSession();
 }
 function respondFromKeyboard(event) {
@@ -699,6 +919,7 @@ function respondFromKeyboard(event) {
   const midi = Number(button.dataset.midi);
   void sound.activate().then(() => sound.tone(midi, 0, 0.26, 0.14)).catch(() => {});
   state.audioBlockedUntil = performance.now() + 470;
+  if(isPolyphonicStory()) { feedback('neutral','En mode deux mains, utilise un piano et le microphone polyphonique.'); return; }
   submitNote(midi, 0, 'keyboard');
 }
 E('settingsButton').addEventListener('click', openSettings);
@@ -706,9 +927,11 @@ E('settingsClose').addEventListener('click', () => E('settingsDialog').close());
 E('settingsForm').addEventListener('submit', applySettings);
 E('readingMode').addEventListener('click', () => switchMode('reading'));
 E('earMode').addEventListener('click', () => switchMode('ear'));
+E('storyMode').addEventListener('click', () => switchMode('story'));
 E('micButton').addEventListener('click', toggleMic);
 E('listenButton').addEventListener('click', () => void playTarget());
 E('skipButton').addEventListener('click', () => {
+  if(state.mode==='story') { if(state.completed) return resetStoryDay(); if(state.storyBlocked) return retryStoryStep(); feedback('neutral','Le mode histoire avance après une bonne note.'); return; }
   if (state.completed) return newSession();
   if (state.pending) return;
   state.failures++; state.answered++; state.streak = 0;
@@ -720,10 +943,10 @@ E('skipButton').addEventListener('click', () => {
 E('resetButton').addEventListener('click', newSession);
 E('octaveSelect').addEventListener('change', renderKeyboard);
 E('pianoKeyboard').addEventListener('click', respondFromKeyboard);
-window.addEventListener('pagehide', () => mic.stop());
+window.addEventListener('pagehide', () => { mic.stop(); poly?.stop(); });
 window.addEventListener('visibilitychange', () => {
   if (document.hidden && state.micOn) {
-    mic.stop(); state.micOn = false; state.readyForInput = false; renderMicState();
+    stopAllMicrophones();
     E('permissionHint').textContent = 'Micro interrompu en arrière-plan. Réactive-le pour reprendre.';
   }
 });

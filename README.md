@@ -36,7 +36,7 @@ Si le dépôt est **déjà cloné** : `cd ~/projets/Application-Piano && git pul
 | `stop piano` | Équivalent à `piano stop` si `stop` n'était pas déjà occupé par une autre commande |
 | `piano restart` | Arrêt, puis redémarrage |
 
-Le serveur tourne en arrière-plan, reste accessible **uniquement** sur `127.0.0.1`, et expose seulement la page de Nota (pas les autres fichiers du dépôt, ni `.git`). Il s'arrête explicitement avec `piano stop` ; quitter le terminal ne l'arrête normalement pas, mais Android peut supprimer les processus si Termux est forcé à s'arrêter ou optimisé en arrière-plan.
+Le serveur tourne en arrière-plan, reste accessible **uniquement** sur `127.0.0.1`, et expose uniquement la page, les modules nécessaires et les fichiers du modèle piano s'il est installé (jamais `.git`, documents privés ou fichiers de travail). Il s'arrête explicitement avec `piano stop` ; quitter le terminal ne l'arrête normalement pas, mais Android peut supprimer les processus si Termux est forcé à s'arrêter ou optimisé en arrière-plan.
 
 Il ne faut pas ouvrir directement `index.html` depuis le gestionnaire de fichiers Android : `content://` peut bloquer le microphone. Ouvrir plutôt **http://localhost:8000** et autoriser le micro dans Chrome. Ni hébergement Internet ni compte supplémentaire nécessaires au fonctionnement local.
 
@@ -68,15 +68,42 @@ git push
 
 Ne jamais committer de mot de passe, token, `.env` ou enregistrements vocaux. `git pull --ff-only` avant chaque nouvelle modification. Ne pas utiliser `git push --force` sur `main`.
 
-## Notes hors portée (mise à jour novembre 2026)
+## Mode histoire — piano (1 et 2 mains)
 
-- **Débutant** : cinq lignes, sans lignes supplémentaires.
-- **Intermédiaire** : notes proches au-dessus et au-dessous, avec petites lignes supplémentaires.
-- **Avancé** : notes plus hautes et plus basses (étendue approximativement d'une octave au-delà de la portée, selon la clé et la tessiture détectable).
-- La portée se redimensionne verticalement pour ne pas couper les notes extrêmes.
-- La détection micro accepte une plage élargie ; les sons purs synthétiques Do1 à Do7 ont été vérifiés. Avec un instrument réel, la précision dépend du micro, de l'instrument et de l'environnement.
+- **Histoire → Une main** : quatre jours d'apprentissage avec *Frère Jacques*, *Au clair de la lune*, *Ode à la joie* et *Ah ! vous dirai-je, maman* (mélodies traditionnelles / classiques, arrangements pédagogiques simplifiés créés pour Nota). Les notes s'affichent en clé de sol et la mélodie complète peut être écoutée avant de la jouer.
+- **Histoire → Deux mains** : clé de sol (mélodie main droite) et clé de fa (accord de trois notes main gauche au début de chaque groupe de quatre notes, puis accord éventuellement maintenu). La partition affiche les accords, et le moteur attend les notes simultanées aux étapes d'accord.
+- Le joueur avance **uniquement après la bonne note ou le bon accord**. Le nombre d'essais est celui des paramètres : une fois épuisé, un bouton **Réessayer cette étape** est proposé, sans saut automatique.
+- La progression des jours est conservée localement et séparément pour les deux mondes. Aucun enregistrement sonore n'est envoyé ou stocké.
+- L'exercice ne vérifie pas encore le rythme, la durée ou le doigté ; les accords sont estimés par le microphone et **l'application ne peut pas savoir quelle main presse physiquement les touches**.
 
-Test supplémentaire facultatif (avec Node.js) : `node tests/test_ledger_lines.js`.
+### Activer le détecteur polyphonique pour deux mains
+
+Après `git pull --ff-only`, dans Termux, une seule fois avec Internet :
+
+```bash
+cd ~/projets/Application-Piano
+python scripts/install-pitchplease.py
+piano restart
+```
+
+L'installateur récupère précisément **PitchPlease 3.1.0** depuis le registre npm officiel, vérifie l'empreinte SHA512 publiée par npm, puis copie dans `vendor/pitchplease/` le module, le modèle piano et les fichiers AudioWorklet/WASM. **Pas besoin de Node.js ni de CDN à l'exécution.** Le paquet est sous licence MIT (voir `vendor/pitchplease/README.md` et la licence livrée par le paquet).
+
+Le modèle n'est **pas** versionné dans GitHub : sans cette installation, les anciens modes et le monde à une main continuent de fonctionner, mais Nota refuse explicitement de faire croire qu'il peut vérifier les accords au micro. Après installation, un modèle se charge au premier démarrage du micro deux mains.
+
+Le détecteur renvoie une liste de notes MIDI et leurs probabilités (hauteur avec octave) ; Nota exige la présence de **toutes les notes attendues**, une stabilité temporelle et l'absence de notes supplémentaires fortement détectées. Les notes encore résonantes de l'accord précédent sont tolérées si l'étape demande uniquement la main droite. Une nouvelle attaque/reprise est nécessaire après les notes répétées.
+
+**Ce qui reste à mesurer sur le téléphone :** taux de succès par accord, faux positifs, délai de validation, CPU et qualité en présence de pédale / réverbération. Dans Histoire → Deux mains, ouvrir **Diagnostic des accords** pour observer les notes détectées, leur probabilité, la charge CPU et la latence estimée par le modèle. Ce sont des mesures de l'algorithme, pas une certification de fiabilité acoustique.
+
+### Tests du parcours
+
+```bash
+python -m unittest discover -s tests -v
+# Si Node est disponible sur l'appareil ou le PC :
+node tests/test_story.mjs
+node tests/test_ledger_lines.js
+```
+
+Les tests utilisent des signaux ou des détecteurs simulés. Ils ne constituent pas une mesure de reconnaissance sur un piano réel.
 
 ## Diagnostic micro
 
