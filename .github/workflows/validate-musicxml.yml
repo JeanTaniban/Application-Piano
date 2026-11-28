@@ -16,6 +16,7 @@ on:
       - "tests/test_integral_browser.py"
       - "tools/nota_server.py"
       - "integrale.html"
+      - "tests/test_mozart_browser.py"
       - "index.html"
       - "tests/test_integral_api.py"
       - "tests/test_integral_render.mjs"
@@ -54,6 +55,7 @@ jobs:
             --license "SightReader MIT"
           node tests/test_integral_score.mjs /tmp/fuer-elise.json /tmp/mozart-k545.json
           node tests/test_integral_chapters.mjs /tmp/fuer-elise.json
+          node tests/test_mozart_chapters.mjs /tmp/mozart-k545.json
       - name: Comparaison du rendu de chaque note écrite
         run: node tests/test_integral_render.mjs /tmp/fuer-elise.json /tmp/mozart-k545.json
       - name: Tester le serveur privé et l'interface sans dépendances
@@ -66,3 +68,4 @@ jobs:
           python3 -m playwright install --with-deps chromium
           python3 -m unittest discover -s tests -p test_integral_browser.py -v
           python3 -m unittest discover -s tests -p test_integral_chapters_browser.py -v
+          python3 -m unittest discover -s tests -p test_mozart_browser.py -v

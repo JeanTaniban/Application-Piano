@@ -2,6 +2,7 @@
  * Une leçon ne fabrique aucune note : le lecteur reste le MusicXML archivé.
  */
 export const FUR_ELISE_LESSON_ENDS=Object.freeze([4,8,12,16,24,32,40,48,56,64,72,80,88,96,112,127]);
+export const MOZART_K545_LESSON_ENDS=Object.freeze([4,8,12,16,24,32,40,48,56,64,76,88,100,116,132,146]);
 const NS='nota-integral-chapters-v1';
 const key=(hands,kind,day='')=>NS+'-'+hands+'-'+kind+(day===''?'':'-'+day);
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));

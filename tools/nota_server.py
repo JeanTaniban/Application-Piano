@@ -19,6 +19,7 @@ class NotaHandler(BaseHTTPRequestHandler):
     html = b""
     root = Path(".")
     cached_integral = None
+    cached_mozart = None
 
     def do_GET(self):
         path = unquote(self.path.split("?", 1)[0].split("#", 1)[0])
@@ -34,19 +35,26 @@ class NotaHandler(BaseHTTPRequestHandler):
             body = target.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
-        elif path == "/api/score/fuer-elise":
+        elif path in ("/api/score/fuer-elise", "/api/score/mozart-k545"):
             try:
-                if type(self).cached_integral is None:
-                    source = (self.root / "scores/source/fuer-elise.musicxml").read_bytes()
-                    data = read_score(
-                        source,
-                        source_url="https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml",
-                        license_="OpenScore (CC0)")
-                    if data["measureCount"] != 106 or data["noteCount"] != 815:
+                mozart = path.endswith("mozart-k545")
+                cache_key = "cached_mozart" if mozart else "cached_integral"
+                if getattr(type(self), cache_key) is None:
+                    if mozart:
+                        source_path = "scores/source/mozart-k545-mvt1.musicxml"
+                        url = "https://github.com/sightreader/sheet-music/blob/master/Mozart%20-%20Sonata%20No.%2016%20Mvt.%201.musicxml"
+                        license_name, expected_measures, expected_notes = "SightReader MIT", 73, 1279
+                    else:
+                        source_path = "scores/source/fuer-elise.musicxml"
+                        url = "https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml"
+                        license_name, expected_measures, expected_notes = "OpenScore (CC0)", 106, 815
+                    content = (self.root / source_path).read_bytes()
+                    data = read_score(content, source_url=url, license_=license_name)
+                    if data["measureCount"] != expected_measures or data["noteCount"] != expected_notes:
                         raise ValueError("Édition de référence non conforme")
-                    type(self).cached_integral = json.dumps(data, ensure_ascii=False,
-                                                  separators=(",", ":")).encode("utf-8")
-                body = type(self).cached_integral
+                    setattr(type(self), cache_key, json.dumps(data, ensure_ascii=False,
+                                          separators=(",", ":")).encode("utf-8"))
+                body = getattr(type(self), cache_key)
             except (OSError, ValueError, ET.ParseError) as error:
                 self.log_error("Import de la partition : %s", error)
                 self.send_error(503, "Partition indisponible")

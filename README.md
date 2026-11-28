@@ -200,3 +200,9 @@ Important : cette progression organise une édition intégrale expérimentale, s
 ### Deuxième partition intégrale en préparation
 
 Une source du **premier mouvement de la Sonate K.545 de Mozart** (73 mesures, deux portées) est archivée sous `scores/source/mozart-k545-mvt1.musicxml`. La provenance et la licence MIT du dépôt source sont documentées dans [SOURCE-MOZART-K545.md](docs/SOURCE-MOZART-K545.md). Cette œuvre n'apparaît **pas encore** comme exercice jouable : ses reprises doivent être ajoutées puis vérifiées avant de l'activer. Il s'agit de progresser vers des partitions intégrales, sans transformer de faux extraits en « versions exactes ».
+
+### Mozart K.545 maintenant jouable en version intégrale expérimentale
+
+Depuis **Histoire → Mozart K.545**, le premier mouvement de la Sonate n°16 est désormais accessible sur 16 jours cumulatifs, avec 73 mesures écrites et **146 passages après les deux reprises**. La source est l'édition MusicXML sous licence MIT archivée dans le dépôt. Comme pour Für Elise, le mode libre préserve la partition complète, et les sauvegardes sont **isolées par œuvre et par main**.
+
+Le piano n'est évalué que sur les hauteurs. Le lecteur est encore expérimental : gravure complexe, ornements, éditions différentes et reconnaissance réelle du microphone nécessitent d'autres vérifications. Cette œuvre constitue une **deuxième partition intégrale expérimentale**, et non une transcription musicologique certifiée.

@@ -1,9 +1,23 @@
 import {timelineFromSource,releasePitches,allowedSustain} from './integral-score.mjs';
-import {buildLessons,readSelected,writeSelected,readUnlocked,readCheckpoint,writeCheckpoint,completeLesson,lessonForSelection} from './integral-chapters.mjs';
+import {buildLessons,MOZART_K545_LESSON_ENDS,readSelected,writeSelected,readUnlocked,readCheckpoint,writeCheckpoint,completeLesson,lessonForSelection} from './integral-chapters.mjs';
 import {renderPage,pagesCount,pageForStep} from './integral-render.mjs';
 import {ScoreMatch} from './score-match.mjs';
 import {PianoPolyphonic} from './polyphonic.mjs';
 
+const PIECES=Object.freeze({
+ 'fuer-elise':{title:'Für Elise',subtitle:'Beethoven · WoO 59 · OpenScore CC0',written:106,notes:815,performed:127,
+  url:'https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml'},
+ 'mozart-k545':{title:'Sonate n° 16 K.545 · Allegro',subtitle:'Mozart · K.545 · SightReader MIT',written:73,notes:1279,performed:146,
+  url:'https://github.com/sightreader/sheet-music/blob/master/Mozart%20-%20Sonata%20No.%2016%20Mvt.%201.musicxml'}
+});
+const requested=new URLSearchParams(window.location.search).get('piece')||'fuer-elise';
+const pieceId=Object.hasOwn(PIECES,requested)?requested:'fuer-elise';
+const piece=PIECES[pieceId];
+// Für Elise retains every existing saved progress key. Other works are isolated.
+const storage=pieceId==='fuer-elise'?localStorage:{
+ getItem(k){return localStorage.getItem('nota-'+pieceId+'-'+k);},
+ setItem(k,v){localStorage.setItem('nota-'+pieceId+'-'+k,v);}
+};
 const $=id=>document.getElementById(id);
 const nfr=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
 const label=n=>nfr[(n%12+12)%12]+(Math.floor(n/12)-1);
@@ -15,16 +29,16 @@ let audioContext=null,playing=[],endTimer=null,manual=new Set();
 let matcher=new ScoreMatch(),latest='',busy=false;
 function status(message){$('message').textContent=message;}
 function loadIndex(h){
- try{return Math.max(0,Number.parseInt(localStorage.getItem(persistedKey(h))||'0',10)||0);}catch{return 0;}
+ try{return Math.max(0,Number.parseInt(storage.getItem(persistedKey(h))||'0',10)||0);}catch{return 0;}
 }
 function saveIndex(){
  if(selection==='free'){
-  try{localStorage.setItem(persistedKey(hands),String(current));}catch{/* restricted storage */}
- }else if(lesson)writeCheckpoint(localStorage,hands,lesson,current);
+  try{storage.setItem(persistedKey(hands),String(current));}catch{/* restricted storage */}
+ }else if(lesson)writeCheckpoint(storage,hands,lesson,current);
 }
 function displayLessons(){
  const select=$('chapter');select.replaceChildren();
- const unlocked=readUnlocked(localStorage,hands,lessons.length);
+ const unlocked=readUnlocked(storage,hands,lessons.length);
  for(const entry of lessons){
   const option=document.createElement('option');
   option.value=String(entry.day);
@@ -37,7 +51,7 @@ function displayLessons(){
  select.appendChild(free);
  select.value=String(selection);
  $('chapterInfo').textContent=selection==='free'
-  ? 'Mode libre · 127 passages de mesures, sans verrouillage. Ancienne progression conservée.'
+  ? 'Mode libre · '+game.bars.length+' passages de mesures, sans verrouillage. Sauvegarde propre à ce morceau.'
   : 'Jour '+selection+' / '+lessons.length+' · '+lesson.totalBars+' passages de mesures à jouer depuis le début'
     +' · '+lesson.addedBarCount+' nouveau(x) passage(s) depuis le jour précédent.'
     +(unlocked>selection?' · Jour réussi ✓':'');
@@ -45,10 +59,10 @@ function displayLessons(){
 }
 function chooseLesson(day,{persist=true}={}){
  if(!game)return;
- if(persist)writeSelected(localStorage,hands,day,lessons);
+ if(persist)writeSelected(storage,hands,day,lessons);
  selection=day;
  lesson=lessonForSelection(game,lessons,day);
- current=day==='free'?Math.min(loadIndex(hands),game.steps.length):readCheckpoint(localStorage,hands,lesson);
+ current=day==='free'?Math.min(loadIndex(hands),game.steps.length):readCheckpoint(storage,hands,lesson);
  blocked=current>=lesson.endStep;tried=0;manual.clear();
  matcher.reset(true,current<game.steps.length?game.steps[current].pitches:[]);
  follow=true;
@@ -71,14 +85,14 @@ function pending(){
 function setMode(h){
  if(!source)return;
  stopPreview();stopMicro();hands=h;game=timelineFromSource(source,{hands:h});
- lessons=buildLessons(game);
+ lessons=buildLessons(game,pieceId==='mozart-k545'?MOZART_K545_LESSON_ENDS:undefined);
  $('one').classList.toggle('selected',hands===1);
  $('two').classList.toggle('selected',hands===2);
- chooseLesson(readSelected(localStorage,hands,lessons),{persist:false});
+ chooseLesson(readSelected(storage,hands,lessons),{persist:false});
 }
 function draw(){
  if(!game)return;
- const count=pagesCount(game),d=renderPage(game,{page,current});
+ const count=pagesCount(game),d=renderPage(game,{page,current:current>=lesson.endStep?-1:current});
  $('canvas').innerHTML=d.svg;
  $('pageNum').textContent=(page+1)+' / '+count;
  $('previous').disabled=page===0;
@@ -123,7 +137,7 @@ function nextStep(){
  current++;tried=0;manual.clear();saveIndex();
  if(current>=lesson.endStep){
   stopMicro();blocked=true;current=lesson.endStep;saveIndex();
-  if(selection!=='free')completeLesson(localStorage,hands,selection,lessons.length);
+  if(selection!=='free')completeLesson(storage,hands,selection,lessons.length);
   draw();
   status(selection==='free'?'Œuvre parcourue ! Toutes les attaques ont été validées.'
    :'Jour '+selection+' validé ! La suite est débloquée. Tu peux rejouer ou continuer.');
@@ -223,7 +237,7 @@ $('retry').onclick=()=>{if(!game)return;if(current>=lesson.endStep){current=less
 $('chapter').onchange=()=>{
  const raw=$('chapter').value;
  const value=raw==='free'?'free':Number(raw);
- if(value!=='free'&&(value<1||value>readUnlocked(localStorage,hands,lessons.length))){
+ if(value!=='free'&&(value<1||value>readUnlocked(storage,hands,lessons.length))){
   displayLessons();status('Jour non débloqué.');return;
  }
  stopPreview();stopMicro();chooseLesson(value);
@@ -240,10 +254,18 @@ $('scroller').addEventListener('wheel',()=>{follow=false;},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPreview();stopMicro();}});
 window.addEventListener('beforeunload',()=>{stopPreview();stopMicro();});
 try{
- const response=await fetch('/api/score/fuer-elise',{cache:'no-store'});
+ const response=await fetch('/api/score/'+pieceId,{cache:'no-store'});
  if(!response.ok)throw Error('HTTP '+response.status);
  source=await response.json();
- if(source.measureCount!==106||source.noteCount!==815)throw Error('Source non conforme');
+ if(source.measureCount!==piece.written||source.noteCount!==piece.notes)throw Error('Source non conforme');
+ $('integralTitle').textContent=piece.title+' — édition intégrale';
+ $('integralSubtitle').textContent=piece.subtitle+' · version de validation';
+ $('chapterTitle').textContent='Parcours progressif · '+piece.title;
+ $('warning').textContent='Version expérimentale. '+piece.written+' mesures écrites, '+piece.performed
+  +' passages avec les reprises ; hauteurs issues de la partition intégrale. Le rendu reste pédagogique. Rythme NON évalué. Microphone polyphonique à installer dans Termux.';
+ $('sourceLink').href=piece.url;
+ $('sourceLink').textContent='MusicXML de référence · '+piece.subtitle;
+ document.title=piece.title+' · Partition intégrale expérimentale — Nota';
  setMode(1);
  // Import the pinned model independently; no CDN fallback.
  void import('/vendor/pitchplease/pitchplease.js')

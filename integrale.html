@@ -47,13 +47,13 @@ details summary{cursor:pointer;font-weight:800}
 @media(max-height:460px) and (orientation:landscape){header{padding-top:5px;padding-bottom:5px}main{padding-top:4px}.status{margin:3px 0;padding:4px 10px}.panel{margin:4px 0}}
 </style></head>
 <body>
-<header><a href="/">← Nota</a><div><strong>Für Elise — édition intégrale</strong><small>Beethoven · WoO 59 · OpenScore CC0 · version de validation</small></div>
+<header><a href="/">← Nota</a><div><strong id="integralTitle">Partition intégrale</strong><small id="integralSubtitle">Chargement de l’édition de référence…</small></div>
 <div class="actions"><button id="one" class="btn selected" type="button">Une main</button><button id="two" class="btn" type="button">Deux mains</button>
 <button id="fullscreen" class="btn" type="button">⛶ Paysage</button><a class="btn" href="/">Quitter</a></div></header>
 <main>
 <div id="warning" class="status">Version expérimentale. Les hauteurs proviennent de la partition intégrale de 106 mesures ; le rendu est pédagogique, pas une reproduction gravée exacte. Rythme NON évalué. Microphone polyphonique à installer dans Termux.</div>
 <section class="chapters" aria-label="Progression des jours">
- <label for="chapter">Parcours progressif · Für Elise
+ <label for="chapter"><span id="chapterTitle">Parcours progressif</span>
   <select id="chapter" aria-label="Choisir le jour ou le mode libre"><option value="1">Jour 1</option></select>
  </label>
  <button class="btn primary" id="nextChapter" type="button" hidden>Jour suivant ▶</button>
@@ -77,6 +77,6 @@ details summary{cursor:pointer;font-weight:800}
 <details><summary>Manuel rapide des valeurs musicales</summary>
 <p>Ronde : 4 temps · blanche : 2 temps · noire : 1 temps · croche : ½ temps · double croche : ¼ temps (en référence à la noire). Un point augmente la durée de moitié. Les silences représentent une pause.</p>
 <p>Les durées et les reprises viennent de l'édition de référence, mais Nota ne contrôle pas leur exécution. Les accords sont plusieurs notes jouées à la même attaque.</p></details>
-<footer>Source : <a href="https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml" target="_blank" rel="noopener noreferrer">MusicXML OpenScore, CC0</a>. Rythmes, ornementations et gravure complexe : représentation simplifiée en cours de validation.</footer>
+<footer>Source : <a id="sourceLink" href="https://github.com/sightreader/sheet-music" target="_blank" rel="noopener noreferrer">MusicXML de référence</a>. Rythmes, ornementations et gravure complexe : représentation simplifiée en cours de validation.</footer>
 </main><script type="module" src="/src/integral-ui.mjs"></script>
 </body></html>

@@ -14,6 +14,7 @@ class FullScoreAPITest(unittest.TestCase):
   NotaHandler.root=ROOT
   NotaHandler.html=(ROOT/'index.html').read_bytes()
   NotaHandler.cached_integral=None
+  NotaHandler.cached_mozart=None
   self.server=ThreadingHTTPServer(('127.0.0.1',0),NotaHandler)
   self.port=self.server.server_port
   self.thread=threading.Thread(target=self.server.serve_forever,daemon=True)
@@ -34,8 +35,13 @@ class FullScoreAPITest(unittest.TestCase):
    self.assertEqual(data['license'],'OpenScore (CC0)')
   with self.get('/src/integral-score.mjs') as response:
    self.assertEqual(response.status,200)
+  with self.get('/api/score/mozart-k545') as response:
+   data=json.load(response)
+   self.assertEqual(data['measureCount'],73)
+   self.assertEqual(data['noteCount'],1279)
+   self.assertIn('MIT',data['license'])
  def test_deny_other_private_files(self):
-  for path in ('/scores/source/fuer-elise.musicxml','/api/score/anything','/tools/nota_server.py',
+  for path in ('/scores/source/fuer-elise.musicxml','/scores/source/mozart-k545-mvt1.musicxml','/api/score/anything','/tools/nota_server.py',
                '/.git/config','/docs/CDC-MISSION-EDITIONS-INTEGRALES.md'):
    with self.assertRaises(HTTPError):
     self.get(path)
