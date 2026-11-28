@@ -97,3 +97,29 @@ export function releasePitches(current,next) {
  const previous=new Set(current?.pitches||[]);
  return (next?.pitches||[]).filter(n=>previous.has(n));
 }
+
+/** Accept only pitches already sounding according to the notated source.
+ * This prevents a resonating previous piano note from being counted as an
+ * unexpected key, without trusting random stray pitches.
+ * Duration is interpreted solely to decide which previous tones may ring;
+ * the pianist is NOT graded on tempo or duration.
+ */
+export function allowedSustain(game,stepIndex) {
+ if(!game?.steps||!game.bars||!Number.isInteger(stepIndex)||stepIndex<0||stepIndex>=game.steps.length)
+   throw new RangeError('Étape de maintien invalide');
+ const beats=[0];
+ for(const bar of game.bars)beats.push(beats.at(-1)+bar.length);
+ const target=game.steps[stepIndex];
+ const at=beats[target.playIndex]+target.at;
+ const expected=new Set(target.pitches);
+ const allowed=new Set();
+ for(let i=stepIndex-1;i>=0;i--){
+  const prior=game.steps[i],start=beats[prior.playIndex]+prior.at;
+  if(at-start>16)break; // Bounded look-back for sustained whole notes
+  for(const note of prior.notes){
+   if(note.d>0&&start+note.d>at+1e-5&&!expected.has(note.midi))
+     allowed.add(note.midi);
+  }
+ }
+ return [...allowed].sort((a,b)=>a-b);
+}

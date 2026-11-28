@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {performanceOrder,checkSource,timelineFromSource,releasePitches} from '../src/integral-score.mjs';
+import {performanceOrder,checkSource,timelineFromSource,releasePitches,allowedSustain} from '../src/integral-score.mjs';
 function bar(number,notes,markers=[]){
  return {number:String(number),order:number,time:[3,8],keyFifths:0,length:1.5,
   notes:notes.map(([m,t,h=1,v='1',d=0.5,ties=[]])=>({midi:m,t,staff:h,voice:v,d,ties,grace:false})),rests:[],markers};
@@ -26,6 +26,12 @@ const tie=mock([bar(0,[[60,0,1,'1',1,['stop']],[67,0.5,1]])]);
 assert.deepEqual(timelineFromSource(tie).steps.map(s=>s.pitches),[[67]]);
 assert.throws(()=>checkSource({...score,noteCount:999}),/manquantes/);
 assert.throws(()=>timelineFromSource(score,{hands:3}),/Une ou deux mains/);
+
+const sustainScore=mock([bar(0,[[60,0,1,'1',2],[64,.5,1]])]);
+const sustainSteps=timelineFromSource(sustainScore).steps;
+assert.deepEqual(allowedSustain({steps:sustainSteps,bars:timelineFromSource(sustainScore).bars},1),[60]);
+assert.deepEqual(allowedSustain(timelineFromSource(sustainScore),0),[]);
+
 if(process.argv[2]){
  const real=JSON.parse(readFileSync(process.argv[2],'utf8'));
  const count=checkSource(real);

@@ -1,4 +1,4 @@
-import {timelineFromSource,releasePitches} from './integral-score.mjs';
+import {timelineFromSource,releasePitches,allowedSustain} from './integral-score.mjs';
 import {renderPage,pagesCount,pageForStep} from './integral-render.mjs';
 import {ScoreMatch} from './score-match.mjs';
 import {PianoPolyphonic} from './polyphonic.mjs';
@@ -104,7 +104,7 @@ function submit(midis,origin){
 function handleFrame(frame){
  if(!running||previewing||blocked||!game)return;
  const step=game.steps[current];
- const result=matcher.evaluate(step.pitches,frame.notes,frame.time);
+ const result=matcher.evaluate(step.pitches,frame.notes,frame.time,{allowedExtra:allowedSustain(game,current)});
  $('detected').textContent='Détecté : '+frame.notes.filter(n=>n.prob>=.43).sort((a,b)=>b.prob-a.prob).slice(0,8).map(n=>label(n.midi)+' '+Math.round(n.prob*100)+'%').join(', ');
  if(result.kind==='correct')submit(step.pitches,'micro');
  else if(result.kind==='wrong')submit(result.observed,'micro');
