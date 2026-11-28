@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "src/integral-ui.mjs"
+      - "integrale.html"
+      - "tools/nota_server.py"
       - "tests/test_ear_reference.mjs"
       - ".github/workflows/test-ear-reference.yml"
   workflow_dispatch:
