@@ -81,7 +81,7 @@
   </div>
 
   <dialog id="settingsDialog" aria-labelledby="settingsTitle"><form method="dialog" id="settingsForm" class="settings-sheet"><div class="settings-header"><div><span class="micro-label">PERSONNALISATION</span><h2 id="settingsTitle">Réglages</h2></div><button class="icon-button close-button" value="cancel" aria-label="Fermer" type="button" id="settingsClose">×</button></div><div class="settings-scroll">
-    <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — lignes supplémentaires</option><option value="advanced">Avancé — notes étendues</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
+    <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — hors portée proche</option><option value="advanced">Avancé — octaves supplémentaires</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
     <fieldset><legend>Déroulement</legend><label class="setting-field">Essais par note<select id="attemptsSelect"><option value="0">Illimités</option><option value="1">1 essai</option><option value="2">2 essais</option><option value="3">3 essais</option><option value="5">5 essais</option><option value="10">10 essais</option></select></label><label class="setting-field">Longueur d'une session<select id="sessionSelect"><option value="10">10 notes</option><option value="20">20 notes</option><option value="50">50 notes</option><option value="0">Sans limite</option></select></label><label class="switch-field"><span><strong>La 440 Hz de référence</strong><small>Joué avant chaque note cachée (oreille relative)</small></span><input type="checkbox" id="referenceToggle"></label></fieldset>
     <fieldset><legend>Détection microphone</legend><label class="setting-field">Tolérance d'accordage<select id="toleranceSelect"><option value="35">Précise — ±35 cents</option><option value="50">Normale — ±50 cents</option><option value="70">Souple — ±70 cents</option></select></label><label class="setting-field">Sensibilité du micro<select id="sensitivitySelect"><option value="0.002">Élevée (environnement calme)</option><option value="0.004">Normale</option><option value="0.010">Faible (environnement bruyant)</option></select></label></fieldset>
     <p class="settings-tip">Le microphone détecte les notes isolées (piano, guitare, voix…). Les accords et les sons très brefs restent plus difficiles à analyser.</p>
@@ -95,8 +95,8 @@ const NATURAL_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
 const BASE = { treble: 4 * 7 + 2, bass: 2 * 7 + 4 }; // E4 and G2: bottom staff lines.
 const LEVELS = Object.freeze({
   beginner: { min: 0, max: 8, accidentalChance: 0 },
-  intermediate: { min: -2, max: 10, accidentalChance: 0.20 },
-  advanced: { min: -5, max: 13, accidentalChance: 0.38 },
+  intermediate: { min: -5, max: 13, accidentalChance: 0.20 },
+  advanced: { min: -12, max: 20, accidentalChance: 0.38 },
 });
 function midiToFrequency(midi, tuning = 440) {
   return tuning * 2 ** ((midi - 69) / 12);
@@ -135,11 +135,11 @@ function makeQuestion(settings, previous = null, random = Math.random) {
   for (const clef of clefs) {
     for (let step = level.min; step <= level.max; step++) {
       const natural = noteAtStep(clef, step, 0);
-      if (natural.midi >= 36 && natural.midi <= 96) pool.push(natural);
+      if (natural.midi >= 24 && natural.midi <= 96) pool.push(natural);
       if (settings.accidentals && level.accidentalChance > 0) {
         for (const accidental of [-1, 1]) {
           const note = noteAtStep(clef, step, accidental);
-          if (note.midi >= 36 && note.midi <= 96) pool.push(note);
+          if (note.midi >= 24 && note.midi <= 96) pool.push(note);
         }
       }
     }
@@ -159,8 +159,8 @@ function makeQuestion(settings, previous = null, random = Math.random) {
  */
 function detectPitch(samples, sampleRate, options = {}) {
   const silenceRms = options.silenceRms ?? 0.004;
-  const minHz = options.minHz ?? 48;
-  const maxHz = options.maxHz ?? 1350;
+  const minHz = options.minHz ?? 30;
+  const maxHz = options.maxHz ?? 2200;
   if (!samples || samples.length < 2048 || !(sampleRate > 0)) return { frequency: null, confidence: 0, rms: 0 };
   let square = 0;
   for (let i = 0; i < samples.length; i++) square += samples[i] * samples[i];
@@ -412,25 +412,37 @@ function labelLevel() {
   E('levelPill').textContent = `${levels[state.settings.level]} · ${clefs[state.settings.clef]}`;
 }
 function renderStaff(note) {
+  // Standard spacing: one diatonic step = 10 SVG units. Keep the staff fixed and
+  // expand the viewBox when ledger lines extend beyond the normal five lines.
   const bottom = 166;
   const y = bottom - note.step * 10;
+  const stemTop = note.step >= 5 ? y : y - 61;
+  const stemBottom = note.step >= 5 ? y + 61 : y;
+  const minY = Math.min(0, y - 22, stemTop - 8);
+  const maxY = Math.max(225, y + 22, stemBottom + 8);
+  const svg = E('staffSvg');
+  svg.setAttribute('viewBox', `0 ${minY} 360 ${maxY - minY}`);
+
   const lines = [86,106,126,146,166].map(v => `<line x1="41" x2="324" y1="${v}" y2="${v}" stroke="#9caba6" stroke-width="1.6"/>`).join('');
   let ledger = '';
+  // Staff endpoints are steps 0 and 8. Every second extra step is a ledger line.
   if (note.step <= -2) {
-    for (let s = -2; s >= note.step; s -= 2) ledger += `<line x1="203" x2="251" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
+    for (let s = -2; s >= note.step; s -= 2) ledger += `<line x1="196" x2="258" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
   }
   if (note.step >= 10) {
-    for (let s = 10; s <= note.step; s += 2) ledger += `<line x1="203" x2="251" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
+    for (let s = 10; s <= note.step; s += 2) ledger += `<line x1="196" x2="258" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
   }
   const stem = note.step >= 5
     ? `<line x1="213" y1="${y}" x2="213" y2="${y + 61}" stroke="#1d3d43" stroke-width="2.6"/>`
     : `<line x1="238" y1="${y}" x2="238" y2="${y - 61}" stroke="#1d3d43" stroke-width="2.6"/>`;
   const symbol = note.accidental ? `<text x="187" y="${y + 11}" text-anchor="middle" font-family="Georgia,serif" font-size="35" fill="#286c66">${note.accidental > 0 ? '♯' : '♭'}</text>` : '';
   const clefAsset = note.clef === 'treble' ? 'treble.svg' : 'bass.svg';
-  const clefBox = note.clef === 'treble' ? 'x="82" y="49" width="74" height="163"' : 'x="85" y="75" width="78" height="88"';
+  const clefImage = note.clef === 'treble'
+    ? `<image href="${window.__notaAssets[clefAsset]}" x="82" y="49" width="74" height="163" preserveAspectRatio="xMidYMid meet"/>`
+    : `<image href="${window.__notaAssets[clefAsset]}" x="85" y="75" width="78" height="88" preserveAspectRatio="xMidYMid meet"/>`;
   const clefName = note.clef === 'treble' ? 'CLÉ DE SOL' : 'CLÉ DE FA';
-  E('staffSvg').innerHTML = `<rect x="0" y="0" width="360" height="225" fill="transparent"/><text x="43" y="28" font-size="10" font-weight="700" letter-spacing="2" fill="#9aada7">${clefName}</text>${lines}<image href="${window.__notaAssets[clefAsset]}" ${clefBox} preserveAspectRatio="xMidYMid meet"/>${ledger}${stem}<ellipse cx="226" cy="${y}" rx="14" ry="9.4" transform="rotate(-20 226 ${y})" fill="#183e43"/>${symbol}`;
-  E('staffSvg').setAttribute('aria-label', `${clefName}. Note affichée sur la portée.`);
+  svg.innerHTML = `<text x="43" y="28" font-size="10" font-weight="700" letter-spacing="2" fill="#9aada7">${clefName}</text>${lines}${clefImage}${ledger}${stem}<ellipse cx="226" cy="${y}" rx="14" ry="9.4" transform="rotate(-20 226 ${y})" fill="#183e43"/>${symbol}`;
+  svg.setAttribute('aria-label', `${clefName}. Note affichée avec lignes supplémentaires si nécessaire.`);
 }
 function renderQuestion() {
   if (!state.question) return;

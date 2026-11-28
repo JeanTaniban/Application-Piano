@@ -68,6 +68,16 @@ git push
 
 Ne jamais committer de mot de passe, token, `.env` ou enregistrements vocaux. `git pull --ff-only` avant chaque nouvelle modification. Ne pas utiliser `git push --force` sur `main`.
 
+## Notes hors portée (mise à jour novembre 2026)
+
+- **Débutant** : cinq lignes, sans lignes supplémentaires.
+- **Intermédiaire** : notes proches au-dessus et au-dessous, avec petites lignes supplémentaires.
+- **Avancé** : notes plus hautes et plus basses (étendue approximativement d'une octave au-delà de la portée, selon la clé et la tessiture détectable).
+- La portée se redimensionne verticalement pour ne pas couper les notes extrêmes.
+- La détection micro accepte une plage élargie ; les sons purs synthétiques Do1 à Do7 ont été vérifiés. Avec un instrument réel, la précision dépend du micro, de l'instrument et de l'environnement.
+
+Test supplémentaire facultatif (avec Node.js) : `node tests/test_ledger_lines.js`.
+
 ## Diagnostic micro
 
 En cas de blocage, dérouler **Diagnostic du microphone** sous le bouton et noter l'origine (`http:`), le caractère sûr (`oui`), l'état de l'API et le nom de l'erreur. Le microphone doit être autorisé à la fois pour Chrome dans les paramètres Android et pour `localhost` dans Chrome.
