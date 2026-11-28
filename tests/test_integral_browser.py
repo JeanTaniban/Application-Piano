@@ -45,6 +45,7 @@ class FullScoreBrowserTest(unittest.TestCase):
    page.locator('#one').click()
    expected=[s.inner_text() for s in page.locator('#expected .pitch').all()]
    self.assertGreater(len(expected),0)
+   page.locator('details').first.locator('summary').click()
    for label in expected:
     page.locator('#manual button').filter(has_text=label).first.click()
    page.locator('#manualSubmit').click()
