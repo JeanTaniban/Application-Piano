@@ -29,9 +29,9 @@ function pending(){
 function setMode(h){
  if(!source)return;
  stopPreview();stopMicro();hands=h;game=timelineFromSource(source,{hands:h});
- current=Math.min(loadIndex(h),Math.max(0,game.steps.length-1));
- tried=0;blocked=false;matcher.reset(true,pending());
- follow=true;page=pageForStep(game,current);manual.clear();
+ current=Math.min(loadIndex(h),game.steps.length);
+ tried=0;blocked=current>=game.steps.length;matcher.reset(true,pending());
+ follow=true;page=blocked?pagesCount(game)-1:pageForStep(game,current);manual.clear();
  $('one').classList.toggle('selected',hands===1);
  $('two').classList.toggle('selected',hands===2);
  draw();
@@ -45,8 +45,8 @@ function draw(){
  $('previous').disabled=page===0;
  $('next').disabled=page>=count-1;
  $('follow').textContent=follow?'Suivi automatique ✓':'Recentrer / suivre';
- const step=game.steps[current];
- $('progress').textContent=step?'Mesure '+step.measure+' · Étape '+(current+1)+'/'+game.steps.length:'Terminé';
+ const step=blocked&&current>=game.steps.length?null:game.steps[current];
+ $('progress').textContent=step?'Mesure '+step.measure+' · Étape '+(current+1)+'/'+game.steps.length:'Œuvre terminée · '+game.steps.length+' attaques';
  $('expected').innerHTML=(step?.pitches||[]).map(n=>'<span class="pitch">'+label(n)+'</span>').join('');
  $('retry').disabled=!blocked;
  $('manual').innerHTML='';
@@ -78,7 +78,7 @@ function nextStep(){
  const previous=game.steps[current];
  current++;tried=0;manual.clear();saveIndex();
  if(current>=game.steps.length){
-   stopMicro();blocked=true;current=game.steps.length-1;saveIndex();
+   stopMicro();blocked=true;current=game.steps.length;saveIndex();
    draw();status('Partition parcourue ! Toutes les attaques ont été validées.');return;
  }
  const upcoming=game.steps[current];
@@ -115,6 +115,7 @@ function micError(error){
 }
 async function toggleMicro(){
  if(running){stopMicro();status('Micro arrêté.');return;}
+ if(blocked&&current>=game.steps.length){status('Œuvre terminée. Clique sur Réessayer pour recommencer.');return;}
  if(!model){status('Modèle piano absent : installe-le avec python scripts/install-pitchplease.py, puis piano restart.');return;}
  // Detector creation/start is deliberately initiated during the user click.
  poly=new PianoPolyphonic(model,handleFrame,micError);
@@ -169,8 +170,8 @@ async function requestLandscape(){
 }
 $('one').onclick=()=>setMode(1);$('two').onclick=()=>setMode(2);
 $('previous').onclick=()=>changePage(-1);$('next').onclick=()=>changePage(1);
-$('follow').onclick=()=>{follow=true;page=pageForStep(game,current);draw();};
-$('retry').onclick=()=>{blocked=false;tried=0;matcher.reset(true,pending());draw();status('Nouvel essai : relâche les touches.');};
+$('follow').onclick=()=>{if(!game)return;follow=true;page=current>=game.steps.length?pagesCount(game)-1:pageForStep(game,current);draw();};
+$('retry').onclick=()=>{if(!game)return;if(current>=game.steps.length){current=0;page=0;follow=true;saveIndex();}blocked=false;tried=0;matcher.reset(true,pending());draw();status('Nouvel essai : relâche les touches.');};
 $('mic').onclick=toggleMicro;$('preview').onclick=previewPage;
 $('fullscreen').onclick=requestLandscape;
 $('manualSubmit').onclick=()=>submit([...manual],'manuel');

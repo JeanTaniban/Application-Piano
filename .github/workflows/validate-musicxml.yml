@@ -10,6 +10,7 @@ on:
       - "src/integral-score.mjs"
       - "src/integral-render.mjs"
       - "src/integral-ui.mjs"
+      - "tests/test_integral_browser.py"
       - "tools/nota_server.py"
       - "integrale.html"
       - "index.html"
@@ -51,3 +52,8 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_integral_api.py -v
           node --check src/integral-ui.mjs
+      - name: Vérifier le parcours complet dans Chromium
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+          python3 -m unittest discover -s tests -p test_integral_browser.py -v
