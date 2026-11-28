@@ -8,6 +8,8 @@ on:
       - "tests/test_musicxml_import.py"
       - ".github/workflows/validate-musicxml.yml"
       - "src/integral-score.mjs"
+      - "src/integral-render.mjs"
+      - "tests/test_integral_render.mjs"
       - "tests/test_integral_score.mjs"
   workflow_dispatch:
 permissions:
@@ -38,3 +40,5 @@ jobs:
           PY
       - name: Validation du déroulement des reprises et des accords
         run: node tests/test_integral_score.mjs /tmp/fuer-elise.json
+      - name: Comparaison du rendu de chaque note écrite
+        run: node tests/test_integral_render.mjs /tmp/fuer-elise.json
