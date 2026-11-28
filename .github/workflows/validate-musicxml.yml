@@ -1,0 +1,36 @@
+name: Vérification des partitions originales
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scores/source/**"
+      - "tools/import_musicxml.py"
+      - "tests/test_musicxml_import.py"
+      - ".github/workflows/validate-musicxml.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  musicxml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tests de l'importateur et de la source intégrale
+        run: python3 -m unittest discover -s tests -p test_musicxml_import.py -v
+      - name: Conversion déterministe de Für Elise sans modification de l'original
+        run: |
+          python3 tools/import_musicxml.py scores/source/fuer-elise.musicxml /tmp/fuer-elise.json \
+            --source-url "https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml" \
+            --license "OpenScore CC0"
+          python3 - <<'PY'
+          import json
+          with open('/tmp/fuer-elise.json',encoding='utf-8') as file:
+              data=json.load(file)
+          assert data['measureCount']==106
+          assert data['noteCount']>700
+          assert any(m['markers'] for m in data['measures'])
+          print('IMPORT SOURCE OK:',data['title'],data['measureCount'],'mesures',data['noteCount'],'notes')
+          PY
