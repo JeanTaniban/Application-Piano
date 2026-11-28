@@ -9,9 +9,9 @@ Application musicale en français pour **Chrome sur Android**, utilisable avec u
 - Reconnaissance d'une note isolée via microphone (analyse locale), essais et scores.
 - Clavier tactile de secours sans microphone ; paramètres persistants sur l'appareil.
 
-## Installer et lancer dans Termux (Android)
+## Installer dans Termux (Android)
 
-Installer une version récente de Termux (F-Droid ou version officielle GitHub). Dans Termux neuf :
+Installer une version récente de Termux depuis F-Droid ou GitHub (ne pas mélanger les sources des extensions). Dans un Termux neuf :
 
 ```bash
 pkg update && pkg upgrade -y
@@ -20,12 +20,37 @@ mkdir -p ~/projets
 cd ~/projets
 git clone https://github.com/JeanTaniban/Application-Piano.git
 cd Application-Piano
-bash start-nota.sh
+bash scripts/installer-raccourcis-termux.sh
+source ~/.bashrc
 ```
 
-Dans Chrome Android, ouvrir **http://localhost:8000** et cliquer sur **« Activer le microphone »**. Autoriser le micro pour cette adresse. **Ne pas** ouvrir directement `index.html` depuis le gestionnaire de fichiers Android : `content://` peut bloquer l'API du microphone. `localhost` est considéré comme une origine fiable par Chrome.
+Si le dépôt est **déjà cloné** : `cd ~/projets/Application-Piano && git pull --ff-only` avant l'installation des raccourcis.
 
-Le serveur écoute uniquement `127.0.0.1` : ni compte, ni hébergement distant, ni connexion Internet nécessaires pour les exercices après le clonage. Laisser Termux tourner pendant la séance. Arrêt : `Ctrl+C` dans Termux.
+## Démarrer et arrêter Nota
+
+| Commande | Effet |
+| --- | --- |
+| `piano` | Démarre Nota si nécessaire et ouvre `http://localhost:8000` dans le navigateur |
+| `piano status` | Vérifie si Nota fonctionne |
+| `piano stop` | Arrête seulement le serveur Nota |
+| `stop piano` | Équivalent à `piano stop` si `stop` n'était pas déjà occupé par une autre commande |
+| `piano restart` | Arrêt, puis redémarrage |
+
+Le serveur tourne en arrière-plan, reste accessible **uniquement** sur `127.0.0.1`, et expose seulement la page de Nota (pas les autres fichiers du dépôt, ni `.git`). Il s'arrête explicitement avec `piano stop` ; quitter le terminal ne l'arrête normalement pas, mais Android peut supprimer les processus si Termux est forcé à s'arrêter ou optimisé en arrière-plan.
+
+Il ne faut pas ouvrir directement `index.html` depuis le gestionnaire de fichiers Android : `content://` peut bloquer le microphone. Ouvrir plutôt **http://localhost:8000** et autoriser le micro dans Chrome. Ni hébergement Internet ni compte supplémentaire nécessaires au fonctionnement local.
+
+Les journaux sont conservés dans `~/.local/state/nota/server.log` (ne sont pas envoyés sur GitHub).
+
+## Ajouter un raccourci sur l'écran d'accueil Android
+
+1. Installer **Termux:Widget** depuis la **même source** que Termux (F-Droid avec F-Droid, GitHub avec GitHub) : https://github.com/termux/termux-widget
+2. Ajouter le widget Termux:Widget sur l'écran d'accueil Android ; rafraîchir la liste si nécessaire.
+3. Cliquer sur **Nota-demarrer** pour démarrer/ouvrir Nota, ou **Nota-arreter** pour arrêter le serveur.
+
+L'installateur place deux vrais scripts exécutables dans `~/.shortcuts/` (et non des liens symboliques), conformément aux restrictions de Termux:Widget. Sur certains Android, le lancement automatique du navigateur depuis l'arrière-plan peut être empêché : dans ce cas, ouvrir manuellement `http://localhost:8000`.
+
+Après modification du code : `git pull --ff-only` dans le dépôt, puis `piano restart` pour prendre en compte le nouvel HTML. Un nouveau lancement n'ajoute pas une deuxième instance du serveur.
 
 ## Git propre sous Termux
 
@@ -43,25 +68,21 @@ git push
 
 Ne jamais committer de mot de passe, token, `.env` ou enregistrements vocaux. `git pull --ff-only` avant chaque nouvelle modification. Ne pas utiliser `git push --force` sur `main`.
 
-## Tests rapides
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Ces tests statiques contrôlent la présence des composants et du moteur. Le moteur source V2 avait passé **17 tests unitaires** et des tests de navigateur avec microphone **simulé**. Cela ne remplace pas un test acoustique sur Android. La version publiée est monofichier ; les sources originales modulaires ont été conservées dans l'archive V2 de développement, mais ne figurent pas dans ce dépôt.
-
 ## Diagnostic micro
 
 En cas de blocage, dérouler **Diagnostic du microphone** sous le bouton et noter l'origine (`http:`), le caractère sûr (`oui`), l'état de l'API et le nom de l'erreur. Le microphone doit être autorisé à la fois pour Chrome dans les paramètres Android et pour `localhost` dans Chrome.
 
 ## Documents
 
-- [CDC.md](CDC.md) : cahier des charges fonctionnel de référence.
-- [docs/CDC-MISSION-TERMUX.md](docs/CDC-MISSION-TERMUX.md) : mission de cette livraison.
+- [`CDC.md`](./CDC.md) : cahier des charges fonctionnel de référence.
+- [`docs/CDC-MISSION-TERMUX.md`](./docs/CDC-MISSION-TERMUX.md) : objectifs et critères de cette mise en dépôt.
 
-## Limites et licence
+## Tests et limites
 
-Une seule note est reconnue à la fois, pas d'accords. Le téléphone doit accorder l'autorisation micro et laisser Termux actif. L'audio est traité localement, sans stockage ni transfert réseau.
+Le moteur original V2 a été vérifié avec **17 tests unitaires** et deux scénarios de navigateur simulé (lecture, oreille, notes justes/fausses, refus micro). Le navigateur de test n'utilise **pas** le véritable microphone Android ; le premier test acoustique sur le téléphone reste nécessaire.
 
-Licence MIT (voir `LICENSE`). Les tracés SVG des clés musicales sont issus des glyphes Noto Music sous SIL Open Font License 1.1 ; aucune police n'est redistribuée.
+La version du dépôt est monofichier ; les sources originales modulaires et les suites de tests correspondantes ont été conservées dans l'archive V2 de développement mais ne sont pas incluses ici. Fonction actuelle : **une note à la fois**, pas d'accords. Aucun son n'est téléchargé ni conservé par Nota.
+
+## Licence
+
+MIT (voir `LICENSE`). Les formes des clés de sol/fa proviennent de Noto Music, voir `assets/NOTICE.txt` dans les sources V2 d'origine. Le HTML autonome intègre ces tracés sous forme de données SVG, sans redistribution de police.
