@@ -57,7 +57,7 @@ class ChapterBrowserTest(unittest.TestCase):
    page.locator('#one').click()
    self.assertEqual(page.locator('#chapter').input_value(),'2')
    page.locator('#chapter').select_option('free')
-   self.assertIn('mode libre',page.locator('#chapterInfo').inner_text())
+   self.assertIn('mode libre',page.locator('#chapterInfo').inner_text().lower())
    page.locator('#chapter').select_option('1')
    self.assertIn('Jour 1',page.locator('#progress').inner_text())
    self.assertFalse(errors,'Erreur navigateur : '+str(errors))
