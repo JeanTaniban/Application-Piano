@@ -42,7 +42,7 @@ class ChapterBrowserTest(unittest.TestCase):
     total+=1
    self.assertGreater(total,6)
    self.assertTrue(page.locator('#nextChapter').is_visible(),'Le jour 1 ne se termine pas')
-   self.assertFalse(page.locator('#chapter option[value="2"]').is_disabled())
+   self.assertFalse(page.locator('#chapter option[value="2"]').evaluate('(el)=>el.disabled'))
    self.assertIn('Jour 1 validé',page.locator('#message').inner_text())
    page.locator('#nextChapter').click()
    self.assertEqual(page.locator('#chapter').input_value(),'2')
@@ -52,7 +52,8 @@ class ChapterBrowserTest(unittest.TestCase):
    self.assertEqual(page.locator('#chapter').input_value(),'2')
    page.locator('#two').click()
    self.assertEqual(page.locator('#chapter').input_value(),'1')
-   self.assertTrue(page.locator('#chapter option[value="2"]').is_disabled())
+   self.assertTrue(page.locator('#chapter option[value="2"]').evaluate('(el)=>el.disabled'),
+     str(page.evaluate("() => ({day:document.querySelector('#chapter').value, left:localStorage.getItem('nota-integral-chapters-v1-1-unlocked'), right:localStorage.getItem('nota-integral-chapters-v1-2-unlocked')})")))
    page.locator('#one').click()
    self.assertEqual(page.locator('#chapter').input_value(),'2')
    page.locator('#chapter').select_option('free')
