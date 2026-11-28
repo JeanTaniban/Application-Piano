@@ -1,6 +1,6 @@
 # Édition de référence — Für Elise (WoO 59)
 
-**Statut : source intégrale archivée, transcription dans le jeu NON ENCORE VALIDÉE.**
+**Statut : source intégrale archivée ; lecteur intégral expérimental sur `/integrale.html` ; aucune validation musicologique ou acoustique finale.**
 
 - Compositeur : Ludwig van Beethoven (1770–1827)
 - Œuvre : Für Elise (WoO 59), solo piano
@@ -14,6 +14,6 @@
 - 1008 éléments `<note>` dans le fichier, ce qui inclut des silences.
 - Particularités : divisions, accords, deux portées, plusieurs voix, triolets, notes de grâce, reprises et indication 8va.
 
-**Important :** importer un MusicXML n'est pas prouver automatiquement une restitution fidèle. Le jeu actuel de 8 mesures reste un extrait didactique indépendant. Une fois le moteur intégral validé, il faudra vérifier le même compte de mesures, les hauteurs et les durées, les éventuels changements d'octave, les reprises et les deux mains. Les cas non couverts ne doivent jamais être masqués par un accompagnement inventé.
+**Important :** importer un MusicXML n'est pas prouver automatiquement une restitution fidèle. Le jeu actuel de 8 mesures reste un extrait didactique indépendant. Le lecteur intégral extrait les hauteurs et durées et déroule les reprises (127 passages). Les notes affichées ont été comparées automatiquement à la source. Il reste à comparer visuellement la gravure, les changements d'octave, les ornements, les reprises complexes et les deux mains sur piano réel. Les cas non couverts ne doivent jamais être masqués par un accompagnement inventé.
 
 La partition complète d'une œuvre n'est pas nécessairement une édition unique : l'exactitude sera toujours entendue **par rapport à l'édition de référence nommée**.

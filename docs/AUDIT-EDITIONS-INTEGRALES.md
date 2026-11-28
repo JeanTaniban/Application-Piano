@@ -7,7 +7,7 @@ Les 30 exercices introduits dans `src/story-catalog.mjs` comportent actuellement
 ## État de validation
 
 - 30/30 exercices : **extraits pédagogiques, non vérifiés** par comparaison note à note.
-- Für Elise : **première édition complète de référence identifiée et archivée**, sous OpenScore CC0 ; édition XML de 106 mesures, avec deux portées et reprises. **La version jouable reste provisoire** jusqu'à transformation de toutes les données et comparaison intégrale.
+- Für Elise : **première édition complète de référence identifiée et archivée**, sous OpenScore CC0 ; édition XML de 106 mesures, avec deux portées et reprises. **Un lecteur intégral expérimental est désormais disponible** sur `/integrale.html`, avec 127 passages de mesure, 554 attaques main droite et 723 attaques deux mains. Le rendu pédagogique et le micro réel ne sont pas encore validés ; l'ancien exercice de huit mesures reste indépendant.
 - Autres 29 morceaux : sources intégrales et éditions pour piano encore à sélectionner et contrôler.
 
 ## Critères obligatoires avant qu'un morceau passe au statut « fidèle »

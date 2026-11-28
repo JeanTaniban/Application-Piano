@@ -7,8 +7,8 @@ Remplacer les extraits pédagogiques de huit mesures par des **éditions intégr
 
 ## État confirmé
 - **0/30 éditions intégrales jouables et validées**.
-- Für Elise : édition OpenScore CC0 archivée, 106 mesures, 815 notes écrites importées, suite GitHub Actions réussie.
-- La version dans le jeu demeure un extrait provisoire.
+- Für Elise : source OpenScore CC0 archivée ; 106 mesures, 815 notes écrites, 127 passages après reprises, lecteur intégral expérimental sur `/integrale.html`.
+- L'ancien mode Histoire demeure un extrait provisoire ; le nouveau lecteur intégral est indépendant et n'est pas encore certifié.
 - Les 30 extraits existants sont explicitement étiquetés comme tels.
 
 ## Périmètre
