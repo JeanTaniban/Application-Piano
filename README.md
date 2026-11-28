@@ -143,3 +143,20 @@ Dans **Histoire**, le bouton **⛶ Partition** situé sur la portée ouvre une v
 - La progression et la validation restent exactement les mêmes dans les deux présentations. En mode deux mains, le détecteur polyphonique local PitchPlease demeure nécessaire.
 
 Tests : `node tests/test_score_view.mjs`, `python tests/check_score_browser.py` (Playwright et Chromium requis seulement pour le test de navigateur). Le plein écran et la rotation forcée sont **à vérifier sur Chrome Android réel** : un navigateur de bureau ne peut pas valider ces comportements système.
+
+## Exactitude des partitions (travail en cours)
+
+**Les 30 exercices existants sont des extraits pédagogiques, pas les morceaux intégraux.** Il ne faut pas les confondre avec des partitions certifiées. Voir [l'audit de fidélité](docs/AUDIT-EDITIONS-INTEGRALES.md).
+
+La première partition intégrale de référence, **Für Elise** (édition OpenScore CC0, 106 mesures), se trouve dans `scores/source/fuer-elise.musicxml`. La source est archivée ; **la version jouable de huit mesures n'a pas encore été remplacée**. Le lecteur actuel ne prend pas correctement en charge toutes les voix, reprises et octaves d'une œuvre intégrale.
+
+Importer, sans modifier la source ni inventer d'accompagnement :
+
+```bash
+python tools/import_musicxml.py scores/source/fuer-elise.musicxml /tmp/fuer-elise-import.json \
+  --source-url "https://github.com/sightreader/sheet-music/blob/master/Beethoven%20-%20Bagatelle%20No.%2025%20%28Fur%20Elise%29.musicxml" \
+  --license "OpenScore CC0"
+python -m unittest discover -s tests -p 'test_musicxml_import.py' -v
+```
+
+Le JSON est un **format de travail**, non une édition jouable. La conversion ne devient fiable qu'après tests complets du jeu, du rendu et des reprises.
