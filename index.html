@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#132d36">
+  <meta name="description" content="Entraîne ta lecture de notes en clé de sol et de fa, ou développe ton oreille avec ton instrument et ton microphone.">
+
+
+
+  <style>
+:root{--night:#122b34;--night2:#0c2028;--ink:#26383c;--muted:#85969a;--teal:#147d77;--mint:#b7ead9;--mint-faint:#d9eee6;--cream:#f6f3ea;--paper:#fffdf8;--stroke:#e1e6e1;--orange:#da8a61;--error:#b44e4c;--success:#1e826b;color-scheme:dark;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(162deg,#15333c 0%,#102831 48%,#10262e 100%);color:#f5f5ec;-webkit-tap-highlight-color:transparent}button,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e3aa72;outline-offset:2px}.hidden{display:none!important}.ambient{position:fixed;pointer-events:none;z-index:-1;filter:blur(3px);border-radius:50%}.ambient-one{width:280px;height:280px;left:-190px;top:240px;background:radial-gradient(circle,#2b6263 0%,transparent 70%)}.ambient-two{width:450px;height:450px;right:-360px;top:30px;background:radial-gradient(circle,#2f5b59 0%,transparent 68%)}.app-shell{width:min(100% - 32px,650px);margin:auto;padding:23px 0 36px}.topbar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:43px;height:43px;background:var(--mint);color:var(--night);display:grid;place-items:center;border-radius:14px;font-family:Georgia,serif;font-size:31px;font-weight:bold;line-height:1}.brand strong{display:block;font-family:Georgia,serif;font-size:30px;line-height:0.96;letter-spacing:-1px}.brand-dot{color:#a9e1cd}.brand small{display:block;font-size:8px;letter-spacing:1.95px;font-weight:800;margin-top:6px;color:#9eafb0}.icon-button{border:1px solid #46616a;background:#1b3943;color:#dde8e6;border-radius:14px;width:44px;height:44px;display:grid;place-items:center}.hero-title{padding:36px 5px 25px;display:flex;justify-content:space-between;align-items:end;gap:14px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.0px;color:#a7c9c5;display:flex;align-items:center;gap:10px}.eyebrow-line{display:inline-block;width:24px;height:1px;background:#83ada8}.hero-title h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(41px,10vw,58px);line-height:1.04;letter-spacing:-2.1px;margin:14px 0 0}.hero-title h1 em{color:#a8dccc;font-weight:400}.sound-art{height:74px;display:flex;align-items:center;gap:6px;padding-bottom:9px;opacity:.65}.sound-art span{width:4px;border-radius:10px;background:#93cfc1;height:26px}.sound-art span:nth-child(2){height:51px}.sound-art span:nth-child(3){height:36px}.sound-art span:nth-child(4){height:67px}.sound-art span:nth-child(5){height:43px}.sound-art span:nth-child(6){height:57px}.sound-art span:nth-child(7){height:19px}.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0d252e;border:1px solid #3a5259;padding:6px;border-radius:16px;margin-bottom:17px}.mode-tab{border:0;background:transparent;color:#9badaf;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 8px;font-size:13px;font-weight:700;min-height:49px}.mode-tab.active{background:#b4e7d6;color:#163d3b;box-shadow:0 3px 9px #03181f24}.mode-icon{font-size:25px;line-height:0;height:19px;display:flex;align-items:center}.game-card{background:var(--paper);color:var(--ink);border-radius:23px;padding:24px 22px 17px;box-shadow:0 18px 48px #07191f38}.game-topline{display:flex;align-items:center;justify-content:space-between;gap:7px}.micro-label{font-size:10px;letter-spacing:1.65px;font-weight:800;color:#347c77}.level-pill{font-size:10px;border-radius:30px;padding:8px 10px;background:#eaf4ec;color:#40665f;font-weight:750;white-space:nowrap}.task-title{font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);letter-spacing:-.7px;margin-top:17px;line-height:1.12}.task-subtitle{font-size:13px;line-height:1.6;color:#7e8a8b;margin:8px 0 0}.notation-panel{background:#f7f7f0;border-radius:16px;margin:19px 0 16px;min-height:208px;display:grid;place-items:center;overflow:hidden;border:1px solid #e8e9e2}.notation-panel svg{width:100%;height:auto;max-height:265px;display:block}.ear-panel{background:radial-gradient(circle at 50% 47%,#e5f2e7,#f4f7f0 68%);border-radius:16px;margin:19px 0 16px;min-height:208px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #e6eee6}.ear-visual{width:115px;height:115px;display:grid;place-items:center;position:relative;margin:2px auto 8px}.ear-ring{position:absolute;border:1px solid #c2dbd3;border-radius:50%;width:115px;height:115px}.ear-ring-b{width:86px;height:86px}.ear-center{width:70px;height:70px;background:#cbe7da;display:grid;place-items:center;border-radius:50%;color:#287f73}.ear-panel.playing .ear-ring{animation:ripple 1.2s ease-out infinite}.ear-panel.playing .ear-ring-b{animation-delay:.25s}@keyframes ripple{to{transform:scale(1.4);opacity:.15}}.ear-panel strong{font-family:Georgia,serif;font-size:20px}.ear-panel small{color:#748a86;font-size:11px;margin-top:6px;text-align:center;padding:0 12px}.actions-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.secondary-button{border:1px solid #d6e2df;background:#eaf4ed;color:#2c6d64;border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;min-height:42px}.secondary-button>span:first-child{font-family:Georgia,serif;font-size:19px}.text-button{border:0;background:transparent;color:#657d7d;font-size:12px;font-weight:750;padding:12px 5px}.text-button span{font-size:16px;margin-left:4px}.card-divider{height:1px;background:#e6e9e4;margin:20px 0 15px}.feedback{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;line-height:1.4;min-height:26px}.feedback-symbol{width:22px;height:22px;display:grid;place-items:center;background:#e8eee8;color:#778d8a;border-radius:50%;font-size:16px;flex:none}.feedback.success{color:var(--success)}.feedback.success .feedback-symbol{color:#fff;background:var(--success)}.feedback.error{color:var(--error)}.feedback.error .feedback-symbol{color:#fff;background:var(--error)}.attempt-line{display:flex;justify-content:space-between;color:#a0aaa7;font-size:11px;margin:13px 1px 0}.input-card{margin-top:16px;background:#1c3b43;border:1px solid #3a5960;border-radius:21px;padding:20px}.input-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.input-card .micro-label{color:#8cd1c4}.input-heading h2{font-family:Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.5px;margin:7px 0 0}.status-indicator{display:flex;align-items:center;gap:6px;color:#9fb4b5;font-size:10px;white-space:nowrap}.status-indicator>span:first-child{width:7px;height:7px;border-radius:50%;background:#84999c}.status-indicator.on{color:#b8e9d5}.status-indicator.on>span:first-child{background:#6ee1ad;box-shadow:0 0 0 4px #478d7833}.live-status{background:#16323a;border:1px solid #365158;border-radius:14px;margin-top:19px;padding:15px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.small-label{font-size:9px;letter-spacing:1.55px;font-weight:800;color:#8aa9aa}.note-detected strong{font-size:35px;font-weight:650;letter-spacing:-1.5px;display:block;margin:6px 0 0}.note-detected small{color:#92adab;font-size:11px;display:block;margin:2px 0}.volume-column{display:flex;flex-direction:column;justify-content:space-between}.volume-rail{height:9px;border-radius:20px;overflow:hidden;background:#38555a;margin:16px 0 8px}.volume-fill{width:0;height:100%;background:linear-gradient(90deg,#78d7af,#e3d77f);transition:width .14s}.volume-column>span:last-child{font-size:10px;color:#a0bbba;text-align:right}.primary-button{width:100%;min-height:53px;border:0;background:#b7e7d6;color:#143e39;border-radius:13px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:14px;box-shadow:inset 0 -2px 0 #5eaf9855}.primary-button.stop{background:#ecddd2;color:#663b30}.permission-hint{text-align:center;font-size:10px;color:#90b2b3;line-height:1.5;margin:13px 4px 1px}.keyboard-card{background:#1b3941;border:1px solid #34575d;border-radius:16px;margin-top:15px;overflow:hidden}.keyboard-card summary{min-height:59px;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:0 17px}.keyboard-card summary::-webkit-details-marker{display:none}.keyboard-card summary>span:first-child{font-size:23px;color:#b1e2d5}.keyboard-card summary strong{font-size:13px}.keyboard-card summary>span:nth-of-type(2){font-size:10px;color:#94afb0;margin-left:auto}.details-chevron{font-size:23px;color:#a9ccca;transition:transform .2s}.keyboard-card[open] .details-chevron{transform:rotate(180deg)}.keyboard-content{border-top:1px solid #34575d;padding:15px 15px 18px}.keyboard-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:#bed0ce}.keyboard-heading label{white-space:nowrap}.keyboard-heading select{background:#264c53;color:#eef6ef;border:1px solid #4a7376;border-radius:7px;padding:6px}.piano-keyboard{height:144px;position:relative;margin-top:16px;display:flex;border-radius:0 0 8px 8px;overflow:hidden;touch-action:manipulation}.white-key{flex:1;border:1px solid #acbabc;background:#f7f5e9;color:#4f6666;border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;min-width:0}.white-key:active{background:#b1dfc9}.black-key{position:absolute;top:0;height:58%;width:10.1%;border:1px solid #18252b;border-radius:0 0 5px 5px;background:linear-gradient(#2b4550,#0c2029);box-shadow:1px 4px 5px #0014;z-index:2}.black-key:active{background:#3e8073}.stats-row{display:flex;align-items:center;margin:23px 0 0;padding:0 5px;gap:19px}.stats-row>div{min-width:71px;flex:1}.stats-row small{display:block;color:#8cabac;font-size:9px;letter-spacing:1.5px;font-weight:750}.stats-row strong{display:block;font-family:Georgia,serif;font-size:29px;font-weight:500;margin-top:3px}.reset-button{background:#20424a;color:#b8d7d0;border:1px solid #426169;border-radius:12px;min-width:43px;height:43px;font-size:28px}.footer-note{text-align:center;font-size:10px;color:#7b9d9f;margin-top:29px;line-height:1.6}.footer-note span{font-size:6px;margin:0 5px;color:#8dd9bd}dialog{border:0;background:transparent;color:var(--ink);padding:12px;max-width:550px;width:100%;max-height:96dvh;overflow:visible}dialog::backdrop{background:#061a1fbd;backdrop-filter:blur(5px)}.settings-sheet{display:flex;flex-direction:column;background:var(--paper);border-radius:22px;padding:22px;max-height:calc(96dvh - 24px);box-shadow:0 30px 80px #0016}.settings-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}.settings-header h2{font-family:Georgia,serif;font-size:30px;margin:5px 0}.close-button{background:#f0f3ef;border-color:#e1e7e1;color:#36565a;font-size:29px}.settings-scroll{overflow:auto;padding-right:4px}.settings-sheet fieldset{border:0;padding:0;margin:13px 0 21px}.settings-sheet legend{font-size:13px;font-weight:850;color:#23454a;margin-bottom:13px}.setting-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px;font-weight:650}.setting-field select{max-width:67%;font-size:12px;min-height:42px;color:#244349;background:#f5f6f0;border:1px solid #d6e2da;border-radius:9px;padding:8px}.switch-field{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#f4f7f0;border-radius:11px;padding:12px;margin-top:14px}.switch-field strong{font-size:12px;display:block}.switch-field small{display:block;font-size:10px;color:#778d88;font-weight:400;margin-top:5px;line-height:1.35}.switch-field input{appearance:none;flex:none;width:45px;height:26px;border-radius:20px;background:#bfc9c3;position:relative;cursor:pointer;transition:background .2s}.switch-field input::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .2s}.switch-field input:checked{background:#298c78}.switch-field input:checked::before{transform:translateX(19px)}.settings-tip{font-size:11px;line-height:1.6;color:#7b918b;background:#f4f7f1;padding:12px;border-radius:10px}.save-button{flex:none;background:#173f44;color:#e7f4ec;margin-top:9px}@media(max-width:390px){.app-shell{width:calc(100% - 22px)}.game-card{padding:20px 17px 17px}.input-card{padding:17px}.mode-tab{font-size:11.5px;gap:6px}.hero-title{padding-top:28px}.sound-art{gap:4px;transform:scale(.75);transform-origin:right bottom}.stats-row{gap:11px}.stats-row>div{min-width:55px}.keyboard-card summary>span:nth-of-type(2){display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Microphone environment diagnostics, especially for Android content:// URLs. */
+.micro-diagnostic{margin:14px 1px 0;padding:10px 12px;border:1px solid #426069;border-radius:12px;background:#17323a;color:#b7d8d3;font-size:11px;line-height:1.55}
+.micro-diagnostic summary{cursor:pointer;font-weight:750;min-height:25px;display:list-item;list-style-position:inside}
+.micro-diagnostic p{margin:8px 0 4px;overflow-wrap:anywhere}
+.micro-diagnostic .diagnostic-info{color:#d6e7e1}
+.micro-diagnostic .diagnostic-tip{color:#90b4b2}
+
+</style>
+  <title>Nota — Lire & écouter</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">♪</span><div><strong>nota<span class="brand-dot">.</span></strong><small>ENTRAÎNEMENT MUSICAL</small></div></div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="Ouvrir les réglages" title="Réglages">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.99l.06.06-2.12 2.12-.06-.06A1.8 1.8 0 0 0 15.65 19.5a1.8 1.8 0 0 0-1.15 1.65V21h-3v-.1A1.8 1.8 0 0 0 10.35 19.5a1.8 1.8 0 0 0-1.99.36l-.06.06-2.12-2.12.06-.06A1.8 1.8 0 0 0 6.6 15.75a1.8 1.8 0 0 0-1.65-1.15H4.8v-3h.1A1.8 1.8 0 0 0 6.6 10.45a1.8 1.8 0 0 0-.36-1.99l-.06-.06 2.12-2.12.06.06A1.8 1.8 0 0 0 10.35 6a1.8 1.8 0 0 0 1.15-1.65V4.2h3v.1A1.8 1.8 0 0 0 15.65 6a1.8 1.8 0 0 0 1.99-.36l.06-.06 2.12 2.12-.06.06A1.8 1.8 0 0 0 19.4 10.45a1.8 1.8 0 0 0 1.65 1.15h.15v3h-.1A1.8 1.8 0 0 0 19.4 15Z" transform="translate(-.4 -.6)"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <div class="hero-title"><div><div class="eyebrow"><span class="eyebrow-line"></span> TON STUDIO DE PRATIQUE</div><h1>La musique<br><em>à l’oreille.</em></h1></div><div class="sound-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+      <div class="mode-picker" role="group" aria-label="Mode d'entraînement">
+        <button id="readingMode" class="mode-tab active" type="button" aria-pressed="true"><span class="mode-icon">𝄞</span><span>Lecture de notes</span></button>
+        <button id="earMode" class="mode-tab" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 18c-1.4 2.7-3.2 3.5-5 3.5-2 0-3.5-1.2-3.5-3.1 0-1.5 1.1-2.2 2.1-3.2 1.6-1.5 1.7-2.9 1.7-4.3A6 6 0 0 0 5 9a7 7 0 0 1 14 0c0 4.1-3.4 4.5-3.4 6.7"/><path d="M8.7 10a3.5 3.5 0 0 1 7 0"/></svg><span>Oreille musicale</span></button>
+      </div>
+
+      <section class="game-card" aria-label="Exercice musical">
+        <div class="game-topline"><span id="modeLabel" class="micro-label">DÉCHIFFRAGE</span><span id="levelPill" class="level-pill">Débutant · Clé de sol</span></div>
+        <div class="task-title" id="taskTitle">Joue la note affichée</div>
+        <p class="task-subtitle" id="taskSubtitle">Observe la portée, puis joue sur ton instrument.</p>
+
+        <div id="notationPanel" class="notation-panel" aria-label="Portée musicale">
+          <svg id="staffSvg" viewBox="0 0 360 225" role="img" aria-label="Note à jouer"></svg>
+        </div>
+        <div id="earPanel" class="ear-panel hidden" aria-label="Exercice d'écoute">
+          <div class="ear-visual" aria-hidden="true"><div class="ear-ring ear-ring-a"></div><div class="ear-ring ear-ring-b"></div><div class="ear-center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div></div>
+          <strong id="secretLabel">Note secrète</strong><small id="secretHint">Écoute attentivement, puis reproduis le son.</small>
+        </div>
+
+        <div class="actions-row"><button id="listenButton" class="secondary-button" type="button"><span aria-hidden="true">♫</span><span id="listenLabel">Entendre la note</span></button><button id="skipButton" class="text-button" type="button">Passer <span aria-hidden="true">→</span></button></div>
+        <div class="card-divider"></div>
+        <div id="feedback" class="feedback neutral" role="status" aria-live="polite"><span class="feedback-symbol" id="feedbackSymbol">•</span><span id="feedbackText">Prêt pour la première note.</span></div>
+        <div class="attempt-line"><span id="attemptText">Essais : illimités</span><span id="progressText">Question 1 / 20</span></div>
+      </section>
+
+      <section class="input-card" aria-label="Entrée des notes">
+        <div class="input-heading"><div><span class="micro-label">TON INSTRUMENT</span><h2>Écoute en direct</h2></div><div id="micIndicator" class="status-indicator"><span></span><span id="micStatusText">Micro inactif</span></div></div>
+        <div class="live-status"><div class="note-detected"><span class="small-label">NOTE DÉTECTÉE</span><strong id="detectedNote">—</strong><small id="tuningText">En attente du micro</small></div><div class="volume-column"><span class="small-label">NIVEAU D'ENTRÉE</span><div class="volume-rail"><div id="volumeFill" class="volume-fill"></div></div><span id="inputTip">Joue une note seule</span></div></div>
+        <button id="micButton" class="primary-button" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7"/></svg><span id="micButtonText">Activer le microphone</span></button>
+        <p id="permissionHint" class="permission-hint">Le son est analysé localement, sans enregistrement ni envoi.</p>
+        <details id="microDiagnostic" class="micro-diagnostic">
+          <summary>Diagnostic du microphone</summary>
+          <p id="microEnvironment" class="diagnostic-info">Vérification du navigateur…</p>
+          <p id="microLastError" class="diagnostic-info">Aucune erreur.</p>
+          <p class="diagnostic-tip">Si Nota a été ouvert depuis les fichiers Android, utilise la version hébergée en HTTPS ou lance le serveur local fourni dans le ZIP (Termux).</p>
+        </details>
+      </section>
+
+      <details id="keyboardDetails" class="keyboard-card"><summary><span>⌨</span><strong>Clavier de secours</strong><span>Jouer sans microphone</span><span class="details-chevron">⌄</span></summary><div class="keyboard-content"><div class="keyboard-heading"><small>Touche une note pour soumettre ta réponse.</small><label for="octaveSelect">Octave <select id="octaveSelect"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></label></div><div id="pianoKeyboard" class="piano-keyboard" aria-label="Clavier virtuel"></div></div></details>
+
+      <div class="stats-row"><div><small>RÉUSSITES</small><strong id="scoreCorrect">0</strong></div><div><small>ERREURS</small><strong id="scoreWrong">0</strong></div><div><small>SÉRIE</small><strong id="scoreStreak">0</strong></div><button id="resetButton" class="reset-button" type="button" aria-label="Réinitialiser la session" title="Nouvelle session">↻</button></div>
+      <p class="footer-note">Conçu pour progresser, une note après l’autre. <span>●</span> Fonctionne sans connexion Internet.</p>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle"><form method="dialog" id="settingsForm" class="settings-sheet"><div class="settings-header"><div><span class="micro-label">PERSONNALISATION</span><h2 id="settingsTitle">Réglages</h2></div><button class="icon-button close-button" value="cancel" aria-label="Fermer" type="button" id="settingsClose">×</button></div><div class="settings-scroll">
+    <fieldset><legend>Portées & difficulté</legend><label class="setting-field">Clés<select name="clef" id="clefSelect"><option value="treble">Clé de sol</option><option value="bass">Clé de fa</option><option value="both">Sol + fa (aléatoire)</option></select></label><label class="setting-field">Niveau<select name="level" id="levelSelect"><option value="beginner">Débutant — sur la portée</option><option value="intermediate">Intermédiaire — lignes supplémentaires</option><option value="advanced">Avancé — notes étendues</option></select></label><label class="switch-field"><span><strong>Altérations ♯ / ♭</strong><small>Inclure dièses et bémols (hors débutant)</small></span><input type="checkbox" id="accidentalsToggle"></label></fieldset>
+    <fieldset><legend>Déroulement</legend><label class="setting-field">Essais par note<select id="attemptsSelect"><option value="0">Illimités</option><option value="1">1 essai</option><option value="2">2 essais</option><option value="3">3 essais</option><option value="5">5 essais</option><option value="10">10 essais</option></select></label><label class="setting-field">Longueur d'une session<select id="sessionSelect"><option value="10">10 notes</option><option value="20">20 notes</option><option value="50">50 notes</option><option value="0">Sans limite</option></select></label><label class="switch-field"><span><strong>La 440 Hz de référence</strong><small>Joué avant chaque note cachée (oreille relative)</small></span><input type="checkbox" id="referenceToggle"></label></fieldset>
+    <fieldset><legend>Détection microphone</legend><label class="setting-field">Tolérance d'accordage<select id="toleranceSelect"><option value="35">Précise — ±35 cents</option><option value="50">Normale — ±50 cents</option><option value="70">Souple — ±70 cents</option></select></label><label class="setting-field">Sensibilité du micro<select id="sensitivitySelect"><option value="0.002">Élevée (environnement calme)</option><option value="0.004">Normale</option><option value="0.010">Faible (environnement bruyant)</option></select></label></fieldset>
+    <p class="settings-tip">Le microphone détecte les notes isolées (piano, guitare, voix…). Les accords et les sons très brefs restent plus difficiles à analyser.</p>
+  </div><button id="saveSettings" class="primary-button save-button" value="save" type="submit">Appliquer les réglages</button></form></dialog>
+  <script>
+window.__notaAssets={"treble.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MTEgMTgwMCIgYXJpYS1oaWRkZW49InRydWUiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTM3MCkgc2NhbGUoMSAtMSkiIGZpbGw9IiMyNjNmNDUiPjxwYXRoIGQ9Ik0zMTQgODAxUTMwMCA4NTQgMjkxLjAgOTA2LjBRMjgyIDk1OCAyODIgMTAxMlEyODIgMTA1OSAyODguNSAxMTAwLjVRMjk1IDExNDIgMzA3IDExNzdRMzIwIDEyMTcgMzQxLjAgMTI1Mi41UTM2MiAxMjg4IDM4NS41IDEzMTEuMFE0MDkgMTMzNCA0MjcgMTMzNFE0NTEgMTMzNCA0OTMgMTI0OVE1MTQgMTIwNiA1MjQuMCAxMTU2LjBRNTM0IDExMDYgNTM0IDEwNDlRNTM0IDk3OCA1MTUuMCA5MDcuNVE0OTYgODM3IDQ1OS41IDc3NS4wUTQyMyA3MTMgMzcyIDY2Nkw0MDcgNDk4UTQyMiA1MDAgNDMyLjAgNTAxLjBRNDQyIDUwMiA0NDcgNTAyUTUwOCA1MDIgNTU2LjAgNDY3LjVRNjA0IDQzMyA2MzIuNSAzNzcuMFE2NjEgMzIxIDY2MSAyNTRRNjYxIDE3NyA2MjEuNSAxMTUuNVE1ODIgNTQgNTAzIDI1UTUwOCA4IDUzMiAtMTE3UTUzOCAtMTQ3IDU0MS4wIC0xNjQuNVE1NDQgLTE4MiA1NDUuMCAtMTk1LjBRNTQ2IC0yMDggNTQ2IC0yMjVRNTQ2IC0yNzUgNTIxLjUgLTMxNC41UTQ5NyAtMzU0IDQ1NS41IC0zNzYuMFE0MTQgLTM5OCAzNjMgLTM5OFEzMTEgLTM5OCAyNzEuMCAtMzc4LjVRMjMxIC0zNTkgMjA4LjAgLTMyNC41UTE4NSAtMjkwIDE4NSAtMjQ1UTE4NSAtMTk3IDIxMS41IC0xNjUuMFEyMzggLTEzMyAyODcgLTEzM1EzMjkgLTEzMyAzNTUuNSAtMTYzLjVRMzgyIC0xOTQgMzgyIC0yMzZRMzgyIC0yNzIgMzU3LjAgLTI5OS4wUTMzMiAtMzI2IDI5MiAtMzI2SDI4MlEzMDggLTM2NSAzNjQgLTM2NVE0MzMgLTM2NSA0NzIuMCAtMzIwLjBRNTExIC0yNzUgNTExIC0yMDVRNTExIC0xODggNTA3LjAgLTE1OS41UTUwMyAtMTMxIDQ5MyAtOTFRNDgzIC01MSA0NzcuNSAtMjUuMFE0NzIgMSA0NzAgMTJRNDM2IDIgMzkwIDJRMzA0IDIgMjIyIDUyUTE0MiAxMDIgOTYuMCAxODQuMFE1MCAyNjYgNTAgMzYxUTUwIDQ1MSA5MSA1MzBRMTMyIDYwOSAxOTIuNSA2NzUuMFEyNTMgNzQxIDMxNCA4MDFaTTM0MSA4MjZRMzY0IDgzOCAzOTAuMCA4NzAuNVE0MTYgOTAzIDQ0MC4wIDk0NS4wUTQ2NCA5ODcgNDc5LjAgMTAyOS41UTQ5NCAxMDcyIDQ5NCAxMTA2UTQ5NCAxMTQyIDQ4My4wIDExNjMuMFE0NzIgMTE4NCA0NDUgMTE4NFE0MjEgMTE4NCAzOTguNSAxMTYyLjBRMzc2IDExNDAgMzU4LjUgMTEwMy41UTM0MSAxMDY3IDMzMS4wIDEwMjIuMFEzMjEgOTc3IDMyMSA5MzBRMzIxIDg5OCAzMjcuNSA4NzIuMFEzMzQgODQ2IDM0MSA4MjZaTTM5OCAzNzlRMzcxIDM3MyAzNDcuMCAzNTMuNVEzMjMgMzM0IDMwOC41IDMwNi41UTI5NCAyNzkgMjk0IDI0OFEyOTQgMjIzIDMwNy4wIDE5Ni41UTMyMCAxNzAgMzM5IDE1NFEzNTIgMTQyIDM2NSAxMzZRMzgwIDEyOSAzODAgMTIzUTM4MCAxMjAgMzcwIDExN1EzMzIgMTI2IDMwMS41IDE1MS4wUTI3MSAxNzYgMjUzLjUgMjExLjVRMjM2IDI0NyAyMzYgMjg3UTIzNiAzMzAgMjUzLjUgMzcwLjBRMjcxIDQxMCAzMDIuNSA0NDIuMFEzMzQgNDc0IDM3NCA0OTBMMzQ1IDY0MVEyMjkgNTQ3IDE3NC41IDQ1Ni41UTEyMCAzNjYgMTIwIDI3N1ExMjAgMjEyIDE1NC4wIDE1Ni4wUTE4OCAxMDAgMjQ3LjAgNjUuNVEzMDYgMzEgMzgwIDMxUTQwMCAzMSA0MjAuNSAzNS4wUTQ0MSAzOSA0NjQgNDVaTTQ5NSA1NVE1OTMgOTcgNTkzIDIyN1E1OTMgMjcwIDU3MS4wIDMwNS41UTU0OSAzNDEgNTEyLjAgMzYyLjBRNDc1IDM4MyA0MjkgMzgzWiIvPjwvZz48L3N2Zz4=", "bass.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgOTAwIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MzApIHNjYWxlKDEgLTEpIiBmaWxsPSIjMjYzZjQ1Ij48cGF0aCBkPSJNNTAgMTIzUTIxNiAyMzEgMjg4IDMwMVEzMzYgMzQ4IDM3My4wIDQwOC41UTQxMCA0NjkgNDMxLjUgNTM2LjBRNDUzIDYwMyA0NTMgNjY5UTQ1MyA3MjggNDM1LjAgNzczLjVRNDE3IDgxOSAzODMuMCA4NDUuMFEzNDkgODcxIDMwMiA4NzFRMjg0IDg3MSAyNjQuNSA4NjcuMFEyNDUgODYzIDIyNCA4NTVRMTgxIDgzOSAxNTguMCA4MTMuNVExMzUgNzg4IDEzNSA3NjVRMTM1IDc1NiAxNDMuMCA3NTIuMFExNTEgNzQ4IDE1OCA3NDhRMTY4IDc0OCAxODMgNzUyUTE5MCA3NTQgMTk2LjUgNzU1LjBRMjAzIDc1NiAyMTAgNzU2UTI0OCA3NTYgMjcyLjAgNzMzLjVRMjk2IDcxMSAyOTYgNjc0UTI5NiA2MzggMjY2LjAgNjEyLjBRMjM2IDU4NiAxOTUgNTg2UTE0NiA1ODYgMTExLjAgNjE3LjBRNzYgNjQ4IDc2IDY5N1E3NiA3NTYgMTA5LjAgODAyLjBRMTQyIDg0OCAxOTguNSA4NzQuMFEyNTUgOTAwIDMyNCA5MDBRNDAwIDkwMCA0NjAuMCA4NjcuMFE1MjAgODM0IDU1NS41IDc3Ni41UTU5MSA3MTkgNTkxIDY0NlE1OTEgNTUxIDUzOCA0NjRRNTExIDQxOSA0NzYuNSAzNzkuMFE0NDIgMzM5IDM4OS4wIDI5Ny41UTMzNiAyNTYgMjU2LjAgMjA4LjBRMTc2IDE2MCA1NyAxMDFaTTY4NyA4MDlRNzEwIDgwOSA3MjYuMCA3OTMuMFE3NDIgNzc3IDc0MiA3NTRRNzQyIDczMSA3MjYuMCA3MTUuNVE3MTAgNzAwIDY4NyA3MDBRNjY0IDcwMCA2NDguMCA3MTUuNVE2MzIgNzMxIDYzMiA3NTRRNjMyIDc3NyA2NDguMCA3OTMuMFE2NjQgODA5IDY4NyA4MDlaTTY4NyA1ODlRNzEwIDU4OSA3MjYuMCA1NzMuMFE3NDIgNTU3IDc0MiA1MzRRNzQyIDUxMSA3MjYuMCA0OTUuNVE3MTAgNDgwIDY4NyA0ODBRNjY0IDQ4MCA2NDguMCA0OTUuNVE2MzIgNTExIDYzMiA1MzRRNjMyIDU1NyA2NDguMCA1NzMuMFE2NjQgNTg5IDY4NyA1ODlaIi8+PC9nPjwvc3ZnPg=="};
+/** Pure music theory utilities. MIDI note numbers use scientific octave numbering (C4 = 60). */
+const NAMES_FR = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+const LETTERS_FR = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+const NATURAL_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
+const BASE = { treble: 4 * 7 + 2, bass: 2 * 7 + 4 }; // E4 and G2: bottom staff lines.
+const LEVELS = Object.freeze({
+  beginner: { min: 0, max: 8, accidentalChance: 0 },
+  intermediate: { min: -2, max: 10, accidentalChance: 0.20 },
+  advanced: { min: -5, max: 13, accidentalChance: 0.38 },
+});
+function midiToFrequency(midi, tuning = 440) {
+  return tuning * 2 ** ((midi - 69) / 12);
+}
+function frequencyToMidi(frequency, tuning = 440) {
+  return Number.isFinite(frequency) && frequency > 0 ? 69 + 12 * Math.log2(frequency / tuning) : NaN;
+}
+function nearestMidi(frequency, tuning = 440) {
+  const raw = frequencyToMidi(frequency, tuning);
+  return Number.isFinite(raw) ? Math.round(raw) : null;
+}
+function centsOff(frequency, midi, tuning = 440) {
+  return 1200 * Math.log2(frequency / midiToFrequency(midi, tuning));
+}
+function nameOfMidi(midi) {
+  if (!Number.isInteger(midi) || midi < 0 || midi > 127) return '—';
+  return `${NAMES_FR[midi % 12]}${Math.floor(midi / 12) - 1}`;
+}
+function noteAtStep(clef, step, accidental = 0) {
+  if (!(clef in BASE) || !Number.isInteger(step) || ![-1, 0, 1].includes(accidental)) {
+    throw new RangeError('Invalid staff note');
+  }
+  const index = BASE[clef] + step;
+  const letterIndex = ((index % 7) + 7) % 7;
+  const octave = Math.floor(index / 7);
+  const midi = 12 * (octave + 1) + NATURAL_OFFSETS[letterIndex] + accidental;
+  return {
+    clef, step, accidental, midi,
+    name: `${LETTERS_FR[letterIndex]}${accidental === 1 ? '♯' : accidental === -1 ? '♭' : ''}${octave}`,
+  };
+}
+function makeQuestion(settings, previous = null, random = Math.random) {
+  const level = LEVELS[settings.level] || LEVELS.beginner;
+  const clefs = settings.clef === 'both' ? ['treble', 'bass'] : [settings.clef === 'bass' ? 'bass' : 'treble'];
+  const pool = [];
+  for (const clef of clefs) {
+    for (let step = level.min; step <= level.max; step++) {
+      const natural = noteAtStep(clef, step, 0);
+      if (natural.midi >= 36 && natural.midi <= 96) pool.push(natural);
+      if (settings.accidentals && level.accidentalChance > 0) {
+        for (const accidental of [-1, 1]) {
+          const note = noteAtStep(clef, step, accidental);
+          if (note.midi >= 36 && note.midi <= 96) pool.push(note);
+        }
+      }
+    }
+  }
+  // Favor natural notes according to selected difficulty, with accidentals as a separate roll.
+  const canAlter = !!settings.accidentals && level.accidentalChance > 0;
+  const wantAltered = canAlter && random() < level.accidentalChance;
+  const candidates = pool.filter(n => (n.accidental !== 0) === wantAltered);
+  const possible = candidates.filter(n => !previous || n.midi !== previous.midi || n.clef !== previous.clef);
+  const source = possible.length ? possible : (candidates.length ? candidates : pool);
+  return source[Math.min(source.length - 1, Math.floor(Math.max(0, random()) * source.length))];
+}
+
+/** Lightweight YIN pitch detector for one monophonic sustained musical note.
+ * Returns { frequency, confidence, rms } or { frequency:null, confidence:0, rms }.
+ * Frame should contain at least 2048 samples, ideally 8192 at 48 kHz.
+ */
+function detectPitch(samples, sampleRate, options = {}) {
+  const silenceRms = options.silenceRms ?? 0.004;
+  const minHz = options.minHz ?? 48;
+  const maxHz = options.maxHz ?? 1350;
+  if (!samples || samples.length < 2048 || !(sampleRate > 0)) return { frequency: null, confidence: 0, rms: 0 };
+  let square = 0;
+  for (let i = 0; i < samples.length; i++) square += samples[i] * samples[i];
+  const rms = Math.sqrt(square / samples.length);
+  if (rms < silenceRms) return { frequency: null, confidence: 0, rms };
+
+  // Box-average downsampling limits CPU use on Android while preserving C2-C6.
+  const factor = sampleRate >= 32000 ? 4 : 2;
+  const n = Math.floor(samples.length / factor);
+  const data = new Float32Array(n);
+  let average = 0;
+  for (let i = 0; i < n; i++) {
+    let sum = 0;
+    for (let k = 0; k < factor; k++) sum += samples[i * factor + k];
+    data[i] = sum / factor;
+    average += data[i];
+  }
+  average /= n;
+  for (let i = 0; i < n; i++) data[i] -= average;
+
+  const rate = sampleRate / factor;
+  const minTau = Math.max(2, Math.floor(rate / maxHz));
+  const maxTau = Math.min(Math.floor(rate / minHz), Math.floor(n / 2));
+  if (maxTau <= minTau + 2) return { frequency: null, confidence: 0, rms };
+  const yin = new Float32Array(maxTau + 1);
+  // Same comparison span across all taus gives less bias than varying window lengths.
+  const windowLength = n - maxTau;
+  for (let tau = 1; tau <= maxTau; tau++) {
+    let delta = 0;
+    for (let i = 0; i < windowLength; i++) {
+      const diff = data[i] - data[i + tau];
+      delta += diff * diff;
+    }
+    yin[tau] = delta;
+  }
+  let running = 0;
+  for (let tau = 1; tau <= maxTau; tau++) {
+    running += yin[tau];
+    yin[tau] = running > 0 ? (yin[tau] * tau / running) : 1;
+  }
+  let firstGood = -1;
+  let bestTau = minTau;
+  let bestValue = 1;
+  for (let tau = minTau; tau <= maxTau; tau++) {
+    if (yin[tau] < bestValue) { bestValue = yin[tau]; bestTau = tau; }
+    if (firstGood === -1 && yin[tau] < 0.15) {
+      while (tau + 1 <= maxTau && yin[tau + 1] < yin[tau]) tau++;
+      firstGood = tau;
+      break;
+    }
+  }
+  const tau = firstGood > 0 ? firstGood : bestTau;
+  // Weak periodicity usually means background noise or a chord.
+  if (yin[tau] > 0.22) return { frequency: null, confidence: 0, rms };
+  const before = yin[Math.max(1, tau - 1)];
+  const current = yin[tau];
+  const after = yin[Math.min(maxTau, tau + 1)];
+  const denominator = 2 * (2 * current - before - after);
+  const offset = Math.abs(denominator) > 1e-10 ? Math.max(-1, Math.min(1, (after - before) / denominator)) : 0;
+  const frequency = rate / (tau + offset);
+  return { frequency: frequency >= minHz && frequency <= maxHz ? frequency : null, confidence: 1 - current, rms };
+}
+
+
+class SoundEngine {
+  constructor() { this.context = null; }
+  async activate() {
+    if (!this.context) this.context = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.context.state === 'suspended') await this.context.resume();
+  }
+  // A short, clean mallet-like synthesized note. No remote sound assets.
+  tone(midi, at = 0, duration = 0.72, strength = 0.45) {
+    if (!this.context) return;
+    const ctx = this.context;
+    const start = ctx.currentTime + at + 0.025;
+    const fundamental = midiToFrequency(midi);
+    for (const [ratio, amplitude] of [[1, 1], [2, 0.22], [3, 0.085]]) {
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(fundamental * ratio, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, strength * amplitude), start + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain).connect(ctx.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.025);
+    }
+  }
+  playQuestion(midi, referenceLa = false) {
+    if (referenceLa) {
+      this.tone(69, 0, 0.60, 0.38);
+      this.tone(midi, 0.92, 0.82, 0.43);
+      return 1.85;
+    }
+    this.tone(midi, 0, 0.82, 0.43);
+    return 0.95;
+  }
+  playFeedback(correct) {
+    if (correct) {
+      this.tone(76, 0, 0.24, 0.18);
+      this.tone(79, 0.16, 0.32, 0.16);
+      return 0.58;
+    }
+    this.tone(55, 0, 0.30, 0.12);
+    return 0.4;
+  }
+}
+
+/**
+ * Explain why an Android/Chrome origin may not expose getUserMedia.
+ * A permission can only be requested when the API is available; JS cannot
+ * override the browser's security model for content:// documents.
+ */
+function describeMicrophoneEnvironment(protocol, isSecure, hasApi) {
+  if (protocol === 'content:' && (!isSecure || !hasApi)) return {
+    usable: false, code: 'ANDROID_CONTENT_URI',
+    message: 'Android a ouvert Nota en content://. Chrome ne peut pas demander le microphone depuis cette origine. Ouvre Nota via http://localhost:8000 ou HTTPS.',
+  };
+  if (!isSecure) return {
+    usable: false, code: 'INSECURE_CONTEXT',
+    message: 'Contexte non sécurisé : accès au microphone bloqué. Utilise HTTPS ou http://localhost:8000.',
+  };
+  if (!hasApi) return {
+    usable: false, code: 'API_UNAVAILABLE',
+    message: protocol === 'file:'
+      ? 'Chrome n’expose pas le microphone pour ce fichier local. Ouvre Nota via http://localhost:8000 ou HTTPS.'
+      : 'Ce navigateur ou ce mode d’ouverture ne propose pas le microphone. Essaie Chrome en HTTPS ou sur localhost.',
+  };
+  return { usable: true, code: 'READY', message: 'Microphone disponible : touche « Activer le microphone » pour demander la permission.' };
+}
+
+function getMicrophoneEnvironment() {
+  return describeMicrophoneEnvironment(
+    window.location.protocol,
+    window.isSecureContext,
+    typeof navigator.mediaDevices?.getUserMedia === 'function',
+  );
+}
+
+class MicrophoneEngine {
+  constructor(onFrame) {
+    this.onFrame = onFrame;
+    this.ctx = null; this.stream = null; this.analyser = null; this.interval = null;
+  }
+  async start() {
+    const availability = getMicrophoneEnvironment();
+    if (!availability.usable) {
+      const error = new Error(availability.message);
+      error.name = 'MicrophoneOriginError';
+      error.code = availability.code;
+      throw error;
+    }
+    // AudioContext must be created/resumed during the click, BEFORE the async permission prompt.
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const resumed = ctx.resume();
+    let stream;
+    try {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+          video: false,
+        });
+      } catch (error) {
+        // Some devices cannot satisfy advanced constraints; retry with defaults.
+        if (error.name !== 'OverconstrainedError') throw error;
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      }
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 8192;
+      analyser.smoothingTimeConstant = 0;
+      source.connect(analyser); // Intentionally NOT connected to speakers.
+      await resumed;
+      this.ctx = ctx; this.stream = stream; this.analyser = analyser;
+      const frame = new Float32Array(analyser.fftSize);
+      this.interval = setInterval(() => {
+        if (document.hidden || !this.analyser) return;
+        this.analyser.getFloatTimeDomainData(frame);
+        this.onFrame(frame, this.ctx.sampleRate);
+      }, 95);
+    } catch (error) {
+      stream?.getTracks().forEach(track => track.stop());
+      void ctx.close().catch(() => {});
+      throw error;
+    }
+  }
+  stop() {
+    if (this.interval) clearInterval(this.interval);
+    this.interval = null;
+    this.stream?.getTracks().forEach(track => track.stop());
+    this.stream = null;
+    const ctx = this.ctx;
+    this.ctx = null; this.analyser = null;
+    if (ctx) void ctx.close().catch(() => {});
+  }
+}
+
+
+
+
+const DEFAULT_SETTINGS = Object.freeze({
+  clef: 'treble', level: 'beginner', accidentals: false,
+  attempts: 3, sessionLength: 20, referenceLa: true,
+  tolerance: 50, sensitivity: 0.004,
+});
+const E = id => document.getElementById(id);
+const sound = new SoundEngine();
+const state = {
+  settings: readSettings(), mode: 'reading', question: null, questionToken: 0,
+  answered: 0, successes: 0, failures: 0, mistakes: 0, streak: 0,
+  tried: 0, pending: false, completed: false, audioBlockedUntil: 0,
+  micOn: false, micPending: false, lastStableMidi: null, stableCount: 0,
+  readyForInput: true, silentFrames: 0, lastSubmittedMidi: null,
+  lastSubmittedAt: 0, advanceTimer: null, audioTimer: null, lastRms: 0,
+};
+const mic = new MicrophoneEngine(handleFrame);
+
+function readSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('nota-settings') || '{}');
+    return { ...DEFAULT_SETTINGS, ...saved };
+  } catch { return { ...DEFAULT_SETTINGS }; }
+}
+function saveSettings() {
+  try { localStorage.setItem('nota-settings', JSON.stringify(state.settings)); } catch { /* storage disabled */ }
+}
+function cancelTimers() {
+  clearTimeout(state.advanceTimer);
+  clearTimeout(state.audioTimer);
+  state.advanceTimer = state.audioTimer = null;
+}
+function feedback(type, message) {
+  E('feedback').className = `feedback ${type}`;
+  E('feedbackSymbol').textContent = type === 'success' ? '✓' : type === 'error' ? '×' : '•';
+  E('feedbackText').textContent = message;
+}
+function renderScores() {
+  E('scoreCorrect').textContent = state.successes;
+  E('scoreWrong').textContent = state.failures;
+  E('scoreStreak').textContent = state.streak;
+  const remaining = state.settings.attempts ? Math.max(0, state.settings.attempts - state.tried) : null;
+  E('attemptText').textContent = remaining === null ? 'Essais : illimités' : `Essais restants : ${remaining}`;
+  E('progressText').textContent = state.settings.sessionLength ? `Question ${Math.min(state.answered + 1, state.settings.sessionLength)} / ${state.settings.sessionLength}` : `Question ${state.answered + 1}`;
+}
+function labelLevel() {
+  const levels = { beginner:'Débutant', intermediate:'Intermédiaire', advanced:'Avancé' };
+  const clefs = { treble:'Clé de sol', bass:'Clé de fa', both:'Clés sol + fa' };
+  E('levelPill').textContent = `${levels[state.settings.level]} · ${clefs[state.settings.clef]}`;
+}
+function renderStaff(note) {
+  const bottom = 166;
+  const y = bottom - note.step * 10;
+  const lines = [86,106,126,146,166].map(v => `<line x1="41" x2="324" y1="${v}" y2="${v}" stroke="#9caba6" stroke-width="1.6"/>`).join('');
+  let ledger = '';
+  if (note.step <= -2) {
+    for (let s = -2; s >= note.step; s -= 2) ledger += `<line x1="203" x2="251" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
+  }
+  if (note.step >= 10) {
+    for (let s = 10; s <= note.step; s += 2) ledger += `<line x1="203" x2="251" y1="${bottom - s * 10}" y2="${bottom - s * 10}" stroke="#334c4d" stroke-width="2"/>`;
+  }
+  const stem = note.step >= 5
+    ? `<line x1="213" y1="${y}" x2="213" y2="${y + 61}" stroke="#1d3d43" stroke-width="2.6"/>`
+    : `<line x1="238" y1="${y}" x2="238" y2="${y - 61}" stroke="#1d3d43" stroke-width="2.6"/>`;
+  const symbol = note.accidental ? `<text x="187" y="${y + 11}" text-anchor="middle" font-family="Georgia,serif" font-size="35" fill="#286c66">${note.accidental > 0 ? '♯' : '♭'}</text>` : '';
+  const clefAsset = note.clef === 'treble' ? 'treble.svg' : 'bass.svg';
+  const clefBox = note.clef === 'treble' ? 'x="82" y="49" width="74" height="163"' : 'x="85" y="75" width="78" height="88"';
+  const clefName = note.clef === 'treble' ? 'CLÉ DE SOL' : 'CLÉ DE FA';
+  E('staffSvg').innerHTML = `<rect x="0" y="0" width="360" height="225" fill="transparent"/><text x="43" y="28" font-size="10" font-weight="700" letter-spacing="2" fill="#9aada7">${clefName}</text>${lines}<image href="${window.__notaAssets[clefAsset]}" ${clefBox} preserveAspectRatio="xMidYMid meet"/>${ledger}${stem}<ellipse cx="226" cy="${y}" rx="14" ry="9.4" transform="rotate(-20 226 ${y})" fill="#183e43"/>${symbol}`;
+  E('staffSvg').setAttribute('aria-label', `${clefName}. Note affichée sur la portée.`);
+}
+function renderQuestion() {
+  if (!state.question) return;
+  labelLevel();
+  const ear = state.mode === 'ear';
+  E('readingMode').classList.toggle('active', !ear);
+  E('earMode').classList.toggle('active', ear);
+  E('readingMode').setAttribute('aria-pressed', String(!ear));
+  E('earMode').setAttribute('aria-pressed', String(ear));
+  E('modeLabel').textContent = ear ? 'OREILLE RELATIVE & ABSOLUE' : 'DÉCHIFFRAGE';
+  E('taskTitle').textContent = ear ? 'Retrouve la note mystère' : 'Joue la note affichée';
+  E('taskSubtitle').textContent = ear ? 'Écoute le son, puis rejoue exactement la même note.' : 'Observe la portée, puis joue sur ton instrument.';
+  E('notationPanel').classList.toggle('hidden', ear);
+  E('earPanel').classList.toggle('hidden', !ear);
+  E('listenLabel').textContent = ear ? 'Réécouter la note' : 'Entendre la note';
+  E('secretLabel').textContent = 'Note secrète';
+  E('secretHint').textContent = state.settings.referenceLa ? 'La 440 Hz de référence, puis la note à retrouver.' : 'Écoute attentivement, puis reproduis le son.';
+  if (!ear) renderStaff(state.question);
+  renderScores();
+}
+function newQuestion(play = true) {
+  cancelTimers();
+  if (state.settings.sessionLength && state.answered >= state.settings.sessionLength) {
+    completeSession(); return;
+  }
+  const previous = state.question;
+  state.question = makeQuestion(state.settings, previous);
+  state.questionToken++;
+  state.tried = 0;
+  state.pending = false;
+  state.readyForInput = false; // Prevent a held note answering the next question.
+  state.silentFrames = 0;
+  state.lastStableMidi = null;
+  state.stableCount = 0;
+  state.lastSubmittedMidi = null;
+  state.completed = false;
+  renderQuestion();
+  feedback('neutral', state.mode === 'ear' ? 'Écoute la note puis rejoue-la.' : 'Joue cette note pour continuer.');
+  if (state.mode === 'ear' && play) {
+    const token = state.questionToken;
+    state.audioTimer = setTimeout(() => { if (token === state.questionToken) void playTarget(); }, 230);
+  }
+}
+function newSession() {
+  state.answered = state.successes = state.failures = state.mistakes = state.streak = 0;
+  state.question = null;
+  state.completed = false;
+  E('skipButton').textContent = 'Passer →';
+  newQuestion(state.mode === 'ear');
+}
+function completeSession() {
+  cancelTimers();
+  state.completed = true;
+  state.pending = true;
+  state.questionToken++;
+  const ratio = state.answered ? Math.round(100 * state.successes / state.answered) : 0;
+  E('taskTitle').textContent = 'Session terminée !';
+  E('taskSubtitle').textContent = `${state.successes} notes réussies sur ${state.answered} (${ratio} %).`;
+  E('notationPanel').classList.add('hidden');
+  E('earPanel').classList.remove('hidden');
+  E('secretLabel').textContent = `${ratio} % de réussite`;
+  E('secretHint').textContent = 'Appuie sur « Nouvelle session » pour recommencer.';
+  E('skipButton').textContent = 'Nouvelle session ↻';
+  feedback('success', 'Exercice terminé. Tu peux recommencer.');
+  E('progressText').textContent = `${state.answered} / ${state.answered} notes`;
+}
+async function playTarget() {
+  if (!state.question || state.completed) return;
+  const token = state.questionToken;
+  try {
+    await sound.activate();
+    if (token !== state.questionToken) return;
+    const seconds = sound.playQuestion(state.question.midi, state.mode === 'ear' && state.settings.referenceLa);
+    state.audioBlockedUntil = performance.now() + (seconds + 0.38) * 1000;
+    state.readyForInput = false;
+    state.silentFrames = 0;
+    E('earPanel').classList.add('playing');
+    setTimeout(() => { if (token === state.questionToken) E('earPanel').classList.remove('playing'); }, seconds * 1000);
+  } catch (error) {
+    feedback('error', `Lecture audio indisponible : ${error.message}`);
+  }
+}
+function submitNote(midi, cents = 0, input = 'micro') {
+  if (state.completed || state.pending || !state.question) return;
+  const target = state.question;
+  // An unstable tuning on the exact target pitch should not count as a wrong attempt.
+  if (midi === target.midi && Math.abs(cents) > state.settings.tolerance) {
+    feedback('neutral', 'Très proche : stabilise ou accorde la note.'); return;
+  }
+  if (midi === target.midi && Math.abs(cents) <= state.settings.tolerance) {
+    state.successes++; state.streak++; state.answered++;
+    state.pending = true;
+    feedback('success', `Bravo ! ${target.name} · Bonne note détectée.`);
+    renderScores();
+    if (input === 'micro') playFeedback(true);
+    state.advanceTimer = setTimeout(() => newQuestion(), 1150);
+    return;
+  }
+  state.tried++;
+  state.mistakes++;
+  renderScores();
+  const left = state.settings.attempts ? state.settings.attempts - state.tried : Infinity;
+  if (left > 0) {
+    const label = input === 'micro' ? nameOfMidi(midi) : nameOfMidi(midi);
+    feedback('error', state.mode === 'ear' ? `${label} : ce n’est pas la bonne note. Réessaie.` : `${label} entendu. Cherche ${target.name}.`);
+    if (input === 'micro') playFeedback(false);
+  } else {
+    state.failures++; state.streak = 0; state.answered++;
+    state.pending = true;
+    feedback('error', `Plus d’essais. La réponse était ${target.name}.`);
+    E('secretLabel').textContent = target.name;
+    renderScores();
+    if (input === 'micro') playFeedback(false);
+    state.advanceTimer = setTimeout(() => newQuestion(), 2300);
+  }
+}
+function playFeedback(correct) {
+  if (!sound.context || sound.context.state !== 'running') return;
+  const duration = sound.playFeedback(correct);
+  state.audioBlockedUntil = Math.max(state.audioBlockedUntil, performance.now() + (duration + 0.35) * 1000);
+}
+function handleFrame(buffer, rate) {
+  const result = detectPitch(buffer, rate, { silenceRms: state.settings.sensitivity });
+  state.lastRms = result.rms;
+  const volume = Math.min(100, Math.max(0, 30 * Math.log10(1 + result.rms * 300)));
+  E('volumeFill').style.width = `${volume.toFixed(1)}%`;
+  const isSilent = !result.frequency || result.confidence < 0.75;
+  if (isSilent) {
+    E('detectedNote').textContent = '—';
+    E('tuningText').textContent = result.rms >= state.settings.sensitivity ? 'Signal instable ou polyphonique' : 'Joue une note seule';
+    state.silentFrames++;
+    if (state.silentFrames >= 2) {
+      state.readyForInput = true;
+      state.lastStableMidi = null;
+      state.stableCount = 0;
+    }
+    return;
+  }
+  const midi = nearestMidi(result.frequency);
+  if (midi === null || midi < 24 || midi > 108) return;
+  const cents = centsOff(result.frequency, midi);
+  E('detectedNote').textContent = nameOfMidi(midi);
+  E('tuningText').textContent = `${result.frequency.toFixed(1)} Hz · ${cents >= 0 ? '+' : ''}${Math.round(cents)} cents`;
+  state.silentFrames = 0;
+  if (performance.now() < state.audioBlockedUntil || state.pending || state.completed) {
+    state.stableCount = 0;
+    return;
+  }
+  if (state.lastStableMidi === midi) state.stableCount++;
+  else { state.lastStableMidi = midi; state.stableCount = 1; }
+  if (state.stableCount < 3) return;
+  // Permit distinct legato notes after a short refractory period, but never replay held notes.
+  const afterDebounce = performance.now() - state.lastSubmittedAt > 540;
+  if (!state.readyForInput && !(state.lastSubmittedMidi !== null && state.lastSubmittedMidi !== midi && afterDebounce)) return;
+  state.readyForInput = false;
+  state.lastSubmittedMidi = midi;
+  state.lastSubmittedAt = performance.now();
+  state.stableCount = 0;
+  submitNote(midi, cents, 'micro');
+}
+function updateMicDiagnostics(error = null) {
+  const availability = getMicrophoneEnvironment();
+  const report = `Origine : ${window.location.protocol} · Contexte sûr : ${window.isSecureContext ? 'oui' : 'non'} · API micro : ${typeof navigator.mediaDevices?.getUserMedia === 'function' ? 'présente' : 'absente'}`;
+  E('microEnvironment').textContent = `${report}. ${availability.message}`;
+  if (error) E('microLastError').textContent = `Dernière erreur : ${error.name || 'Erreur'}${error.code ? ` / ${error.code}` : ''} — ${error.message || 'Détail indisponible'}`;
+  return availability;
+}
+function readableMicError(error) {
+  const environment = getMicrophoneEnvironment();
+  if (!environment.usable) return environment.message;
+  if (error?.name === 'NotAllowedError' || error?.name === 'PermissionDeniedError') {
+    return window.location.protocol === 'file:'
+      ? 'Chrome a refusé l’accès depuis ce fichier. Ouvre Nota sur http://localhost:8000 ou HTTPS.'
+      : 'Autorisation du micro refusée. Vérifie les permissions de ce site dans Chrome et celles de l’application Chrome dans Android.';
+  }
+  if (error?.name === 'NotReadableError' || error?.name === 'AbortError') return 'Microphone occupé ou indisponible : ferme les applications qui l’utilisent, puis réessaie.';
+  if (error?.name === 'NotFoundError') return 'Aucun microphone détecté par Chrome.';
+  return `Micro non activé : ${error?.message || 'erreur inconnue'}. Consulte « Diagnostic du microphone ».`;
+}
+function renderMicState() {
+  const availability = getMicrophoneEnvironment();
+  E('micIndicator').classList.toggle('on', state.micOn);
+  E('micStatusText').textContent = state.micPending ? 'Autorisation…' : state.micOn ? 'Micro actif' : availability.usable ? 'Micro inactif' : 'Micro indisponible';
+  E('micButton').classList.toggle('stop', state.micOn);
+  E('micButtonText').textContent = state.micPending ? 'Connexion…' : state.micOn ? 'Désactiver le microphone' : 'Activer le microphone';
+  E('micButton').disabled = state.micPending;
+  if (!state.micOn) { E('volumeFill').style.width = '0%'; E('detectedNote').textContent = '—'; E('tuningText').textContent = 'En attente du micro'; }
+}
+async function toggleMic() {
+  if (state.micPending) return;
+  if (state.micOn) {
+    mic.stop(); state.micOn = false; renderMicState(); return;
+  }
+  state.micPending = true; renderMicState();
+  try {
+    // Request the microphone from the user tap, before any awaited operation.
+    // Web Audio is also unlocked synchronously in the same gesture.
+    const requestedMicrophone = mic.start();
+    void sound.activate().catch(() => {});
+    await requestedMicrophone;
+    state.micOn = true;
+    E('permissionHint').textContent = 'Micro actif. Le son reste traité localement, sans enregistrement.';
+    E('microLastError').textContent = 'Aucune erreur à la dernière activation.';
+    feedback('neutral', 'Micro activé. Joue une note, puis relâche-la.');
+  } catch (error) {
+    state.micOn = false;
+    const msg = readableMicError(error);
+    E('permissionHint').textContent = msg;
+    updateMicDiagnostics(error);
+    E('microDiagnostic').open = true;
+    feedback('error', msg);
+  } finally { state.micPending = false; renderMicState(); }
+}
+function renderKeyboard() {
+  const octave = Number(E('octaveSelect').value);
+  const base = 12 * (octave + 1);
+  const whites = [{n:'Do',o:0},{n:'Ré',o:2},{n:'Mi',o:4},{n:'Fa',o:5},{n:'Sol',o:7},{n:'La',o:9},{n:'Si',o:11}];
+  const blacks = [{after:0,o:1},{after:1,o:3},{after:3,o:6},{after:4,o:8},{after:5,o:10}];
+  E('pianoKeyboard').innerHTML = whites.map((n) => `<button type="button" class="white-key" data-midi="${base+n.o}" aria-label="${n.n} ${octave}">${n.n}</button>`).join('') + blacks.map(n => `<button type="button" class="black-key" data-midi="${base+n.o}" style="left:calc(${((n.after + 1) / 7 * 100).toFixed(3)}% - 5.05%)" aria-label="${nameOfMidi(base + n.o)}"></button>`).join('');
+}
+function openSettings() {
+  const s = state.settings;
+  E('clefSelect').value = s.clef;
+  E('levelSelect').value = s.level;
+  E('accidentalsToggle').checked = s.accidentals;
+  E('attemptsSelect').value = String(s.attempts);
+  E('sessionSelect').value = String(s.sessionLength);
+  E('referenceToggle').checked = s.referenceLa;
+  E('toleranceSelect').value = String(s.tolerance);
+  E('sensitivitySelect').value = String(s.sensitivity);
+  E('settingsDialog').showModal();
+}
+function applySettings(event) {
+  event.preventDefault();
+  state.settings = {
+    clef:E('clefSelect').value, level:E('levelSelect').value,
+    accidentals:E('accidentalsToggle').checked,
+    attempts:Number(E('attemptsSelect').value), sessionLength:Number(E('sessionSelect').value),
+    referenceLa:E('referenceToggle').checked, tolerance:Number(E('toleranceSelect').value),
+    sensitivity:Number(E('sensitivitySelect').value),
+  };
+  saveSettings(); E('settingsDialog').close(); newSession();
+}
+function switchMode(mode) {
+  if (state.mode === mode) return;
+  // Unlock Web Audio synchronously inside the tap gesture (Chrome Android autoplay policy).
+  void sound.activate().catch(() => {});
+  state.mode = mode;
+  newSession();
+}
+function respondFromKeyboard(event) {
+  const button = event.target.closest('[data-midi]');
+  if (!button) return;
+  const midi = Number(button.dataset.midi);
+  void sound.activate().then(() => sound.tone(midi, 0, 0.26, 0.14)).catch(() => {});
+  state.audioBlockedUntil = performance.now() + 470;
+  submitNote(midi, 0, 'keyboard');
+}
+E('settingsButton').addEventListener('click', openSettings);
+E('settingsClose').addEventListener('click', () => E('settingsDialog').close());
+E('settingsForm').addEventListener('submit', applySettings);
+E('readingMode').addEventListener('click', () => switchMode('reading'));
+E('earMode').addEventListener('click', () => switchMode('ear'));
+E('micButton').addEventListener('click', toggleMic);
+E('listenButton').addEventListener('click', () => void playTarget());
+E('skipButton').addEventListener('click', () => {
+  if (state.completed) return newSession();
+  if (state.pending) return;
+  state.failures++; state.answered++; state.streak = 0;
+  state.pending = true;
+  feedback('error', `Note passée : ${state.question.name}.`);
+  renderScores();
+  state.advanceTimer = setTimeout(() => newQuestion(), 1050);
+});
+E('resetButton').addEventListener('click', newSession);
+E('octaveSelect').addEventListener('change', renderKeyboard);
+E('pianoKeyboard').addEventListener('click', respondFromKeyboard);
+window.addEventListener('pagehide', () => mic.stop());
+window.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.micOn) {
+    mic.stop(); state.micOn = false; state.readyForInput = false; renderMicState();
+    E('permissionHint').textContent = 'Micro interrompu en arrière-plan. Réactive-le pour reprendre.';
+  }
+});
+
+renderKeyboard();
+const initialMicroAvailability = updateMicDiagnostics();
+if (!initialMicroAvailability.usable) E('permissionHint').textContent = initialMicroAvailability.message;
+renderMicState();
+newQuestion(false);
+
+</script>
+</body>
+</html>
