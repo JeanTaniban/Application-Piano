@@ -45,7 +45,7 @@ export function performanceOrder(score) {
  return result;
 }
 export function checkSource(score) {
- if(score?.formatVersion!==1||!Array.isArray(score.measures)||score.measureCount!==score.measures.length)
+ if(score?.schema!==1||!Array.isArray(score.measures)||score.measureCount!==score.measures.length)
    throw new RangeError('Archive MusicXML invalide');
  if(!score.sourceUrl||!score.license)throw new RangeError('Provenance manquante');
  let count=0;
@@ -54,13 +54,13 @@ export function checkSource(score) {
       throw new RangeError('Mesure sans événements');
    if(index!==bar.order)throw new RangeError('Ordre des mesures invalide');
    for(const n of bar.notes){
-     if(!Number.isInteger(n.m)||n.m<21||n.m>108||!Number.isFinite(n.t)||n.t<0||
-       !Number.isFinite(n.d)||n.d<0||![1,2].includes(n.h)||typeof n.v!=='string')
+     if(!Number.isInteger(n.midi)||n.midi<21||n.midi>108||!Number.isFinite(n.t)||n.t<0||
+       !Number.isFinite(n.d)||n.d<0||![1,2].includes(n.staff)||typeof n.voice!=='string')
        throw new RangeError('Note non gérée, mesure '+bar.number);
      count++;
    }
  }
- if(count!==score.sourceNoteCount)throw new RangeError('Notes source manquantes');
+ if(count!==score.noteCount)throw new RangeError('Notes source manquantes');
  return {measures:score.measures.length,notes:count};
 }
 export function timelineFromSource(score,{hands=2}={}) {
@@ -69,12 +69,12 @@ export function timelineFromSource(score,{hands=2}={}) {
  const order=performanceOrder(score),steps=[],bars=[],barStarts=[];
  for(const [playIndex,sourceIndex] of order.entries()){
    const bar=score.measures[sourceIndex];
-   const notes=bar.notes.filter(n=>hands===2||n.h===1);
+   const notes=bar.notes.filter(n=>hands===2||n.staff===1);
    const active=notes.filter(n=>!(n.ties||[]).includes('stop'));
    const byTime=new Map();
    for(const [idx,n] of active.entries()){
      // Untimed grace notes are distinct attacks, unless specifically chord-tagged.
-     const key=n.grace?'g:'+n.t+':'+n.v+':'+n.h+':'+(n.chord?idx-1:idx)
+     const key=n.grace?'g:'+n.t+':'+n.voice+':'+n.staff+':'+(n.chord?idx-1:idx)
                          :'n:'+Math.round(n.t*1e6);
      if(!byTime.has(key))byTime.set(key,{at:n.t,grace:!!n.grace,notes:[],order:idx});
      byTime.get(key).notes.push(n);
@@ -82,9 +82,9 @@ export function timelineFromSource(score,{hands=2}={}) {
    const events=[...byTime.values()].sort((a,b)=>a.at-b.at||(a.grace?-1:1)-(b.grace?-1:1)||a.order-b.order);
    barStarts.push(steps.length);
    bars.push({sourceIndex,playIndex,number:bar.number,steps:events.length,
-              meter:bar.time,keyFifths:bar.keyFifths,length:bar.length});
+              meter:bar.meter,keyFifths:bar.keyFifths,length:bar.length});
    for(const event of events){
-     const pitches=[...new Set(event.notes.map(n=>n.m))].sort((a,b)=>a-b);
+     const pitches=[...new Set(event.notes.map(n=>n.midi))].sort((a,b)=>a-b);
      if(pitches.length)steps.push({playIndex,sourceIndex,measure:bar.number,at:event.at,
        grace:event.grace,pitches,notes:event.notes,
        duration:Math.max(...event.notes.map(n=>n.d))});

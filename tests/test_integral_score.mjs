@@ -3,10 +3,10 @@ import {readFileSync} from 'node:fs';
 import {performanceOrder,checkSource,timelineFromSource,releasePitches} from '../src/integral-score.mjs';
 function bar(number,notes,markers=[]){
  return {number:String(number),order:number,time:[3,8],keyFifths:0,length:1.5,
-  notes:notes.map(([m,t,h=1,v='1',d=0.5,ties=[]])=>({m,t,h,v,d,ties,grace:false})),rests:[],markers};
+  notes:notes.map(([m,t,h=1,v='1',d=0.5,ties=[]])=>({midi:m,t,staff:h,voice:v,d,ties,grace:false})),rests:[],markers};
 }
-function mock(measures){return {formatVersion:1,measureCount:measures.length,
- sourceNoteCount:measures.reduce((n,x)=>n+x.notes.length,0),sourceUrl:'test',license:'CC0',measures};}
+function mock(measures){return {schema:1,measureCount:measures.length,
+ noteCount:measures.reduce((n,x)=>n+x.notes.length,0),sourceUrl:'test',license:'CC0',measures};}
 const b=[
  bar(0,[[64,0]],[{repeat:'forward'}]),
  bar(1,[[63,0]]),
@@ -24,7 +24,7 @@ assert.deepEqual(timelineFromSource(chord,{hands:2}).steps.map(s=>s.pitches),[[4
 assert.deepEqual(timelineFromSource(chord,{hands:1}).steps.map(s=>s.pitches),[[60,64],[62]]);
 const tie=mock([bar(0,[[60,0,1,'1',1,['stop']],[67,0.5,1]])]);
 assert.deepEqual(timelineFromSource(tie).steps.map(s=>s.pitches),[[67]]);
-assert.throws(()=>checkSource({...score,sourceNoteCount:999}),/manquantes/);
+assert.throws(()=>checkSource({...score,noteCount:999}),/manquantes/);
 assert.throws(()=>timelineFromSource(score,{hands:3}),/Une ou deux mains/);
 if(process.argv[2]){
  const real=JSON.parse(readFileSync(process.argv[2],'utf8'));
